@@ -2,15 +2,15 @@
 node_modules/
 
 # Build
-client/dist/
+frontend/dist/
 
 # Env
 .env
-server/.env
+backend/.env
 
 # Uploads (keep folder)
-server/uploads/*
-!server/uploads/.gitkeep
+backend/uploads/*
+!backend/uploads/.gitkeep
 
 # Logs
 *.log

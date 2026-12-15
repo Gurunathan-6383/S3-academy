@@ -1,5 +1,5 @@
 -- Catalogue relationship migration (idempotent, non-destructive)
--- Preferred command: node server/migrations/002_catalog_dependencies.js
+-- Preferred command: node backend/migrations/002_catalog_dependencies.js
 -- The Node script applies the same changes portably and seeds only missing rows.
 
 CREATE TABLE IF NOT EXISTS categories (

@@ -1,7 +1,7 @@
 ﻿import axios from 'axios';
 
 // In development Vite proxies /api to localhost:5000. In production the same
-// relative path works when Express serves client/dist; VITE_API_URL may point
+// relative path works when Express serves frontend/dist; VITE_API_URL may point
 // to a separate API host and can include or omit the trailing /api segment.
 function apiBaseUrl() {
   const configured = (import.meta.env.VITE_API_URL || '').trim().replace(/\/+$/, '');

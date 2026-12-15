@@ -137,6 +137,6 @@ INSERT IGNORE INTO settings (`key`, `value`) VALUES
 ('hero_subtitle', 'Practical training and skill development programs for Engineering and Arts & Science students.');
 
 -- NOTE:
--- The Node.js server (server/index.js) automatically creates tables and seeds
+-- The Node.js server (backend/server.js) automatically creates tables and seeds
 -- default departments, courses, programs, testimonials, and the admin user on first run.
--- Configure admin credentials in server/.env (ADMIN_USERNAME / ADMIN_PASSWORD).
+-- Configure admin credentials in backend/.env (ADMIN_USERNAME / ADMIN_PASSWORD).

@@ -1,4 +1,4 @@
-// Run manually with: node server/migrations/002_catalog_dependencies.js
+// Run manually with: node backend/migrations/002_catalog_dependencies.js
 require('dotenv').config({ path: require('path').join(__dirname, '..', '.env') });
 const mysql = require('mysql2/promise');
 const { ensureCatalog } = require('../catalogSeed');
