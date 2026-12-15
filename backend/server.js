@@ -45,6 +45,15 @@ app.use('/api/dashboard', require('./routes/dashboard'));
 // Serve frontend build in production
 const frontendDist = path.join(__dirname, '..', 'frontend', 'dist');
 
+// Root route
+app.get('/', (req, res) => {
+  res.json({
+    success: true,
+    message: 'S3 Academy API is running successfully',
+    status: 'Backend connected',
+  });
+});
+
 if (fs.existsSync(frontendDist)) {
   app.use(express.static(frontendDist));
 
