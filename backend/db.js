@@ -1,7 +1,14 @@
 
 const mysql = require('mysql2/promise');
 const fs = require('fs');
-
+console.log('DB SSL enabled:', process.env.DB_SSL === 'true');
+console.log('DB SSL CA path:', process.env.DB_SSL_CA);
+console.log(
+  'DB SSL CA file exists:',
+  process.env.DB_SSL_CA
+    ? fs.existsSync(process.env.DB_SSL_CA)
+    : false
+);
 const pool = mysql.createPool({
   host: process.env.DB_HOST || 'localhost',
   port: Number(process.env.DB_PORT || 3306),
