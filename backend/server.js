@@ -12,10 +12,50 @@ const { ensureCatalog } = require('./catalogSeed');
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-app.use(cors({
-  origin: process.env.CLIENT_URL || true,
+function normalizeOrigin(value) {
+  return String(value || '').trim().replace(/\/+$/, '');
+}
+
+const allowedOrigins = new Set(
+  [
+    'http://localhost:5173',
+    'http://127.0.0.1:5173',
+    'http://localhost:3000',
+    'http://127.0.0.1:3000',
+    'https://s3-academy.vercel.app',
+    process.env.CLIENT_URL,
+  ]
+    .map(normalizeOrigin)
+    .filter(Boolean)
+);
+
+function isAllowedOrigin(origin) {
+  const normalized = normalizeOrigin(origin);
+  if (!normalized) return false;
+  if (allowedOrigins.has(normalized)) return true;
+  if (/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(normalized)) return true;
+  if (/^https:\/\/s3-academy(?:-[a-z0-9-]+)?\.vercel\.app$/i.test(normalized)) return true;
+  return false;
+}
+
+const corsOptions = {
+  origin(origin, callback) {
+    // Allow non-browser/server-to-server requests with no Origin header.
+    if (!origin) return callback(null, true);
+
+    const normalized = normalizeOrigin(origin);
+    if (isAllowedOrigin(normalized)) return callback(null, normalized);
+
+    return callback(null, false);
+  },
   credentials: true,
-}));
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
+  optionsSuccessStatus: 204,
+};
+
+app.use(cors(corsOptions));
+app.options(/.*/, cors(corsOptions));
 
 app.use(express.json());
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
