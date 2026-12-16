@@ -105,7 +105,129 @@ const LEGACY_COURSES = [
   { name: 'BA English', department: 'Arts', category: 'arts-science', duration: 'Program Support', mode: 'Offline / Online', featured: 0, short_description: 'Communication and skill development for BA English.', description: 'Skill development support for BA English students.', what_you_learn: 'Communication skills\nPractical learning\nComputer basics\nConfidence building' },
 ];
 
-const ALL_DEPARTMENTS = [...DEPARTMENTS, ...LEGACY_DEPARTMENTS];
-const ALL_COURSES = [...COURSES, ...LEGACY_COURSES];
+// New Arts & Science - Management courses. They are inserted only when missing,
+// so existing admin-managed courses are never changed.
+const MANAGEMENT_STATISTICAL_COURSES = [
+  {
+    name: 'Statistical Analysis',
+    department: 'Management',
+    category: 'arts-science',
+    duration: '6 Weeks',
+    mode: 'Offline / Online',
+    featured: 0,
+    short_description: 'Learn to organise data and use simple statistics for management decisions.',
+    description: 'Study averages, variation, probability, sampling and basic tests with simple business examples. Practical work uses Excel and SPSS to turn survey data into short, clear reports.',
+    what_you_learn: [
+      'Organise and clean data for analysis',
+      'Calculate averages, spread and percentages',
+      'Understand probability and sampling basics',
+      'Explain results for simple business decisions',
+    ].join('\n'),
+    syllabus: [
+      'Module 1: Data Basics - Arrange tables, clean values and understand data types.',
+      'Module 2: Descriptive Statistics - Find mean, median, spread and charts in Excel.',
+      'Module 3: Tests and Reports - Try basic sampling and tests in SPSS, then write findings.',
+    ].join('\n'),
+    topics: [
+      'Excel tables, formulas and charts',
+      'SPSS frequency tables and basic tests',
+      'Survey data cleaning',
+      'Business reports and result explanation',
+    ].join('\n'),
+  },
+  {
+    name: 'SPSS Training',
+    department: 'Management',
+    category: 'arts-science',
+    duration: '5 Weeks',
+    mode: 'Offline / Online',
+    featured: 0,
+    short_description: 'Learn SPSS basics for entering data, running tests and reading output.',
+    description: 'Work with SPSS variable setup, data cleaning, frequency tables and common tests. Practice uses sample survey files and clear output tables to explain results.',
+    what_you_learn: [
+      'Set up variables and enter data in SPSS',
+      'Clean and check survey responses',
+      'Run frequencies, cross-tabs and t-tests',
+      'Read SPSS output and write short findings',
+    ].join('\n'),
+    syllabus: [
+      'Module 1: SPSS Basics - Set variables, enter data and save SPSS files.',
+      'Module 2: Data Cleaning - Check missing values, recode answers and add labels.',
+      'Module 3: Tests and Charts - Run frequencies, cross-tabs, t-tests and simple charts.',
+    ].join('\n'),
+    topics: [
+      'SPSS Data Editor and Variable View',
+      'Recoding, labels and missing values',
+      'Frequencies, cross-tabs and t-tests',
+      'Output tables, charts and short reports',
+    ].join('\n'),
+  },
+  {
+    name: 'PLS-SEM',
+    department: 'Management',
+    category: 'arts-science',
+    duration: '6 Weeks',
+    mode: 'Offline / Online',
+    featured: 0,
+    short_description: 'Learn PLS-SEM basics for analysing survey-based research models.',
+    description: 'Understand constructs, indicators, reliability, validity and path results in simple terms. Practice uses SmartPLS to build a small model, check results and explain findings.',
+    what_you_learn: [
+      'Build a simple research model in SmartPLS',
+      'Check reliability and validity of answers',
+      'Read path coefficients and R-square',
+      'Present model results in plain language',
+    ].join('\n'),
+    syllabus: [
+      'Module 1: Model Setup - Draw constructs, indicators and paths in SmartPLS.',
+      'Module 2: Measurement Checks - Review loadings, reliability and validity.',
+      'Module 3: Structural Results - Read paths and R-square, then write a short summary.',
+    ].join('\n'),
+    topics: [
+      'SmartPLS model building',
+      'Survey questionnaire data',
+      'Reliability and validity checks',
+      'Path coefficients, R-square and interpretation',
+    ].join('\n'),
+  },
+  {
+    name: 'R Programming',
+    department: 'Management',
+    category: 'arts-science',
+    duration: '6 Weeks',
+    mode: 'Offline / Online',
+    featured: 0,
+    short_description: 'Learn R basics for data handling, analysis and simple charts.',
+    description: 'Work with R syntax, vectors, data frames, packages and basic statistics. Practice uses RStudio and sample datasets to clean data, summarise results and create charts.',
+    what_you_learn: [
+      'Write basic R code in RStudio',
+      'Work with vectors, lists and data frames',
+      'Clean and summarise sample datasets',
+      'Create simple charts with ggplot2',
+    ].join('\n'),
+    syllabus: [
+      'Module 1: R Basics - Use RStudio, syntax, vectors and data types.',
+      'Module 2: Data Handling - Import files, clean values and use data frames.',
+      'Module 3: Analysis and Charts - Summarise data and build simple ggplot2 charts.',
+    ].join('\n'),
+    topics: [
+      'RStudio and base R syntax',
+      'dplyr for data cleaning',
+      'ggplot2 for simple charts',
+      'Basic statistics and sample reports',
+    ].join('\n'),
+  },
+];
 
-module.exports = { CATEGORIES, DEPARTMENTS, COURSES, LEGACY_DEPARTMENTS, LEGACY_COURSES, ALL_DEPARTMENTS, ALL_COURSES };
+const ALL_DEPARTMENTS = [...DEPARTMENTS, ...LEGACY_DEPARTMENTS];
+const ALL_COURSES = [...COURSES, ...LEGACY_COURSES, ...MANAGEMENT_STATISTICAL_COURSES];
+
+module.exports = {
+  CATEGORIES,
+  DEPARTMENTS,
+  COURSES,
+  LEGACY_DEPARTMENTS,
+  LEGACY_COURSES,
+  MANAGEMENT_STATISTICAL_COURSES,
+  ALL_DEPARTMENTS,
+  ALL_COURSES,
+};

@@ -1990,6 +1990,162 @@ const content = [
       "online": "Online classes share reading files and post short replies.",
       "offline": "Seminar room sessions read and discuss as a group."
     }
+  },
+  {
+    "match": [
+      "statistical analysis"
+    ],
+    "about": "This course teaches you to organise data and use simple statistics for decisions. It helps management students make sense of surveys, scores and business figures.",
+    "description": "You will study averages, spread, probability, sampling and basic tests with Excel and SPSS. The work stays practical and uses short business examples.",
+    "learn": [
+      "Clean and arrange data tables",
+      "Calculate averages and spread",
+      "Understand sampling basics",
+      "Explain results in simple reports"
+    ],
+    "practical": "You will clean a sample survey and calculate summary figures in Excel. Then you will repeat a few basic tests in SPSS and write short findings.",
+    "modules": [
+      {
+        "title": "Module 1: Data Basics",
+        "text": "Arrange tables, clean values and understand data types."
+      },
+      {
+        "title": "Module 2: Descriptive Work",
+        "text": "Find mean, median, spread and charts in Excel."
+      },
+      {
+        "title": "Module 3: Tests and Reports",
+        "text": "Try basic tests in SPSS and write short findings."
+      }
+    ],
+    "who": "BBA, MBA and other management students can join. Basic maths and computer use are enough.",
+    "skills": [
+      "Excel summaries",
+      "SPSS basics",
+      "Data cleaning",
+      "Result explanation"
+    ],
+    "mode": {
+      "online": "Online classes use shared survey files and screen demonstrations.",
+      "offline": "Campus sessions work through sample sheets and SPSS files together."
+    }
+  },
+  {
+    "match": [
+      "spss training"
+    ],
+    "about": "This course shows you how to use SPSS for survey and research work. It is made for students who need clear tables and simple test results.",
+    "description": "You will set variables, enter data, clean answers and run common tests in SPSS. Practice includes frequencies, cross-tabs, t-tests and short output notes.",
+    "learn": [
+      "Set variables and enter data",
+      "Clean answers and add labels",
+      "Run frequencies and cross-tabs",
+      "Read SPSS output tables"
+    ],
+    "practical": "You will open sample survey files and check missing or wrong entries. Then you will run a few tests and write two or three lines explaining each result.",
+    "modules": [
+      {
+        "title": "Module 1: SPSS Setup",
+        "text": "Set variables, enter data and save SPSS files."
+      },
+      {
+        "title": "Module 2: Cleaning Answers",
+        "text": "Recode values, add labels and check missing entries."
+      },
+      {
+        "title": "Module 3: Tests and Charts",
+        "text": "Run frequencies, cross-tabs, t-tests and simple charts."
+      }
+    ],
+    "who": "Management, commerce and research students can join. No prior SPSS experience is needed.",
+    "skills": [
+      "SPSS data entry",
+      "Recoding and labels",
+      "Basic test running",
+      "Output reading"
+    ],
+    "mode": {
+      "online": "Online learners follow live SPSS demos and practise on sample files.",
+      "offline": "Lab classes let students try each menu step with trainer support."
+    }
+  },
+  {
+    "match": [
+      "pls sem"
+    ],
+    "about": "This course introduces PLS-SEM for simple survey-based research models. It helps management students understand links between study variables.",
+    "description": "You will learn constructs, indicators, reliability, validity and path results in plain language. Practice uses SmartPLS to build and check a small model.",
+    "learn": [
+      "Draw a small research model",
+      "Add constructs and indicators",
+      "Check reliability and validity",
+      "Read path results and R-square"
+    ],
+    "practical": "You will enter survey data into SmartPLS and run the basic checks. Then you will read the paths and write a short result summary.",
+    "modules": [
+      {
+        "title": "Module 1: Model Setup",
+        "text": "Draw constructs, indicators and paths in SmartPLS."
+      },
+      {
+        "title": "Module 2: Measurement Checks",
+        "text": "Review loadings, reliability and validity values."
+      },
+      {
+        "title": "Module 3: Result Reading",
+        "text": "Read paths and R-square, then write a short summary."
+      }
+    ],
+    "who": "Final-year and postgraduate management students can join. Basic survey knowledge is helpful.",
+    "skills": [
+      "SmartPLS setup",
+      "Model checking",
+      "Path interpretation",
+      "Plain-language reporting"
+    ],
+    "mode": {
+      "online": "Online sessions show SmartPLS steps on a shared screen.",
+      "offline": "Classroom sessions let students build and check models step by step."
+    }
+  },
+  {
+    "match": [
+      "r programming"
+    ],
+    "about": "This course teaches R for simple data work and analysis. It helps management students handle sample data and prepare clear charts.",
+    "description": "You will use RStudio, vectors, data frames, packages and basic statistics. Practice includes importing files, cleaning values and making charts with ggplot2.",
+    "learn": [
+      "Write basic R code",
+      "Use vectors and data frames",
+      "Import and clean sample files",
+      "Draw simple charts in ggplot2"
+    ],
+    "practical": "You will load a sample dataset in RStudio and tidy its columns. Then you will create summary tables and a few simple charts.",
+    "modules": [
+      {
+        "title": "Module 1: R Basics",
+        "text": "Use RStudio, syntax, vectors and data types."
+      },
+      {
+        "title": "Module 2: Data Handling",
+        "text": "Import files, clean values and use data frames."
+      },
+      {
+        "title": "Module 3: Charts and Summary",
+        "text": "Summarise data and build simple ggplot2 charts."
+      }
+    ],
+    "who": "Management and commerce students can join. Basic computer skills are enough to start.",
+    "skills": [
+      "RStudio use",
+      "Data frames",
+      "dplyr cleaning",
+      "ggplot2 charts"
+    ],
+    "mode": {
+      "online": "Online classes share code files and show each R step live.",
+      "offline": "Lab systems provide RStudio for guided practice."
+    }
   }
 ];
 

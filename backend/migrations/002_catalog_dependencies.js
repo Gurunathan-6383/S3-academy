@@ -19,6 +19,9 @@ const { ensureCatalog } = require('../catalogSeed');
     } else {
       console.log('Catalogue bootstrap skipped: existing data preserved.');
     }
+    if (result && result.managementCoursesAdded) {
+      console.log(`Added ${result.managementCoursesAdded} missing Management course(s).`);
+    }
   } finally {
     await conn.end();
   }

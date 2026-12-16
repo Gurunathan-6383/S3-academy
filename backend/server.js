@@ -454,6 +454,9 @@ async function initDatabase() {
     if (catalogResult && catalogResult.seeded) {
       console.log('Seeded default catalogue (fresh database).');
     }
+    if (catalogResult && catalogResult.managementCoursesAdded) {
+      console.log(`Added ${catalogResult.managementCoursesAdded} missing Management course(s).`);
+    }
 
     // Seed programs
     const [progRows] = await conn.query(
