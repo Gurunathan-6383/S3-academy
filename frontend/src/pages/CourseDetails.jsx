@@ -1,10 +1,9 @@
 import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { Clock, MapPin, BookOpen, CheckCircle2, ArrowLeft, Monitor, Building2, FileText } from 'lucide-react';
-import api, { getImageUrl } from '../api';
+import { Clock, MapPin, BookOpen, CheckCircle2, ArrowLeft, Monitor, Building2, FileText, Users, Wrench, GraduationCap } from 'lucide-react';
+import api from '../api';
 import PageBanner from '../components/PageBanner';
-
-const fallbackImg = 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=1600&auto=format&fit=crop';
+import { getCourseContent } from '../data/courseContent';
 
 export default function CourseDetails() {
   const { id } = useParams();
@@ -38,9 +37,17 @@ export default function CourseDetails() {
     );
   }
 
-  const img = getImageUrl(course.image) || fallbackImg;
-  const learnItems = parseList(course.what_you_learn);
-  const syllabusItems = parseList(course.syllabus);
+  const rich = getCourseContent(course.name);
+  const dbLearn = parseList(course.what_you_learn);
+  const dbSyllabus = parseList(course.syllabus);
+  const learnItems = mergeUnique(rich?.learn || [], dbLearn);
+  const syllabus = rich?.modules?.length
+    ? rich.modules
+    : dbSyllabus.map((item, i) => ({ title: `Module ${i + 1}`, text: item }));
+
+  const aboutText = rich?.about || course.description || course.short_description || 'This course provides practical, hands-on training to help students build strong skills and confidence.';
+  const descriptionText = rich?.description || course.description || '';
+
   const categoryName = course.category === 'arts-science' ? 'Arts & Science' : 'Engineering';
   const backTo = course.category === 'arts-science' ? '/arts-science' : '/engineering';
   const onlineAvailable = Number(course.online_available ?? 1) === 1;
@@ -66,79 +73,100 @@ export default function CourseDetails() {
         ]}
       />
 
-      <section className="py-16 bg-white">
+      <section className="py-14 sm:py-16 bg-white">
         <div className="container-wrap max-w-4xl">
-          <div className="rounded-2xl overflow-hidden border border-line bg-[#F7F3EF]">
-            <img
-              src={img}
-              alt={course.name}
-              className="w-full h-[280px] sm:h-[420px] object-cover"
-              onError={(e) => { e.currentTarget.src = fallbackImg; }}
-            />
-          </div>
-
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="flex flex-wrap gap-3">
             <MetaPill icon={Building2} label={`Department: ${course.department_name || categoryName}`} />
             {course.duration && <MetaPill icon={Clock} label={`Actual Duration: ${course.duration}`} />}
             <MetaPill icon={MapPin} label={course.mode || 'Offline / Online'} />
             <MetaPill icon={BookOpen} label={categoryName} />
           </div>
 
-          <div className="mt-10">
-            <h2 className="font-heading text-2xl font-bold text-ink">About this course</h2>
-            <p className="mt-4 text-muted leading-relaxed whitespace-pre-line">
-              {course.short_description || course.description || 'This course provides practical, hands-on training to help students build strong skills and confidence.'}
-            </p>
-          </div>
+          <ContentSection title="About This Course">
+            <p className="text-muted leading-relaxed whitespace-pre-line">{aboutText}</p>
+          </ContentSection>
 
-          {course.description && (
-            <div className="mt-8">
-              <h2 className="font-heading text-2xl font-bold text-ink">Course Description</h2>
-              <p className="mt-4 text-muted leading-relaxed whitespace-pre-line">{course.description}</p>
-            </div>
+          {descriptionText && (
+            <ContentSection title="Course Description">
+              <p className="text-muted leading-relaxed whitespace-pre-line">{descriptionText}</p>
+            </ContentSection>
           )}
 
           {learnItems.length > 0 && (
-            <div className="mt-10">
-              <h2 className="font-heading text-2xl font-bold text-ink">What Students Will Learn</h2>
-              <ul className="mt-5 grid sm:grid-cols-2 gap-3">
+            <ContentSection title="What Students Will Learn">
+              <ul className="grid gap-3 sm:grid-cols-2">
                 {learnItems.map((item, i) => (
-                  <li key={i} className="flex items-start gap-3 text-sm text-muted">
+                  <li key={i} className="rounded-lg border border-line bg-[#FCFCFC] px-4 py-3 flex items-start gap-3">
                     <CheckCircle2 size={18} className="text-primary shrink-0 mt-0.5" />
-                    <span className="leading-relaxed">{item}</span>
+                    <span className="text-sm text-muted leading-relaxed">{item}</span>
                   </li>
                 ))}
               </ul>
-            </div>
+            </ContentSection>
           )}
 
-          {syllabusItems.length > 0 && (
-            <div className="mt-10">
-              <h2 className="font-heading text-2xl font-bold text-ink flex items-center gap-2">
-                <FileText size={22} className="text-primary" /> Course Syllabus
-              </h2>
-              <div className="mt-5 space-y-3">
-                {syllabusItems.map((item, i) => (
-                  <div key={i} className="flex items-start gap-4 rounded-lg border border-line bg-[#FCFCFC] px-4 py-3">
-                    <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary-light text-primary text-xs font-bold">{i + 1}</span>
-                    <p className="text-sm text-muted leading-relaxed pt-0.5">{item}</p>
+          <ContentSection title="Practical Training">
+            <p className="text-muted leading-relaxed whitespace-pre-line">
+              {rich?.practical || `Practical training for ${course.name} is conducted through guided exercises, demonstrations and assignments. Students apply each topic in lab-style sessions and complete a short project activity where relevant.`}
+            </p>
+          </ContentSection>
+
+          {syllabus.length > 0 && (
+            <ContentSection title="Course Modules / Syllabus" icon={FileText}>
+              <div className="space-y-4">
+                {syllabus.map((m, i) => (
+                  <div key={i} className="rounded-xl border border-line bg-white p-5">
+                    <div className="flex items-start gap-4">
+                      <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary-light text-primary text-xs font-bold">{i + 1}</span>
+                      <div>
+                        <h3 className="font-heading font-bold text-ink">{m.title}</h3>
+                        <p className="mt-1 text-sm text-muted leading-relaxed">{m.text}</p>
+                      </div>
+                    </div>
                   </div>
                 ))}
               </div>
-            </div>
+            </ContentSection>
           )}
 
+          <ContentSection title="Who Can Join This Course?" icon={Users}>
+            <p className="text-muted leading-relaxed">
+              {rich?.who || `This course is suitable for ${categoryName} students at beginner to intermediate level. Beginners can join, and prior knowledge is not mandatory unless specifically required for the subject.`}
+            </p>
+          </ContentSection>
+
+          <ContentSection title="Skills You Will Gain" icon={Wrench}>
+            <ul className="grid gap-3 sm:grid-cols-2">
+              {(rich?.skills || [`Practical understanding of ${course.name}`, 'Academic project support', 'Clear documentation and presentation habits']).map((skill, i) => (
+                <li key={i} className="rounded-lg border border-line bg-primary-light/30 px-4 py-3 flex items-start gap-3">
+                  <GraduationCap size={18} className="text-primary shrink-0 mt-0.5" />
+                  <span className="text-sm text-ink leading-relaxed">{skill}</span>
+                </li>
+              ))}
+            </ul>
+          </ContentSection>
+
           <div className="mt-10 rounded-xl border border-line bg-primary-light/40 p-6">
-            <h3 className="font-heading font-bold text-ink mb-3">Training Mode Availability</h3>
-            <div className="flex flex-wrap gap-3">
-              <span className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm border ${onlineAvailable ? 'bg-white border-[#F2DFC9] text-ink' : 'bg-[#F7F7F7] border-line text-muted line-through'}`}>
-                <Monitor size={15} className={onlineAvailable ? 'text-primary' : 'text-muted'} /> Online Classes
-              </span>
-              <span className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm border ${offlineAvailable ? 'bg-white border-[#F2DFC9] text-ink' : 'bg-[#F7F7F7] border-line text-muted line-through'}`}>
-                <Building2 size={15} className={offlineAvailable ? 'text-primary' : 'text-muted'} /> Offline Classes
-              </span>
+            <h3 className="font-heading font-bold text-ink mb-4">Training Mode Availability</h3>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div className={`rounded-lg border bg-white p-4 ${onlineAvailable ? 'border-[#F2DFC9]' : 'border-line opacity-60'}`}>
+                <div className="flex items-center gap-2 text-ink font-semibold">
+                  <Monitor size={16} className="text-primary" /> Online Classes
+                </div>
+                <p className="mt-2 text-sm text-muted leading-relaxed">
+                  Learn remotely with trainer guidance and interactive sessions. Online learners can ask questions during live sessions and practise tasks at their own pace.
+                </p>
+              </div>
+              <div className={`rounded-lg border bg-white p-4 ${offlineAvailable ? 'border-[#F2DFC9]' : 'border-line opacity-60'}`}>
+                <div className="flex items-center gap-2 text-ink font-semibold">
+                  <Building2 size={16} className="text-primary" /> Offline Classes
+                </div>
+                <p className="mt-2 text-sm text-muted leading-relaxed">
+                  Attend in-person training with direct trainer interaction and practical guidance. Offline sessions include demonstrations, hands-on exercises and immediate doubt clearing.
+                </p>
+              </div>
             </div>
-            <p className="text-xs text-muted mt-3">You can select your preferred training mode on the enquiry page.</p>
+            <p className="text-sm text-muted mt-4">You can select your preferred training mode on the enquiry page.</p>
           </div>
 
           <div className="mt-10 pt-8 border-t border-line flex items-center justify-between gap-4 flex-wrap">
@@ -149,6 +177,17 @@ export default function CourseDetails() {
           </div>
         </div>
       </section>
+    </div>
+  );
+}
+
+function ContentSection({ title, icon: Icon, children }) {
+  return (
+    <div className="mt-10">
+      <h2 className="font-heading text-2xl font-bold text-ink flex items-center gap-2">
+        {Icon && <Icon size={22} className="text-primary" />} {title}
+      </h2>
+      <div className="mt-4">{children}</div>
     </div>
   );
 }
@@ -166,6 +205,18 @@ function parseList(val) {
   if (Array.isArray(val)) return val.filter(Boolean);
   return String(val)
     .split(/\r?\n/)
-    .map((s) => s.replace(/^[-*•]\s*/, '').trim())
+    .map((s) => s.replace(/^[-*]\s*/, '').trim())
     .filter(Boolean);
+}
+
+function mergeUnique(base, extra) {
+  const seen = new Set();
+  const result = [];
+  for (const item of [...base, ...extra]) {
+    const k = String(item || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+    if (!k || seen.has(k)) continue;
+    seen.add(k);
+    result.push(item);
+  }
+  return result;
 }
