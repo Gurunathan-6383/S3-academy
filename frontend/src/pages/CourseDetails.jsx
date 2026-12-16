@@ -40,13 +40,21 @@ export default function CourseDetails() {
   const rich = getCourseContent(course.name);
   const dbLearn = parseList(course.what_you_learn);
   const dbSyllabus = parseList(course.syllabus);
-  const learnItems = mergeUnique(rich?.learn || [], dbLearn);
+  const learnItems = rich?.learn?.length ? rich.learn.slice(0, 4) : dbLearn.slice(0, 4);
   const syllabus = rich?.modules?.length
-    ? rich.modules
-    : dbSyllabus.map((item, i) => ({ title: `Module ${i + 1}`, text: item }));
+    ? rich.modules.slice(0, 4)
+    : dbSyllabus.slice(0, 4).map((item, i) => ({ title: `Module ${i + 1}`, text: item }));
 
-  const aboutText = rich?.about || course.description || course.short_description || 'This course provides practical, hands-on training to help students build strong skills and confidence.';
+  const aboutText = rich?.about || course.description || course.short_description || 'This course provides practical training to help students build useful skills and confidence.';
   const descriptionText = rich?.description || course.description || '';
+  const skillItems = (rich?.skills?.length ? rich.skills : [
+    `Practical understanding of ${course.name}`,
+    'Academic project support',
+    'Presentation habits',
+    'Basic tool confidence',
+  ]).slice(0, 4);
+  const onlineText = rich?.mode?.online || 'Join live online classes with trainer guidance and regular practice tasks.';
+  const offlineText = rich?.mode?.offline || 'Attend in-person classes with demonstrations, exercises and immediate doubt clearing.';
 
   const categoryName = course.category === 'arts-science' ? 'Arts & Science' : 'Engineering';
   const backTo = course.category === 'arts-science' ? '/arts-science' : '/engineering';
@@ -129,7 +137,7 @@ export default function CourseDetails() {
             </ContentSection>
           )}
 
-          <ContentSection title="Who Can Join This Course?" icon={Users}>
+          <ContentSection title="Who Can Join?" icon={Users}>
             <p className="text-muted leading-relaxed">
               {rich?.who || `This course is suitable for ${categoryName} students at beginner to intermediate level. Beginners can join, and prior knowledge is not mandatory unless specifically required for the subject.`}
             </p>
@@ -137,7 +145,7 @@ export default function CourseDetails() {
 
           <ContentSection title="Skills You Will Gain" icon={Wrench}>
             <ul className="grid gap-3 sm:grid-cols-2">
-              {(rich?.skills || [`Practical understanding of ${course.name}`, 'Academic project support', 'Clear documentation and presentation habits']).map((skill, i) => (
+              {skillItems.map((skill, i) => (
                 <li key={i} className="rounded-lg border border-line bg-primary-light/30 px-4 py-3 flex items-start gap-3">
                   <GraduationCap size={18} className="text-primary shrink-0 mt-0.5" />
                   <span className="text-sm text-ink leading-relaxed">{skill}</span>
@@ -154,7 +162,7 @@ export default function CourseDetails() {
                   <Monitor size={16} className="text-primary" /> Online Classes
                 </div>
                 <p className="mt-2 text-sm text-muted leading-relaxed">
-                  Learn remotely with trainer guidance and interactive sessions. Online learners can ask questions during live sessions and practise tasks at their own pace.
+                  {onlineText}
                 </p>
               </div>
               <div className={`rounded-lg border bg-white p-4 ${offlineAvailable ? 'border-[#F2DFC9]' : 'border-line opacity-60'}`}>
@@ -162,7 +170,7 @@ export default function CourseDetails() {
                   <Building2 size={16} className="text-primary" /> Offline Classes
                 </div>
                 <p className="mt-2 text-sm text-muted leading-relaxed">
-                  Attend in-person training with direct trainer interaction and practical guidance. Offline sessions include demonstrations, hands-on exercises and immediate doubt clearing.
+                  {offlineText}
                 </p>
               </div>
             </div>
@@ -207,16 +215,4 @@ function parseList(val) {
     .split(/\r?\n/)
     .map((s) => s.replace(/^[-*]\s*/, '').trim())
     .filter(Boolean);
-}
-
-function mergeUnique(base, extra) {
-  const seen = new Set();
-  const result = [];
-  for (const item of [...base, ...extra]) {
-    const k = String(item || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
-    if (!k || seen.has(k)) continue;
-    seen.add(k);
-    result.push(item);
-  }
-  return result;
 }

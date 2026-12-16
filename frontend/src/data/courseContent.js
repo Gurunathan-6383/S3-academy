@@ -1,2505 +1,1995 @@
-// Rich, course-specific content for View Details pages.
-// Added for display only; existing admin-managed course records are not modified.
+// Concise, course-specific content for View Details pages.
+// Display-only data; existing admin-managed course records are not modified.
 
 const content = [
   {
     "match": [
       "c programming"
     ],
-    "about": "C Programming focuses on foundational programming and structured problem solving. The course explains the important concepts in a clear, student-friendly way and connects them to the type of work students will actually do in labs, assignments and academic projects.\n\nStudents learn program structure, variables, data types, operators, control statements, functions, arrays, strings, pointers and structures. The training is designed to build confidence step by step, starting with the basics and moving towards practical application. This makes the course useful not only for exams, but also for real academic and career preparation.\n\nThe practical importance of C Programming lies in how it helps students apply classroom knowledge to real problems. By the end of the course, learners should be able to handle practical tasks more independently, explain their methods clearly and use the subject confidently in higher studies or project work.",
-    "description": "The course covers program structure, variables, data types, operators, control statements, functions, arrays, strings, pointers and structures, with each topic introduced through simple explanations and reinforced with examples. Students are guided on how to use a C compiler and a code editor, understand the logic behind each step and avoid common mistakes.\n\nThe learning approach combines theory with practice. Trainers demonstrate key procedures, students attempt guided exercises, and each session ends with application-based tasks or short assignments. writing, compiling and debugging small programs are used throughout the course so learners can connect theoretical ideas with observable results.\n\nSpecial attention is given to clarity, accuracy and confidence. Instead of memorising steps, students are encouraged to understand why each concept matters and how it can be used in different situations. This approach helps them in internal assessments, lab work, project discussions and future learning.",
+    "about": "This course teaches you how to write programs in the C language. It is a good starting point for college students who want strong coding basics.",
+    "description": "You will learn variables, loops, functions, arrays, pointers, and file handling. Practice uses the GCC compiler, VS Code, and the GDB debugger.",
     "learn": [
-      "Understand the core principles of foundational programming and structured problem solving",
-      "Explain and apply key topics including program structure, variables, data types, operators, control statements, functions, arrays, strings, pointers and structures",
-      "Use a C compiler and a code editor with basic confidence",
-      "Follow a structured approach to practical tasks and assignments",
-      "Apply concepts to academic exercises and real problem situations",
-      "Identify and correct common errors through guided practice",
-      "Document work, results and observations in a clear manner",
-      "Complete calculator, pattern programs and basic data-handling exercises with trainer guidance"
+      "Write and run C programs",
+      "Use loops and functions",
+      "Work with arrays and pointers",
+      "Debug code with GDB"
     ],
-    "practical": "Hands-on training is conducted through demonstrations, guided practice and independent assignments. The trainer first shows how a task should be performed, explains the expected result and highlights common errors. Students then perform similar exercises themselves while the trainer provides individual guidance.\n\nPractical sessions include writing, compiling and debugging small programs. Students also work on calculator, pattern programs and basic data-handling exercises, allowing them to apply what they have learned in a focused way. This regular practice helps learners build accuracy, confidence and a clear understanding of how the subject is used outside textbooks.",
+    "practical": "You will solve lab tasks like calculators, patterns, and small file programs. Each session includes coding, compiling, and fixing errors.",
     "modules": [
       {
-        "title": "Module 1: Foundations and Overview",
-        "text": "Introduction to C Programming, basic terminology, relevance, and the core idea behind foundational programming and structured problem solving."
+        "title": "Module 1: C Basics",
+        "text": "Learn syntax, data types, and input/output using GCC and VS Code."
       },
       {
-        "title": "Module 2: Core Concepts and Tools",
-        "text": "Detailed study of program structure, variables, data types, operators, control statements, functions, arrays, strings, pointers and structures, including guided use of a C compiler and a code editor."
+        "title": "Module 2: Logic and Functions",
+        "text": "Practice conditions, loops, and reusable functions in C programs."
       },
       {
-        "title": "Module 3: Guided Practice and Applications",
-        "text": "writing, compiling and debugging small programs with trainer support, focusing on accuracy and method."
-      },
-      {
-        "title": "Module 4: Intermediate Problem Solving",
-        "text": "Applying concepts to slightly more complex exercises, assignments and real academic scenarios."
-      },
-      {
-        "title": "Module 5: Project Work and Review",
-        "text": "Students complete calculator, pattern programs and basic data-handling exercises, review their work and learn how to present results clearly."
+        "title": "Module 3: Pointers and Files",
+        "text": "Use pointers, arrays, and basic file handling with GDB for debugging."
       }
     ],
-    "who": "This course is suitable for first-year Engineering students and beginners who want a strong programming base. No prior programming experience is required. The sessions are paced so beginners can follow the foundations while students with some background can strengthen their practical understanding.",
+    "who": "This course suits BCA, BSc CS, and engineering students new to coding. Basic computer use is enough to begin.",
     "skills": [
-      "Foundational programming and structured problem solving understanding",
-      "Hands-on use of a C compiler and a code editor",
-      "Practical problem solving",
-      "Assignment and project handling",
-      "Clear documentation and reporting",
-      "logical thinking, program debugging, structured coding and confidence in lab exercises"
-    ]
+      "Procedural coding",
+      "Memory basics",
+      "Problem solving",
+      "Command-line compiling"
+    ],
+    "mode": {
+      "online": "Live online classes include coding demos and remote help for C lab work.",
+      "offline": "Classroom lab sessions let you practice C programs on computers with GCC installed."
+    }
   },
   {
     "match": [
       "c"
     ],
-    "about": "C++ focuses on object-oriented programming and efficient application development. The course explains the important concepts in a clear, student-friendly way and connects them to the type of work students will actually do in labs, assignments and academic projects.\n\nStudents learn C++ syntax, functions, arrays, pointers, classes, objects, constructors, inheritance, polymorphism, encapsulation and file handling. The training is designed to build confidence step by step, starting with the basics and moving towards practical application. This makes the course useful not only for exams, but also for real academic and career preparation.\n\nThe practical importance of C++ lies in how it helps students apply classroom knowledge to real problems. By the end of the course, learners should be able to handle practical tasks more independently, explain their methods clearly and use the subject confidently in higher studies or project work.",
-    "description": "The course covers C++ syntax, functions, arrays, pointers, classes, objects, constructors, inheritance, polymorphism, encapsulation and file handling, with each topic introduced through simple explanations and reinforced with examples. Students are guided on how to use a modern C++ compiler and an IDE, understand the logic behind each step and avoid common mistakes.\n\nThe learning approach combines theory with practice. Trainers demonstrate key procedures, students attempt guided exercises, and each session ends with application-based tasks or short assignments. coding exercises, OOP demonstrations and debugging practice are used throughout the course so learners can connect theoretical ideas with observable results.\n\nSpecial attention is given to clarity, accuracy and confidence. Instead of memorising steps, students are encouraged to understand why each concept matters and how it can be used in different situations. This approach helps them in internal assessments, lab work, project discussions and future learning.",
+    "about": "This course teaches C++ programming with a focus on object-oriented coding. It helps college students prepare for projects, labs, and interviews.",
+    "description": "You will learn C++ syntax, classes, inheritance, and the Standard Template Library (STL). Practice uses the g++ compiler, VS Code, and CMake.",
     "learn": [
-      "Understand the core principles of object-oriented programming and efficient application development",
-      "Explain and apply key topics including C++ syntax, functions, arrays, pointers, classes, objects, constructors, inheritance, polymorphism, encapsulation and file handling",
-      "Use a modern C++ compiler and an IDE with basic confidence",
-      "Follow a structured approach to practical tasks and assignments",
-      "Apply concepts to academic exercises and real problem situations",
-      "Identify and correct common errors through guided practice",
-      "Document work, results and observations in a clear manner",
-      "Complete a small class-based application and file-based record program with trainer guidance"
+      "Write C++ programs with g++",
+      "Create classes and objects",
+      "Use inheritance and polymorphism",
+      "Work with STL containers"
     ],
-    "practical": "Hands-on training is conducted through demonstrations, guided practice and independent assignments. The trainer first shows how a task should be performed, explains the expected result and highlights common errors. Students then perform similar exercises themselves while the trainer provides individual guidance.\n\nPractical sessions include coding exercises, OOP demonstrations and debugging practice. Students also work on a small class-based application and file-based record program, allowing them to apply what they have learned in a focused way. This regular practice helps learners build accuracy, confidence and a clear understanding of how the subject is used outside textbooks.",
+    "practical": "You will build small console apps like a student record system. Lab time is spent writing, compiling, and testing C++ code.",
     "modules": [
       {
-        "title": "Module 1: Foundations and Overview",
-        "text": "Introduction to C++, basic terminology, relevance, and the core idea behind object-oriented programming and efficient application development."
+        "title": "Module 1: C++ Basics",
+        "text": "Learn syntax, data types, and control flow using g++ and VS Code."
       },
       {
-        "title": "Module 2: Core Concepts and Tools",
-        "text": "Detailed study of C++ syntax, functions, arrays, pointers, classes, objects, constructors, inheritance, polymorphism, encapsulation and file handling, including guided use of a modern C++ compiler and an IDE."
+        "title": "Module 2: Object-Oriented Programming",
+        "text": "Build classes, objects, and inheritance-based programs in C++."
       },
       {
-        "title": "Module 3: Guided Practice and Applications",
-        "text": "coding exercises, OOP demonstrations and debugging practice with trainer support, focusing on accuracy and method."
-      },
-      {
-        "title": "Module 4: Intermediate Problem Solving",
-        "text": "Applying concepts to slightly more complex exercises, assignments and real academic scenarios."
-      },
-      {
-        "title": "Module 5: Project Work and Review",
-        "text": "Students complete a small class-based application and file-based record program, review their work and learn how to present results clearly."
+        "title": "Module 3: STL and Projects",
+        "text": "Use STL tools and CMake to build and test a small C++ project."
       }
     ],
-    "who": "This course is suitable for Engineering students learning OOP and computer science fundamentals. Basic computer knowledge is sufficient; prior C programming is helpful but not mandatory. The sessions are paced so beginners can follow the foundations while students with some background can strengthen their practical understanding.",
+    "who": "CS, IT, and engineering students can take this course. Knowing basic C or any programming language is helpful.",
     "skills": [
-      "Object-oriented programming and efficient application development understanding",
-      "Hands-on use of a modern C++ compiler and an IDE",
-      "Practical problem solving",
-      "Assignment and project handling",
-      "Clear documentation and reporting",
-      "object-oriented design, reusable coding, problem solving and readiness for data structures"
-    ]
+      "Object-oriented design",
+      "STL usage",
+      "Code organization",
+      "Basic project building"
+    ],
+    "mode": {
+      "online": "Online sessions include live C++ coding and practice from your own laptop.",
+      "offline": "In-person lab classes provide systems set up with g++ and VS Code."
+    }
   },
   {
     "match": [
       "java"
     ],
-    "about": "Java focuses on core Java programming and object-oriented application development. The course explains the important concepts in a clear, student-friendly way and connects them to the type of work students will actually do in labs, assignments and academic projects.\n\nStudents learn Java syntax, data types, control flow, classes, objects, inheritance, interfaces, collections, exception handling and basic GUI concepts. The training is designed to build confidence step by step, starting with the basics and moving towards practical application. This makes the course useful not only for exams, but also for real academic and career preparation.\n\nThe practical importance of Java lies in how it helps students apply classroom knowledge to real problems. By the end of the course, learners should be able to handle practical tasks more independently, explain their methods clearly and use the subject confidently in higher studies or project work.",
-    "description": "The course covers Java syntax, data types, control flow, classes, objects, inheritance, interfaces, collections, exception handling and basic GUI concepts, with each topic introduced through simple explanations and reinforced with examples. Students are guided on how to use JDK, an IDE such as Eclipse or IntelliJ, and Java libraries, understand the logic behind each step and avoid common mistakes.\n\nThe learning approach combines theory with practice. Trainers demonstrate key procedures, students attempt guided exercises, and each session ends with application-based tasks or short assignments. guided coding, exception-handling exercises and collection-based programs are used throughout the course so learners can connect theoretical ideas with observable results.\n\nSpecial attention is given to clarity, accuracy and confidence. Instead of memorising steps, students are encouraged to understand why each concept matters and how it can be used in different situations. This approach helps them in internal assessments, lab work, project discussions and future learning.",
+    "about": "This course teaches Java for building reliable applications. It is useful for college students who want a popular language for projects and placements.",
+    "description": "You will learn Java syntax, object-oriented programming, collections, and exception handling. Practice uses the JDK, IntelliJ IDEA, and Maven.",
     "learn": [
-      "Understand the core principles of core Java programming and object-oriented application development",
-      "Explain and apply key topics including Java syntax, data types, control flow, classes, objects, inheritance, interfaces, collections, exception handling and basic GUI concepts",
-      "Use JDK, an IDE such as Eclipse or IntelliJ, and Java libraries with basic confidence",
-      "Follow a structured approach to practical tasks and assignments",
-      "Apply concepts to academic exercises and real problem situations",
-      "Identify and correct common errors through guided practice",
-      "Document work, results and observations in a clear manner",
-      "Complete a small console application using classes and collections with trainer guidance"
+      "Write Java programs with the JDK",
+      "Build classes using OOP",
+      "Use collections like List and Map",
+      "Handle errors with exceptions"
     ],
-    "practical": "Hands-on training is conducted through demonstrations, guided practice and independent assignments. The trainer first shows how a task should be performed, explains the expected result and highlights common errors. Students then perform similar exercises themselves while the trainer provides individual guidance.\n\nPractical sessions include guided coding, exception-handling exercises and collection-based programs. Students also work on a small console application using classes and collections, allowing them to apply what they have learned in a focused way. This regular practice helps learners build accuracy, confidence and a clear understanding of how the subject is used outside textbooks.",
+    "practical": "You will create lab programs such as a banking app or grade tracker. Sessions include coding in IntelliJ IDEA, running, and debugging.",
     "modules": [
       {
-        "title": "Module 1: Foundations and Overview",
-        "text": "Introduction to Java, basic terminology, relevance, and the core idea behind core Java programming and object-oriented application development."
+        "title": "Module 1: Java Basics",
+        "text": "Set up the JDK and learn syntax, data types, and control flow."
       },
       {
-        "title": "Module 2: Core Concepts and Tools",
-        "text": "Detailed study of Java syntax, data types, control flow, classes, objects, inheritance, interfaces, collections, exception handling and basic GUI concepts, including guided use of JDK, an IDE such as Eclipse or IntelliJ, and Java libraries."
+        "title": "Module 2: OOP in Java",
+        "text": "Create classes, objects, inheritance, and interfaces in Java."
       },
       {
-        "title": "Module 3: Guided Practice and Applications",
-        "text": "guided coding, exception-handling exercises and collection-based programs with trainer support, focusing on accuracy and method."
-      },
-      {
-        "title": "Module 4: Intermediate Problem Solving",
-        "text": "Applying concepts to slightly more complex exercises, assignments and real academic scenarios."
-      },
-      {
-        "title": "Module 5: Project Work and Review",
-        "text": "Students complete a small console application using classes and collections, review their work and learn how to present results clearly."
+        "title": "Module 3: Collections and Projects",
+        "text": "Use collections, handle exceptions, and build a small Maven project."
       }
     ],
-    "who": "This course is suitable for CSE, IT and computer-focused Arts & Science students. Beginners can join; basic programming logic is useful. The sessions are paced so beginners can follow the foundations while students with some background can strengthen their practical understanding.",
+    "who": "UG and PG students in CS, IT, or engineering can join this course. Basic computer knowledge is enough to start.",
     "skills": [
-      "Core Java programming and object-oriented application development understanding",
-      "Hands-on use of JDK, an IDE such as Eclipse or IntelliJ, and Java libraries",
-      "Practical problem solving",
-      "Assignment and project handling",
-      "Clear documentation and reporting",
-      "Java coding, OOP implementation, exception handling and academic project development"
-    ]
+      "Java coding",
+      "OOP design",
+      "Collection handling",
+      "IDE debugging"
+    ],
+    "mode": {
+      "online": "Live online classes include instructor-led Java coding and remote lab support.",
+      "offline": "On-campus labs provide JDK and IDE setups for hands-on Java practice."
+    }
   },
   {
     "match": [
       "python"
     ],
-    "about": "Python focuses on Python programming and practical problem solving. The course explains the important concepts in a clear, student-friendly way and connects them to the type of work students will actually do in labs, assignments and academic projects.\n\nStudents learn Python syntax, data structures, functions, modules, file handling, error handling and introductory libraries. The training is designed to build confidence step by step, starting with the basics and moving towards practical application. This makes the course useful not only for exams, but also for real academic and career preparation.\n\nThe practical importance of Python lies in how it helps students apply classroom knowledge to real problems. By the end of the course, learners should be able to handle practical tasks more independently, explain their methods clearly and use the subject confidently in higher studies or project work.",
-    "description": "The course covers Python syntax, data structures, functions, modules, file handling, error handling and introductory libraries, with each topic introduced through simple explanations and reinforced with examples. Students are guided on how to use Python, IDLE or VS Code, and commonly used standard libraries, understand the logic behind each step and avoid common mistakes.\n\nThe learning approach combines theory with practice. Trainers demonstrate key procedures, students attempt guided exercises, and each session ends with application-based tasks or short assignments. interactive coding exercises, practical assignments and short problem-solving tasks are used throughout the course so learners can connect theoretical ideas with observable results.\n\nSpecial attention is given to clarity, accuracy and confidence. Instead of memorising steps, students are encouraged to understand why each concept matters and how it can be used in different situations. This approach helps them in internal assessments, lab work, project discussions and future learning.",
+    "about": "This course teaches Python programming from the basics. It suits college students who want an easy language for projects and automation.",
+    "description": "You will learn Python syntax, data types, loops, functions, and file handling. Practice uses Python 3, VS Code, Jupyter Notebook, and pip.",
     "learn": [
-      "Understand the core principles of Python programming and practical problem solving",
-      "Explain and apply key topics including Python syntax, data structures, functions, modules, file handling, error handling and introductory libraries",
-      "Use Python, IDLE or VS Code, and commonly used standard libraries with basic confidence",
-      "Follow a structured approach to practical tasks and assignments",
-      "Apply concepts to academic exercises and real problem situations",
-      "Identify and correct common errors through guided practice",
-      "Document work, results and observations in a clear manner",
-      "Complete a small automation or data-processing script with trainer guidance"
+      "Write Python 3 scripts",
+      "Use lists, dictionaries, and sets",
+      "Create functions and modules",
+      "Read and write files"
     ],
-    "practical": "Hands-on training is conducted through demonstrations, guided practice and independent assignments. The trainer first shows how a task should be performed, explains the expected result and highlights common errors. Students then perform similar exercises themselves while the trainer provides individual guidance.\n\nPractical sessions include interactive coding exercises, practical assignments and short problem-solving tasks. Students also work on a small automation or data-processing script, allowing them to apply what they have learned in a focused way. This regular practice helps learners build accuracy, confidence and a clear understanding of how the subject is used outside textbooks.",
+    "practical": "You will work on small tasks like data cleanup scripts and simple calculators. Classes include coding practice in VS Code or Jupyter Notebook.",
     "modules": [
       {
-        "title": "Module 1: Foundations and Overview",
-        "text": "Introduction to Python, basic terminology, relevance, and the core idea behind Python programming and practical problem solving."
+        "title": "Module 1: Python Basics",
+        "text": "Learn Python syntax, variables, and input/output with Python 3."
       },
       {
-        "title": "Module 2: Core Concepts and Tools",
-        "text": "Detailed study of Python syntax, data structures, functions, modules, file handling, error handling and introductory libraries, including guided use of Python, IDLE or VS Code, and commonly used standard libraries."
+        "title": "Module 2: Data and Logic",
+        "text": "Practice loops, conditions, and common Python data structures."
       },
       {
-        "title": "Module 3: Guided Practice and Applications",
-        "text": "interactive coding exercises, practical assignments and short problem-solving tasks with trainer support, focusing on accuracy and method."
-      },
-      {
-        "title": "Module 4: Intermediate Problem Solving",
-        "text": "Applying concepts to slightly more complex exercises, assignments and real academic scenarios."
-      },
-      {
-        "title": "Module 5: Project Work and Review",
-        "text": "Students complete a small automation or data-processing script, review their work and learn how to present results clearly."
+        "title": "Module 3: Files and Mini Project",
+        "text": "Handle files, use pip packages, and build a small Python project."
       }
     ],
-    "who": "This course is suitable for Engineering and Arts & Science students who want an accessible first programming language. No prior coding experience is needed. The sessions are paced so beginners can follow the foundations while students with some background can strengthen their practical understanding.",
+    "who": "Students from any college stream can join, even without coding experience. Basic computer skills are the only need.",
     "skills": [
-      "Python programming and practical problem solving understanding",
-      "Hands-on use of Python, IDLE or VS Code, and commonly used standard libraries",
-      "Practical problem solving",
-      "Assignment and project handling",
-      "Clear documentation and reporting",
-      "Python programming, automation basics, data handling and practical problem solving"
-    ]
+      "Python scripting",
+      "Data handling",
+      "File operations",
+      "Package use with pip"
+    ],
+    "mode": {
+      "online": "Online classes use live Python demos in Jupyter Notebook for home practice.",
+      "offline": "Classroom sessions provide guided lab time for writing Python programs in VS Code."
+    }
   },
   {
     "match": [
       "full stack development"
     ],
-    "about": "Full Stack Development focuses on complete web application development from front end to back end. The course explains the important concepts in a clear, student-friendly way and connects them to the type of work students will actually do in labs, assignments and academic projects.\n\nStudents learn HTML, CSS, JavaScript, React basics, Node.js, Express, REST APIs, databases, authentication and deployment basics. The training is designed to build confidence step by step, starting with the basics and moving towards practical application. This makes the course useful not only for exams, but also for real academic and career preparation.\n\nThe practical importance of Full Stack Development lies in how it helps students apply classroom knowledge to real problems. By the end of the course, learners should be able to handle practical tasks more independently, explain their methods clearly and use the subject confidently in higher studies or project work.",
-    "description": "The course covers HTML, CSS, JavaScript, React basics, Node.js, Express, REST APIs, databases, authentication and deployment basics, with each topic introduced through simple explanations and reinforced with examples. Students are guided on how to use VS Code, browser developer tools, Node.js, npm and a database, understand the logic behind each step and avoid common mistakes.\n\nThe learning approach combines theory with practice. Trainers demonstrate key procedures, students attempt guided exercises, and each session ends with application-based tasks or short assignments. hands-on UI building, API development, debugging and integration exercises are used throughout the course so learners can connect theoretical ideas with observable results.\n\nSpecial attention is given to clarity, accuracy and confidence. Instead of memorising steps, students are encouraged to understand why each concept matters and how it can be used in different situations. This approach helps them in internal assessments, lab work, project discussions and future learning.",
+    "about": "This course teaches you to build complete web applications from front end to back end. It suits college students who want practical web project skills.",
+    "description": "You will learn HTML, CSS, JavaScript, React, Node.js, and REST API basics. The course also uses Git for version control.",
     "learn": [
-      "Understand the core principles of complete web application development from front end to back end",
-      "Explain and apply key topics including HTML, CSS, JavaScript, React basics, Node.js, Express, REST APIs, databases, authentication and deployment basics",
-      "Use VS Code, browser developer tools, Node.js, npm and a database with basic confidence",
-      "Follow a structured approach to practical tasks and assignments",
-      "Apply concepts to academic exercises and real problem situations",
-      "Identify and correct common errors through guided practice",
-      "Document work, results and observations in a clear manner",
-      "Complete a complete web application with frontend, backend and database with trainer guidance"
+      "Build pages with HTML and CSS",
+      "Add interactivity with JavaScript",
+      "Create UIs with React",
+      "Build APIs with Node.js"
     ],
-    "practical": "Hands-on training is conducted through demonstrations, guided practice and independent assignments. The trainer first shows how a task should be performed, explains the expected result and highlights common errors. Students then perform similar exercises themselves while the trainer provides individual guidance.\n\nPractical sessions include hands-on UI building, API development, debugging and integration exercises. Students also work on a complete web application with frontend, backend and database, allowing them to apply what they have learned in a focused way. This regular practice helps learners build accuracy, confidence and a clear understanding of how the subject is used outside textbooks.",
+    "practical": "You will build features like forms, dashboards, and data lists in lab sessions. Practice includes connecting a React front end to a Node.js API.",
     "modules": [
       {
-        "title": "Module 1: Foundations and Overview",
-        "text": "Introduction to Full Stack Development, basic terminology, relevance, and the core idea behind complete web application development from front end to back end."
+        "title": "Module 1: Front-End Basics",
+        "text": "Create responsive web pages using HTML, CSS, and JavaScript."
       },
       {
-        "title": "Module 2: Core Concepts and Tools",
-        "text": "Detailed study of HTML, CSS, JavaScript, React basics, Node.js, Express, REST APIs, databases, authentication and deployment basics, including guided use of VS Code, browser developer tools, Node.js, npm and a database."
+        "title": "Module 2: React and APIs",
+        "text": "Build React interfaces and connect them to Node.js REST APIs."
       },
       {
-        "title": "Module 3: Guided Practice and Applications",
-        "text": "hands-on UI building, API development, debugging and integration exercises with trainer support, focusing on accuracy and method."
-      },
-      {
-        "title": "Module 4: Intermediate Problem Solving",
-        "text": "Applying concepts to slightly more complex exercises, assignments and real academic scenarios."
-      },
-      {
-        "title": "Module 5: Project Work and Review",
-        "text": "Students complete a complete web application with frontend, backend and database, review their work and learn how to present results clearly."
+        "title": "Module 3: Full App Integration",
+        "text": "Combine front end, back end, and Git into one working web app."
       }
     ],
-    "who": "This course is suitable for Engineering and Arts & Science students interested in web development. Basic computer skills are enough; programming exposure is helpful. The sessions are paced so beginners can follow the foundations while students with some background can strengthen their practical understanding.",
+    "who": "College students from any stream interested in web apps can join. Basic computer knowledge is needed, and HTML familiarity helps.",
     "skills": [
-      "Complete web application development from front end to back end understanding",
-      "Hands-on use of VS Code, browser developer tools, Node.js, npm and a database",
-      "Practical problem solving",
-      "Assignment and project handling",
-      "Clear documentation and reporting",
-      "frontend development, backend APIs, database integration, debugging and project building"
-    ]
+      "Front-end coding",
+      "React development",
+      "API building",
+      "Git version control"
+    ],
+    "mode": {
+      "online": "Online sessions include live project building so you can code along remotely.",
+      "offline": "In-person classes provide lab support for building full stack features step by step."
+    }
   },
   {
     "match": [
       "mern stack"
     ],
-    "about": "MERN Stack focuses on modern JavaScript-based full stack development. The course explains the important concepts in a clear, student-friendly way and connects them to the type of work students will actually do in labs, assignments and academic projects.\n\nStudents learn MongoDB, Express, React, Node.js, REST APIs, state handling, database modeling and application deployment basics. The training is designed to build confidence step by step, starting with the basics and moving towards practical application. This makes the course useful not only for exams, but also for real academic and career preparation.\n\nThe practical importance of MERN Stack lies in how it helps students apply classroom knowledge to real problems. By the end of the course, learners should be able to handle practical tasks more independently, explain their methods clearly and use the subject confidently in higher studies or project work.",
-    "description": "The course covers MongoDB, Express, React, Node.js, REST APIs, state handling, database modeling and application deployment basics, with each topic introduced through simple explanations and reinforced with examples. Students are guided on how to use VS Code, Node.js, MongoDB, React developer tools and API testing tools, understand the logic behind each step and avoid common mistakes.\n\nThe learning approach combines theory with practice. Trainers demonstrate key procedures, students attempt guided exercises, and each session ends with application-based tasks or short assignments. component building, API testing, database operations and full stack integration are used throughout the course so learners can connect theoretical ideas with observable results.\n\nSpecial attention is given to clarity, accuracy and confidence. Instead of memorising steps, students are encouraged to understand why each concept matters and how it can be used in different situations. This approach helps them in internal assessments, lab work, project discussions and future learning.",
+    "about": "This course teaches web app development using MongoDB, Express.js, React, and Node.js. It is ideal for college students who want to focus on JavaScript projects.",
+    "description": "You will build React interfaces, Express APIs, and MongoDB data storage. The course also uses Postman for API testing and Git for tracking code.",
     "learn": [
-      "Understand the core principles of modern JavaScript-based full stack development",
-      "Explain and apply key topics including MongoDB, Express, React, Node.js, REST APIs, state handling, database modeling and application deployment basics",
-      "Use VS Code, Node.js, MongoDB, React developer tools and API testing tools with basic confidence",
-      "Follow a structured approach to practical tasks and assignments",
-      "Apply concepts to academic exercises and real problem situations",
-      "Identify and correct common errors through guided practice",
-      "Document work, results and observations in a clear manner",
-      "Complete a MERN-based application with user data and CRUD operations with trainer guidance"
+      "Build interfaces with React",
+      "Create APIs with Express.js",
+      "Store data in MongoDB",
+      "Test endpoints with Postman"
     ],
-    "practical": "Hands-on training is conducted through demonstrations, guided practice and independent assignments. The trainer first shows how a task should be performed, explains the expected result and highlights common errors. Students then perform similar exercises themselves while the trainer provides individual guidance.\n\nPractical sessions include component building, API testing, database operations and full stack integration. Students also work on a MERN-based application with user data and CRUD operations, allowing them to apply what they have learned in a focused way. This regular practice helps learners build accuracy, confidence and a clear understanding of how the subject is used outside textbooks.",
+    "practical": "You will build a MERN project like a task manager in guided labs. Practice includes making API routes and connecting them to React screens.",
     "modules": [
       {
-        "title": "Module 1: Foundations and Overview",
-        "text": "Introduction to MERN Stack, basic terminology, relevance, and the core idea behind modern JavaScript-based full stack development."
+        "title": "Module 1: React Front End",
+        "text": "Build interactive pages using React components, props, and state."
       },
       {
-        "title": "Module 2: Core Concepts and Tools",
-        "text": "Detailed study of MongoDB, Express, React, Node.js, REST APIs, state handling, database modeling and application deployment basics, including guided use of VS Code, Node.js, MongoDB, React developer tools and API testing tools."
+        "title": "Module 2: Node and Express Backend",
+        "text": "Create REST APIs with Node.js and Express.js for app data."
       },
       {
-        "title": "Module 3: Guided Practice and Applications",
-        "text": "component building, API testing, database operations and full stack integration with trainer support, focusing on accuracy and method."
-      },
-      {
-        "title": "Module 4: Intermediate Problem Solving",
-        "text": "Applying concepts to slightly more complex exercises, assignments and real academic scenarios."
-      },
-      {
-        "title": "Module 5: Project Work and Review",
-        "text": "Students complete a MERN-based application with user data and CRUD operations, review their work and learn how to present results clearly."
+        "title": "Module 3: MongoDB and Integration",
+        "text": "Connect MongoDB to your API and test the full app with Postman."
       }
     ],
-    "who": "This course is suitable for students who know basic web or programming concepts and want a modern stack. Basic HTML, CSS and JavaScript familiarity is recommended. The sessions are paced so beginners can follow the foundations while students with some background can strengthen their practical understanding.",
+    "who": "This course fits college students who know basic JavaScript. Familiarity with HTML, CSS, and JS fundamentals is recommended.",
     "skills": [
-      "Modern JavaScript-based full stack development understanding",
-      "Hands-on use of VS Code, Node.js, MongoDB, React developer tools and API testing tools",
-      "Practical problem solving",
-      "Assignment and project handling",
-      "Clear documentation and reporting",
-      "MERN development, API integration, database handling and full stack project experience"
-    ]
+      "MERN development",
+      "REST API design",
+      "MongoDB basics",
+      "API testing"
+    ],
+    "mode": {
+      "online": "Live online classes cover MERN coding with real-time API building and support.",
+      "offline": "Offline labs help you set up Node.js and MongoDB for hands-on MERN practice."
+    }
   },
   {
     "match": [
       "web development"
     ],
-    "about": "Web Development focuses on website creation and responsive front-end development. The course explains the important concepts in a clear, student-friendly way and connects them to the type of work students will actually do in labs, assignments and academic projects.\n\nStudents learn HTML, CSS, JavaScript, responsive layouts, forms, DOM manipulation and basic hosting concepts. The training is designed to build confidence step by step, starting with the basics and moving towards practical application. This makes the course useful not only for exams, but also for real academic and career preparation.\n\nThe practical importance of Web Development lies in how it helps students apply classroom knowledge to real problems. By the end of the course, learners should be able to handle practical tasks more independently, explain their methods clearly and use the subject confidently in higher studies or project work.",
-    "description": "The course covers HTML, CSS, JavaScript, responsive layouts, forms, DOM manipulation and basic hosting concepts, with each topic introduced through simple explanations and reinforced with examples. Students are guided on how to use VS Code, browsers, developer tools and simple deployment platforms, understand the logic behind each step and avoid common mistakes.\n\nThe learning approach combines theory with practice. Trainers demonstrate key procedures, students attempt guided exercises, and each session ends with application-based tasks or short assignments. page layout exercises, form handling, scripting practice and responsive design checks are used throughout the course so learners can connect theoretical ideas with observable results.\n\nSpecial attention is given to clarity, accuracy and confidence. Instead of memorising steps, students are encouraged to understand why each concept matters and how it can be used in different situations. This approach helps them in internal assessments, lab work, project discussions and future learning.",
+    "about": "This course teaches you how to create websites that work well in a browser. It is made for college students who want to start front-end projects.",
+    "description": "You will learn HTML for structure, CSS for styling, and JavaScript for interactivity. Practice uses VS Code and Chrome DevTools.",
     "learn": [
-      "Understand the core principles of website creation and responsive front-end development",
-      "Explain and apply key topics including HTML, CSS, JavaScript, responsive layouts, forms, DOM manipulation and basic hosting concepts",
-      "Use VS Code, browsers, developer tools and simple deployment platforms with basic confidence",
-      "Follow a structured approach to practical tasks and assignments",
-      "Apply concepts to academic exercises and real problem situations",
-      "Identify and correct common errors through guided practice",
-      "Document work, results and observations in a clear manner",
-      "Complete a responsive personal or service website with trainer guidance"
+      "Structure pages with HTML",
+      "Style layouts with CSS",
+      "Add interactivity with JavaScript",
+      "Use Chrome DevTools for testing"
     ],
-    "practical": "Hands-on training is conducted through demonstrations, guided practice and independent assignments. The trainer first shows how a task should be performed, explains the expected result and highlights common errors. Students then perform similar exercises themselves while the trainer provides individual guidance.\n\nPractical sessions include page layout exercises, form handling, scripting practice and responsive design checks. Students also work on a responsive personal or service website, allowing them to apply what they have learned in a focused way. This regular practice helps learners build accuracy, confidence and a clear understanding of how the subject is used outside textbooks.",
+    "practical": "You will build pages like a portfolio, landing page, and a form with validation. Labs include editing in VS Code and testing in the browser.",
     "modules": [
       {
-        "title": "Module 1: Foundations and Overview",
-        "text": "Introduction to Web Development, basic terminology, relevance, and the core idea behind website creation and responsive front-end development."
+        "title": "Module 1: HTML Structure",
+        "text": "Learn HTML tags, forms, and semantic elements for web pages."
       },
       {
-        "title": "Module 2: Core Concepts and Tools",
-        "text": "Detailed study of HTML, CSS, JavaScript, responsive layouts, forms, DOM manipulation and basic hosting concepts, including guided use of VS Code, browsers, developer tools and simple deployment platforms."
+        "title": "Module 2: CSS Styling",
+        "text": "Use CSS, Flexbox, and Grid to create responsive layouts."
       },
       {
-        "title": "Module 3: Guided Practice and Applications",
-        "text": "page layout exercises, form handling, scripting practice and responsive design checks with trainer support, focusing on accuracy and method."
-      },
-      {
-        "title": "Module 4: Intermediate Problem Solving",
-        "text": "Applying concepts to slightly more complex exercises, assignments and real academic scenarios."
-      },
-      {
-        "title": "Module 5: Project Work and Review",
-        "text": "Students complete a responsive personal or service website, review their work and learn how to present results clearly."
+        "title": "Module 3: JavaScript and Projects",
+        "text": "Add dynamic behavior with JavaScript and build a small website."
       }
     ],
-    "who": "This course is suitable for students from any branch who want to build websites. No advanced programming background is required. The sessions are paced so beginners can follow the foundations while students with some background can strengthen their practical understanding.",
+    "who": "Any college student interested in websites can join this course. No coding background is required, only basic computer skills.",
     "skills": [
-      "Website creation and responsive front-end development understanding",
-      "Hands-on use of VS Code, browsers, developer tools and simple deployment platforms",
-      "Practical problem solving",
-      "Assignment and project handling",
-      "Clear documentation and reporting",
-      "web page structure, styling, JavaScript basics, responsive design and deployment confidence"
-    ]
+      "HTML markup",
+      "CSS layout",
+      "JavaScript basics",
+      "Browser debugging"
+    ],
+    "mode": {
+      "online": "Online classes include live website demos and assignments you can test at home.",
+      "offline": "Offline lab sessions let you build and review websites with instructor support."
+    }
   },
   {
     "match": [
       "artificial intelligence"
     ],
-    "about": "Artificial Intelligence focuses on the fundamentals of intelligent systems and practical AI applications. The course explains the important concepts in a clear, student-friendly way and connects them to the type of work students will actually do in labs, assignments and academic projects.\n\nStudents learn AI concepts, problem formulation, search methods, knowledge representation, introductory machine learning and ethical considerations. The training is designed to build confidence step by step, starting with the basics and moving towards practical application. This makes the course useful not only for exams, but also for real academic and career preparation.\n\nThe practical importance of Artificial Intelligence lies in how it helps students apply classroom knowledge to real problems. By the end of the course, learners should be able to handle practical tasks more independently, explain their methods clearly and use the subject confidently in higher studies or project work.",
-    "description": "The course covers AI concepts, problem formulation, search methods, knowledge representation, introductory machine learning and ethical considerations, with each topic introduced through simple explanations and reinforced with examples. Students are guided on how to use Python basics and beginner-friendly AI libraries, understand the logic behind each step and avoid common mistakes.\n\nThe learning approach combines theory with practice. Trainers demonstrate key procedures, students attempt guided exercises, and each session ends with application-based tasks or short assignments. demonstrations, guided exercises and small intelligent-system tasks are used throughout the course so learners can connect theoretical ideas with observable results.\n\nSpecial attention is given to clarity, accuracy and confidence. Instead of memorising steps, students are encouraged to understand why each concept matters and how it can be used in different situations. This approach helps them in internal assessments, lab work, project discussions and future learning.",
+    "about": "This course introduces the main ideas of artificial intelligence and how AI solves problems. It helps college students try AI concepts with simple Python examples.",
+    "description": "You will study search methods, rule-based systems, and basic machine learning ideas. Hands-on work uses Python, NumPy, and pandas.",
     "learn": [
-      "Understand the core principles of the fundamentals of intelligent systems and practical AI applications",
-      "Explain and apply key topics including AI concepts, problem formulation, search methods, knowledge representation, introductory machine learning and ethical considerations",
-      "Use Python basics and beginner-friendly AI libraries with basic confidence",
-      "Follow a structured approach to practical tasks and assignments",
-      "Apply concepts to academic exercises and real problem situations",
-      "Identify and correct common errors through guided practice",
-      "Document work, results and observations in a clear manner",
-      "Complete a simple rule-based or introductory AI demonstration with trainer guidance"
+      "Understand common AI problem types",
+      "Apply basic search methods",
+      "Work with data using NumPy and pandas",
+      "Build simple AI models in Python"
     ],
-    "practical": "Hands-on training is conducted through demonstrations, guided practice and independent assignments. The trainer first shows how a task should be performed, explains the expected result and highlights common errors. Students then perform similar exercises themselves while the trainer provides individual guidance.\n\nPractical sessions include demonstrations, guided exercises and small intelligent-system tasks. Students also work on a simple rule-based or introductory AI demonstration, allowing them to apply what they have learned in a focused way. This regular practice helps learners build accuracy, confidence and a clear understanding of how the subject is used outside textbooks.",
+    "practical": "You will run labs like path-finding tasks and small classifier demos. Sessions use Python notebooks to test ideas and see results.",
     "modules": [
       {
-        "title": "Module 1: Foundations and Overview",
-        "text": "Introduction to Artificial Intelligence, basic terminology, relevance, and the core idea behind the fundamentals of intelligent systems and practical AI applications."
+        "title": "Module 1: AI Foundations",
+        "text": "Learn what AI is and how problems are represented."
       },
       {
-        "title": "Module 2: Core Concepts and Tools",
-        "text": "Detailed study of AI concepts, problem formulation, search methods, knowledge representation, introductory machine learning and ethical considerations, including guided use of Python basics and beginner-friendly AI libraries."
+        "title": "Module 2: Search and Decisions",
+        "text": "Practice search strategies and rule-based methods with small examples."
       },
       {
-        "title": "Module 3: Guided Practice and Applications",
-        "text": "demonstrations, guided exercises and small intelligent-system tasks with trainer support, focusing on accuracy and method."
-      },
-      {
-        "title": "Module 4: Intermediate Problem Solving",
-        "text": "Applying concepts to slightly more complex exercises, assignments and real academic scenarios."
-      },
-      {
-        "title": "Module 5: Project Work and Review",
-        "text": "Students complete a simple rule-based or introductory AI demonstration, review their work and learn how to present results clearly."
+        "title": "Module 3: Data and Mini Project",
+        "text": "Use Python, NumPy, and pandas to build and review a small AI demo."
       }
     ],
-    "who": "This course is suitable for students curious about AI from Engineering and Science backgrounds. Basic programming knowledge is helpful. The sessions are paced so beginners can follow the foundations while students with some background can strengthen their practical understanding.",
+    "who": "Engineering, science, and computer application students can join this course. Basic Python and school-level math are helpful.",
     "skills": [
-      "The fundamentals of intelligent systems and practical AI applications understanding",
-      "Hands-on use of Python basics and beginner-friendly AI libraries",
-      "Practical problem solving",
-      "Assignment and project handling",
-      "Clear documentation and reporting",
-      "AI fundamentals, problem modeling, introductory ML awareness and applied thinking"
-    ]
+      "AI basics",
+      "Python data handling",
+      "Simple model building",
+      "Result checking"
+    ],
+    "mode": {
+      "online": "Online classes combine concept lessons with live Python notebook demos.",
+      "offline": "Offline sessions include guided lab work to test AI examples in class."
+    }
   },
   {
     "match": [
       "machine learning"
     ],
-    "about": "Machine Learning focuses on machine learning concepts and hands-on model building. The course explains the important concepts in a clear, student-friendly way and connects them to the type of work students will actually do in labs, assignments and academic projects.\n\nStudents learn data preparation, supervised learning, regression, classification, model evaluation, overfitting and introductory model deployment. The training is designed to build confidence step by step, starting with the basics and moving towards practical application. This makes the course useful not only for exams, but also for real academic and career preparation.\n\nThe practical importance of Machine Learning lies in how it helps students apply classroom knowledge to real problems. By the end of the course, learners should be able to handle practical tasks more independently, explain their methods clearly and use the subject confidently in higher studies or project work.",
-    "description": "The course covers data preparation, supervised learning, regression, classification, model evaluation, overfitting and introductory model deployment, with each topic introduced through simple explanations and reinforced with examples. Students are guided on how to use Python, NumPy, pandas, scikit-learn and Jupyter notebooks, understand the logic behind each step and avoid common mistakes.\n\nThe learning approach combines theory with practice. Trainers demonstrate key procedures, students attempt guided exercises, and each session ends with application-based tasks or short assignments. dataset exploration, model training, evaluation and result interpretation are used throughout the course so learners can connect theoretical ideas with observable results.\n\nSpecial attention is given to clarity, accuracy and confidence. Instead of memorising steps, students are encouraged to understand why each concept matters and how it can be used in different situations. This approach helps them in internal assessments, lab work, project discussions and future learning.",
+    "about": "This course teaches how machine learning models learn patterns from data. It gives college students practical skills for entry-level data modeling.",
+    "description": "You will learn data preparation, supervised learning, and model evaluation using Python. Tools include scikit-learn, pandas, and Jupyter Notebook.",
     "learn": [
-      "Understand the core principles of machine learning concepts and hands-on model building",
-      "Explain and apply key topics including data preparation, supervised learning, regression, classification, model evaluation, overfitting and introductory model deployment",
-      "Use Python, NumPy, pandas, scikit-learn and Jupyter notebooks with basic confidence",
-      "Follow a structured approach to practical tasks and assignments",
-      "Apply concepts to academic exercises and real problem situations",
-      "Identify and correct common errors through guided practice",
-      "Document work, results and observations in a clear manner",
-      "Complete a small predictive model using a real or sample dataset with trainer guidance"
+      "Prepare datasets for modeling",
+      "Train regression and classification models",
+      "Use scikit-learn workflows",
+      "Evaluate models with common metrics"
     ],
-    "practical": "Hands-on training is conducted through demonstrations, guided practice and independent assignments. The trainer first shows how a task should be performed, explains the expected result and highlights common errors. Students then perform similar exercises themselves while the trainer provides individual guidance.\n\nPractical sessions include dataset exploration, model training, evaluation and result interpretation. Students also work on a small predictive model using a real or sample dataset, allowing them to apply what they have learned in a focused way. This regular practice helps learners build accuracy, confidence and a clear understanding of how the subject is used outside textbooks.",
+    "practical": "You will build models for tasks like price prediction and classification. Labs include training, testing, and comparing results in Jupyter Notebook.",
     "modules": [
       {
-        "title": "Module 1: Foundations and Overview",
-        "text": "Introduction to Machine Learning, basic terminology, relevance, and the core idea behind machine learning concepts and hands-on model building."
+        "title": "Module 1: Data Preparation",
+        "text": "Learn the ML workflow and clean datasets using pandas."
       },
       {
-        "title": "Module 2: Core Concepts and Tools",
-        "text": "Detailed study of data preparation, supervised learning, regression, classification, model evaluation, overfitting and introductory model deployment, including guided use of Python, NumPy, pandas, scikit-learn and Jupyter notebooks."
+        "title": "Module 2: Supervised Learning",
+        "text": "Train regression and classification models with scikit-learn."
       },
       {
-        "title": "Module 3: Guided Practice and Applications",
-        "text": "dataset exploration, model training, evaluation and result interpretation with trainer support, focusing on accuracy and method."
-      },
-      {
-        "title": "Module 4: Intermediate Problem Solving",
-        "text": "Applying concepts to slightly more complex exercises, assignments and real academic scenarios."
-      },
-      {
-        "title": "Module 5: Project Work and Review",
-        "text": "Students complete a small predictive model using a real or sample dataset, review their work and learn how to present results clearly."
+        "title": "Module 3: Evaluation and Project",
+        "text": "Measure model performance and complete a small ML project."
       }
     ],
-    "who": "This course is suitable for CSE, IT, Mathematics, Statistics and Science students. Basic Python and mathematics are recommended. The sessions are paced so beginners can follow the foundations while students with some background can strengthen their practical understanding.",
+    "who": "CS, IT, engineering, and statistics students can take this course. Basic Python and introductory math will help.",
     "skills": [
-      "Machine learning concepts and hands-on model building understanding",
-      "Hands-on use of Python, NumPy, pandas, scikit-learn and Jupyter notebooks",
-      "Practical problem solving",
-      "Assignment and project handling",
-      "Clear documentation and reporting",
-      "data handling, model training, evaluation, interpretation and practical ML workflow"
-    ]
+      "Data preprocessing",
+      "Model training",
+      "Model evaluation",
+      "scikit-learn use"
+    ],
+    "mode": {
+      "online": "Online sessions use live Jupyter Notebook labs for model training and testing.",
+      "offline": "Offline classes provide lab time for running scikit-learn experiments with guidance."
+    }
   },
   {
     "match": [
       "data science"
     ],
-    "about": "Data Science focuses on data analysis, visualization and introductory predictive modeling. The course explains the important concepts in a clear, student-friendly way and connects them to the type of work students will actually do in labs, assignments and academic projects.\n\nStudents learn data cleaning, exploratory analysis, visualization, statistics basics, feature handling and introductory machine learning. The training is designed to build confidence step by step, starting with the basics and moving towards practical application. This makes the course useful not only for exams, but also for real academic and career preparation.\n\nThe practical importance of Data Science lies in how it helps students apply classroom knowledge to real problems. By the end of the course, learners should be able to handle practical tasks more independently, explain their methods clearly and use the subject confidently in higher studies or project work.",
-    "description": "The course covers data cleaning, exploratory analysis, visualization, statistics basics, feature handling and introductory machine learning, with each topic introduced through simple explanations and reinforced with examples. Students are guided on how to use Python, pandas, NumPy, visualization libraries and notebooks, understand the logic behind each step and avoid common mistakes.\n\nThe learning approach combines theory with practice. Trainers demonstrate key procedures, students attempt guided exercises, and each session ends with application-based tasks or short assignments. working with datasets, creating charts and building simple predictive models are used throughout the course so learners can connect theoretical ideas with observable results.\n\nSpecial attention is given to clarity, accuracy and confidence. Instead of memorising steps, students are encouraged to understand why each concept matters and how it can be used in different situations. This approach helps them in internal assessments, lab work, project discussions and future learning.",
+    "about": "This course teaches how to clean, analyze, and present data to answer real questions. It is useful for college students interested in analytics and projects.",
+    "description": "You will learn Python data analysis with pandas and NumPy, and charts with Matplotlib. Work is done in Jupyter Notebook with real-style datasets.",
     "learn": [
-      "Understand the core principles of data analysis, visualization and introductory predictive modeling",
-      "Explain and apply key topics including data cleaning, exploratory analysis, visualization, statistics basics, feature handling and introductory machine learning",
-      "Use Python, pandas, NumPy, visualization libraries and notebooks with basic confidence",
-      "Follow a structured approach to practical tasks and assignments",
-      "Apply concepts to academic exercises and real problem situations",
-      "Identify and correct common errors through guided practice",
-      "Document work, results and observations in a clear manner",
-      "Complete an end-to-end data analysis report or mini dashboard with trainer guidance"
+      "Clean and organize datasets",
+      "Analyze data with pandas",
+      "Use NumPy for calculations",
+      "Create charts with Matplotlib"
     ],
-    "practical": "Hands-on training is conducted through demonstrations, guided practice and independent assignments. The trainer first shows how a task should be performed, explains the expected result and highlights common errors. Students then perform similar exercises themselves while the trainer provides individual guidance.\n\nPractical sessions include working with datasets, creating charts and building simple predictive models. Students also work on an end-to-end data analysis report or mini dashboard, allowing them to apply what they have learned in a focused way. This regular practice helps learners build accuracy, confidence and a clear understanding of how the subject is used outside textbooks.",
+    "practical": "You will work on datasets to clean data, find answers, and make charts. Lab sessions focus on building clear notebooks with results.",
     "modules": [
       {
-        "title": "Module 1: Foundations and Overview",
-        "text": "Introduction to Data Science, basic terminology, relevance, and the core idea behind data analysis, visualization and introductory predictive modeling."
+        "title": "Module 1: Data Workflow",
+        "text": "Learn the data science steps and load datasets in Jupyter Notebook."
       },
       {
-        "title": "Module 2: Core Concepts and Tools",
-        "text": "Detailed study of data cleaning, exploratory analysis, visualization, statistics basics, feature handling and introductory machine learning, including guided use of Python, pandas, NumPy, visualization libraries and notebooks."
+        "title": "Module 2: Cleaning and Analysis",
+        "text": "Use pandas and NumPy to clean data and calculate key values."
       },
       {
-        "title": "Module 3: Guided Practice and Applications",
-        "text": "working with datasets, creating charts and building simple predictive models with trainer support, focusing on accuracy and method."
-      },
-      {
-        "title": "Module 4: Intermediate Problem Solving",
-        "text": "Applying concepts to slightly more complex exercises, assignments and real academic scenarios."
-      },
-      {
-        "title": "Module 5: Project Work and Review",
-        "text": "Students complete an end-to-end data analysis report or mini dashboard, review their work and learn how to present results clearly."
+        "title": "Module 3: Visualization and Project",
+        "text": "Create Matplotlib charts and present a small data project."
       }
     ],
-    "who": "This course is suitable for students from Engineering, Commerce, Science and Management who work with data. Basic computer knowledge is enough; Python exposure is useful. The sessions are paced so beginners can follow the foundations while students with some background can strengthen their practical understanding.",
+    "who": "Students from engineering, science, commerce, or arts can join this course. Basic Python helps, but beginners can start with basic computer skills.",
     "skills": [
-      "Data analysis, visualization and introductory predictive modeling understanding",
-      "Hands-on use of Python, pandas, NumPy, visualization libraries and notebooks",
-      "Practical problem solving",
-      "Assignment and project handling",
-      "Clear documentation and reporting",
-      "data cleaning, analysis, visualization, interpretation and introductory modeling"
-    ]
+      "Data cleaning",
+      "Data analysis",
+      "Data visualization",
+      "Notebook reporting"
+    ],
+    "mode": {
+      "online": "Online classes include live Jupyter Notebook analysis with shared datasets.",
+      "offline": "Offline sessions offer lab exercises for analyzing data and presenting charts."
+    }
   },
   {
     "match": [
       "electrical machines"
     ],
-    "about": "Electrical Machines focuses on the working principles and practical behavior of electrical machines. The course explains the important concepts in a clear, student-friendly way and connects them to the type of work students will actually do in labs, assignments and academic projects.\n\nStudents learn DC machines, transformers, induction motors, synchronous machines, performance characteristics and testing concepts. The training is designed to build confidence step by step, starting with the basics and moving towards practical application. This makes the course useful not only for exams, but also for real academic and career preparation.\n\nThe practical importance of Electrical Machines lies in how it helps students apply classroom knowledge to real problems. By the end of the course, learners should be able to handle practical tasks more independently, explain their methods clearly and use the subject confidently in higher studies or project work.",
-    "description": "The course covers DC machines, transformers, induction motors, synchronous machines, performance characteristics and testing concepts, with each topic introduced through simple explanations and reinforced with examples. Students are guided on how to use machine diagrams, measurement instruments and simulation or lab setups, understand the logic behind each step and avoid common mistakes.\n\nThe learning approach combines theory with practice. Trainers demonstrate key procedures, students attempt guided exercises, and each session ends with application-based tasks or short assignments. problem solving, machine characteristic analysis and practical demonstrations are used throughout the course so learners can connect theoretical ideas with observable results.\n\nSpecial attention is given to clarity, accuracy and confidence. Instead of memorising steps, students are encouraged to understand why each concept matters and how it can be used in different situations. This approach helps them in internal assessments, lab work, project discussions and future learning.",
+    "about": "Electrical Machines explains how motors, generators, and transformers work. It helps students choose machines for power and drive tasks.",
+    "description": "Topics include DC drives, transformers, synchronous machines, and induction motors. MATLAB Simulink and ETAP support speed and fault studies.",
     "learn": [
-      "Understand the core principles of the working principles and practical behavior of electrical machines",
-      "Explain and apply key topics including DC machines, transformers, induction motors, synchronous machines, performance characteristics and testing concepts",
-      "Use machine diagrams, measurement instruments and simulation or lab setups with basic confidence",
-      "Follow a structured approach to practical tasks and assignments",
-      "Apply concepts to academic exercises and real problem situations",
-      "Identify and correct common errors through guided practice",
-      "Document work, results and observations in a clear manner",
-      "Complete a machine-performance analysis assignment with trainer guidance"
+      "Read machine nameplates",
+      "Calculate transformer losses",
+      "Compare motor torque curves",
+      "Set VFD speed ranges"
     ],
-    "practical": "Hands-on training is conducted through demonstrations, guided practice and independent assignments. The trainer first shows how a task should be performed, explains the expected result and highlights common errors. Students then perform similar exercises themselves while the trainer provides individual guidance.\n\nPractical sessions include problem solving, machine characteristic analysis and practical demonstrations. Students also work on a machine-performance analysis assignment, allowing them to apply what they have learned in a focused way. This regular practice helps learners build accuracy, confidence and a clear understanding of how the subject is used outside textbooks.",
+    "practical": "Students run no-load and blocked-rotor tests in the lab. They plot results and write a short lab note.",
     "modules": [
       {
-        "title": "Module 1: Foundations and Overview",
-        "text": "Introduction to Electrical Machines, basic terminology, relevance, and the core idea behind the working principles and practical behavior of electrical machines."
+        "title": "Module 1: DC Machines",
+        "text": "Study armature winding and commutation."
       },
       {
-        "title": "Module 2: Core Concepts and Tools",
-        "text": "Detailed study of DC machines, transformers, induction motors, synchronous machines, performance characteristics and testing concepts, including guided use of machine diagrams, measurement instruments and simulation or lab setups."
+        "title": "Module 2: Transformers",
+        "text": "Check losses and voltage regulation."
       },
       {
-        "title": "Module 3: Guided Practice and Applications",
-        "text": "problem solving, machine characteristic analysis and practical demonstrations with trainer support, focusing on accuracy and method."
-      },
-      {
-        "title": "Module 4: Intermediate Problem Solving",
-        "text": "Applying concepts to slightly more complex exercises, assignments and real academic scenarios."
-      },
-      {
-        "title": "Module 5: Project Work and Review",
-        "text": "Students complete a machine-performance analysis assignment, review their work and learn how to present results clearly."
+        "title": "Module 3: AC Machines",
+        "text": "Review alternator and induction behavior."
       }
     ],
-    "who": "This course is suitable for EEE and Electrical Engineering students. Basic electrical circuit knowledge is expected. The sessions are paced so beginners can follow the foundations while students with some background can strengthen their practical understanding.",
+    "who": "This course suits second-year electrical students. Circuit theory and electromagnetics are expected.",
     "skills": [
-      "The working principles and practical behavior of electrical machines understanding",
-      "Hands-on use of machine diagrams, measurement instruments and simulation or lab setups",
-      "Practical problem solving",
-      "Assignment and project handling",
-      "Clear documentation and reporting",
-      "machine analysis, performance calculation, testing awareness and practical interpretation"
-    ]
+      "Test setups",
+      "Efficiency checks",
+      "Drive tuning",
+      "Report writing"
+    ],
+    "mode": {
+      "online": "Recorded demos show speed curves and sample test data.",
+      "offline": "Offline labs wire machines and record readings from test benches."
+    }
   },
   {
     "match": [
       "power systems"
     ],
-    "about": "Power Systems focuses on generation, transmission and distribution of electrical power. The course explains the important concepts in a clear, student-friendly way and connects them to the type of work students will actually do in labs, assignments and academic projects.\n\nStudents learn power generation basics, transmission lines, distribution systems, load flow concepts, fault analysis and protection basics. The training is designed to build confidence step by step, starting with the basics and moving towards practical application. This makes the course useful not only for exams, but also for real academic and career preparation.\n\nThe practical importance of Power Systems lies in how it helps students apply classroom knowledge to real problems. By the end of the course, learners should be able to handle practical tasks more independently, explain their methods clearly and use the subject confidently in higher studies or project work.",
-    "description": "The course covers power generation basics, transmission lines, distribution systems, load flow concepts, fault analysis and protection basics, with each topic introduced through simple explanations and reinforced with examples. Students are guided on how to use single-line diagrams, calculation sheets and basic power-system software, understand the logic behind each step and avoid common mistakes.\n\nThe learning approach combines theory with practice. Trainers demonstrate key procedures, students attempt guided exercises, and each session ends with application-based tasks or short assignments. numerical problem solving, diagram interpretation and system-analysis assignments are used throughout the course so learners can connect theoretical ideas with observable results.\n\nSpecial attention is given to clarity, accuracy and confidence. Instead of memorising steps, students are encouraged to understand why each concept matters and how it can be used in different situations. This approach helps them in internal assessments, lab work, project discussions and future learning.",
+    "about": "Power Systems covers grids from generation to distribution. It helps students study supply reliability and protection.",
+    "description": "Topics include load flow, short circuits, and stability. ETAP, PSCAD, and MATLAB support network studies.",
     "learn": [
-      "Understand the core principles of generation, transmission and distribution of electrical power",
-      "Explain and apply key topics including power generation basics, transmission lines, distribution systems, load flow concepts, fault analysis and protection basics",
-      "Use single-line diagrams, calculation sheets and basic power-system software with basic confidence",
-      "Follow a structured approach to practical tasks and assignments",
-      "Apply concepts to academic exercises and real problem situations",
-      "Identify and correct common errors through guided practice",
-      "Document work, results and observations in a clear manner",
-      "Complete a small power-network analysis exercise with trainer guidance"
+      "Draw one-line diagrams",
+      "Run power flow cases",
+      "Calculate fault currents",
+      "Pick relay settings"
     ],
-    "practical": "Hands-on training is conducted through demonstrations, guided practice and independent assignments. The trainer first shows how a task should be performed, explains the expected result and highlights common errors. Students then perform similar exercises themselves while the trainer provides individual guidance.\n\nPractical sessions include numerical problem solving, diagram interpretation and system-analysis assignments. Students also work on a small power-network analysis exercise, allowing them to apply what they have learned in a focused way. This regular practice helps learners build accuracy, confidence and a clear understanding of how the subject is used outside textbooks.",
+    "practical": "Students build a sample feeder and run two load cases. They review reports and submit a protection note.",
     "modules": [
       {
-        "title": "Module 1: Foundations and Overview",
-        "text": "Introduction to Power Systems, basic terminology, relevance, and the core idea behind generation, transmission and distribution of electrical power."
+        "title": "Module 1: Network Models",
+        "text": "Build one-line diagrams with per-unit data."
       },
       {
-        "title": "Module 2: Core Concepts and Tools",
-        "text": "Detailed study of power generation basics, transmission lines, distribution systems, load flow concepts, fault analysis and protection basics, including guided use of single-line diagrams, calculation sheets and basic power-system software."
+        "title": "Module 2: Load Flow",
+        "text": "Solve bus voltages with Newton-Raphson."
       },
       {
-        "title": "Module 3: Guided Practice and Applications",
-        "text": "numerical problem solving, diagram interpretation and system-analysis assignments with trainer support, focusing on accuracy and method."
-      },
-      {
-        "title": "Module 4: Intermediate Problem Solving",
-        "text": "Applying concepts to slightly more complex exercises, assignments and real academic scenarios."
-      },
-      {
-        "title": "Module 5: Project Work and Review",
-        "text": "Students complete a small power-network analysis exercise, review their work and learn how to present results clearly."
+        "title": "Module 3: Faults",
+        "text": "Check three-phase and line faults."
       }
     ],
-    "who": "This course is suitable for EEE students and learners interested in electrical infrastructure. Basic electrical engineering concepts are useful. The sessions are paced so beginners can follow the foundations while students with some background can strengthen their practical understanding.",
+    "who": "This course suits third-year electrical students. Machines and circuit analysis are expected.",
     "skills": [
-      "Generation, transmission and distribution of electrical power understanding",
-      "Hands-on use of single-line diagrams, calculation sheets and basic power-system software",
-      "Practical problem solving",
-      "Assignment and project handling",
-      "Clear documentation and reporting",
-      "power-system understanding, load-flow awareness, fault analysis basics and technical reporting"
-    ]
+      "Per-unit math",
+      "Bus calculations",
+      "Stability checks",
+      "Result review"
+    ],
+    "mode": {
+      "online": "Shared case files show buses, faults, and result tables.",
+      "offline": "Offline workshops inspect relay panels and substation drawings."
+    }
   },
   {
     "match": [
       "power electronics"
     ],
-    "about": "Power Electronics focuses on electronic control of electrical power using modern devices. The course explains the important concepts in a clear, student-friendly way and connects them to the type of work students will actually do in labs, assignments and academic projects.\n\nStudents learn power semiconductor devices, rectifiers, converters, inverters, PWM concepts and drive applications. The training is designed to build confidence step by step, starting with the basics and moving towards practical application. This makes the course useful not only for exams, but also for real academic and career preparation.\n\nThe practical importance of Power Electronics lies in how it helps students apply classroom knowledge to real problems. By the end of the course, learners should be able to handle practical tasks more independently, explain their methods clearly and use the subject confidently in higher studies or project work.",
-    "description": "The course covers power semiconductor devices, rectifiers, converters, inverters, PWM concepts and drive applications, with each topic introduced through simple explanations and reinforced with examples. Students are guided on how to use circuit diagrams, simulation tools and basic laboratory modules, understand the logic behind each step and avoid common mistakes.\n\nThe learning approach combines theory with practice. Trainers demonstrate key procedures, students attempt guided exercises, and each session ends with application-based tasks or short assignments. waveform analysis, circuit simulation and converter assignments are used throughout the course so learners can connect theoretical ideas with observable results.\n\nSpecial attention is given to clarity, accuracy and confidence. Instead of memorising steps, students are encouraged to understand why each concept matters and how it can be used in different situations. This approach helps them in internal assessments, lab work, project discussions and future learning.",
+    "about": "Power Electronics covers circuits that convert and control electrical power. It helps students design supplies, drives, and solar interfaces.",
+    "description": "Topics include rectifiers, choppers, inverters, and PWM control. Simulink and LTspice model switches such as MOSFETs and IGBTs.",
     "learn": [
-      "Understand the core principles of electronic control of electrical power using modern devices",
-      "Explain and apply key topics including power semiconductor devices, rectifiers, converters, inverters, PWM concepts and drive applications",
-      "Use circuit diagrams, simulation tools and basic laboratory modules with basic confidence",
-      "Follow a structured approach to practical tasks and assignments",
-      "Apply concepts to academic exercises and real problem situations",
-      "Identify and correct common errors through guided practice",
-      "Document work, results and observations in a clear manner",
-      "Complete a converter or inverter simulation task with trainer guidance"
+      "Choose power switches",
+      "Build rectifier circuits",
+      "Generate PWM signals",
+      "Read waveform plots"
     ],
-    "practical": "Hands-on training is conducted through demonstrations, guided practice and independent assignments. The trainer first shows how a task should be performed, explains the expected result and highlights common errors. Students then perform similar exercises themselves while the trainer provides individual guidance.\n\nPractical sessions include waveform analysis, circuit simulation and converter assignments. Students also work on a converter or inverter simulation task, allowing them to apply what they have learned in a focused way. This regular practice helps learners build accuracy, confidence and a clear understanding of how the subject is used outside textbooks.",
+    "practical": "Students assemble a buck converter on a trainer kit. They measure output ripple and compare it with a simulation.",
     "modules": [
       {
-        "title": "Module 1: Foundations and Overview",
-        "text": "Introduction to Power Electronics, basic terminology, relevance, and the core idea behind electronic control of electrical power using modern devices."
+        "title": "Module 1: Devices",
+        "text": "Compare diode, MOSFET, and IGBT use."
       },
       {
-        "title": "Module 2: Core Concepts and Tools",
-        "text": "Detailed study of power semiconductor devices, rectifiers, converters, inverters, PWM concepts and drive applications, including guided use of circuit diagrams, simulation tools and basic laboratory modules."
+        "title": "Module 2: Converters",
+        "text": "Design buck and boost stages."
       },
       {
-        "title": "Module 3: Guided Practice and Applications",
-        "text": "waveform analysis, circuit simulation and converter assignments with trainer support, focusing on accuracy and method."
-      },
-      {
-        "title": "Module 4: Intermediate Problem Solving",
-        "text": "Applying concepts to slightly more complex exercises, assignments and real academic scenarios."
-      },
-      {
-        "title": "Module 5: Project Work and Review",
-        "text": "Students complete a converter or inverter simulation task, review their work and learn how to present results clearly."
+        "title": "Module 3: Inverters",
+        "text": "Test sine PWM output and filters."
       }
     ],
-    "who": "This course is suitable for EEE, ECE and students interested in power control systems. Basic electronics and circuit knowledge is recommended. The sessions are paced so beginners can follow the foundations while students with some background can strengthen their practical understanding.",
+    "who": "This course suits third-year electrical or electronics students. Semiconductor devices and circuit theory are expected.",
     "skills": [
-      "Electronic control of electrical power using modern devices understanding",
-      "Hands-on use of circuit diagrams, simulation tools and basic laboratory modules",
-      "Practical problem solving",
-      "Assignment and project handling",
-      "Clear documentation and reporting",
-      "converter analysis, waveform interpretation, simulation practice and applied power electronics"
-    ]
+      "Gate drive setup",
+      "Ripple tests",
+      "Thermal checks",
+      "Oscilloscope use"
+    ],
+    "mode": {
+      "online": "Online demos show converter models and switching steps.",
+      "offline": "Offline labs build converters and probe them with oscilloscopes."
+    }
   },
   {
     "match": [
       "electrical design"
     ],
-    "about": "Electrical Design focuses on practical electrical system design for real-world applications. The course explains the important concepts in a clear, student-friendly way and connects them to the type of work students will actually do in labs, assignments and academic projects.\n\nStudents learn load estimation, wiring design, earthing, protection selection, cable sizing, panel planning and basic safety practices. The training is designed to build confidence step by step, starting with the basics and moving towards practical application. This makes the course useful not only for exams, but also for real academic and career preparation.\n\nThe practical importance of Electrical Design lies in how it helps students apply classroom knowledge to real problems. By the end of the course, learners should be able to handle practical tasks more independently, explain their methods clearly and use the subject confidently in higher studies or project work.",
-    "description": "The course covers load estimation, wiring design, earthing, protection selection, cable sizing, panel planning and basic safety practices, with each topic introduced through simple explanations and reinforced with examples. Students are guided on how to use design sheets, estimation formats and standard design references, understand the logic behind each step and avoid common mistakes.\n\nThe learning approach combines theory with practice. Trainers demonstrate key procedures, students attempt guided exercises, and each session ends with application-based tasks or short assignments. design calculations, drawing review and practical checking exercises are used throughout the course so learners can connect theoretical ideas with observable results.\n\nSpecial attention is given to clarity, accuracy and confidence. Instead of memorising steps, students are encouraged to understand why each concept matters and how it can be used in different situations. This approach helps them in internal assessments, lab work, project discussions and future learning.",
+    "about": "Electrical Design covers plans for buildings and small plants. It helps students size circuits and prepare drawing sets.",
+    "description": "Topics include load lists, cables, earthing, lighting, and panels. AutoCAD Electrical, ETAP, and Excel support calculations and drawings.",
     "learn": [
-      "Understand the core principles of practical electrical system design for real-world applications",
-      "Explain and apply key topics including load estimation, wiring design, earthing, protection selection, cable sizing, panel planning and basic safety practices",
-      "Use design sheets, estimation formats and standard design references with basic confidence",
-      "Follow a structured approach to practical tasks and assignments",
-      "Apply concepts to academic exercises and real problem situations",
-      "Identify and correct common errors through guided practice",
-      "Document work, results and observations in a clear manner",
-      "Complete a small electrical layout and load-estimation assignment with trainer guidance"
+      "Estimate demand load",
+      "Size cables and breakers",
+      "Plan earthing layout",
+      "Draft panel schedules"
     ],
-    "practical": "Hands-on training is conducted through demonstrations, guided practice and independent assignments. The trainer first shows how a task should be performed, explains the expected result and highlights common errors. Students then perform similar exercises themselves while the trainer provides individual guidance.\n\nPractical sessions include design calculations, drawing review and practical checking exercises. Students also work on a small electrical layout and load-estimation assignment, allowing them to apply what they have learned in a focused way. This regular practice helps learners build accuracy, confidence and a clear understanding of how the subject is used outside textbooks.",
+    "practical": "Students design wiring for a small building. They submit a drawing sheet and a material list.",
     "modules": [
       {
-        "title": "Module 1: Foundations and Overview",
-        "text": "Introduction to Electrical Design, basic terminology, relevance, and the core idea behind practical electrical system design for real-world applications."
+        "title": "Module 1: Loads",
+        "text": "Prepare load lists and demand factors."
       },
       {
-        "title": "Module 2: Core Concepts and Tools",
-        "text": "Detailed study of load estimation, wiring design, earthing, protection selection, cable sizing, panel planning and basic safety practices, including guided use of design sheets, estimation formats and standard design references."
+        "title": "Module 2: Cables",
+        "text": "Select cable size and breaker rating."
       },
       {
-        "title": "Module 3: Guided Practice and Applications",
-        "text": "design calculations, drawing review and practical checking exercises with trainer support, focusing on accuracy and method."
-      },
-      {
-        "title": "Module 4: Intermediate Problem Solving",
-        "text": "Applying concepts to slightly more complex exercises, assignments and real academic scenarios."
-      },
-      {
-        "title": "Module 5: Project Work and Review",
-        "text": "Students complete a small electrical layout and load-estimation assignment, review their work and learn how to present results clearly."
+        "title": "Module 3: Safety",
+        "text": "Plan earthing and lightning protection."
       }
     ],
-    "who": "This course is suitable for EEE students and learners interested in electrical design work. Basic circuit and electrical safety knowledge is helpful. The sessions are paced so beginners can follow the foundations while students with some background can strengthen their practical understanding.",
+    "who": "This course suits electrical diploma and degree students. Circuit theory and safety basics are expected.",
     "skills": [
-      "Practical electrical system design for real-world applications understanding",
-      "Hands-on use of design sheets, estimation formats and standard design references",
-      "Practical problem solving",
-      "Assignment and project handling",
-      "Clear documentation and reporting",
-      "load calculation, design documentation, safety awareness and practical planning"
-    ]
+      "DWG drafting",
+      "Load sheet checks",
+      "BOM drafting",
+      "Site layout review"
+    ],
+    "mode": {
+      "online": "Online classes review sample drawings and design sheets.",
+      "offline": "Offline studios check cable schedules and site layouts."
+    }
   },
   {
     "match": [
       "vlsi"
     ],
-    "about": "VLSI focuses on very-large-scale integration concepts and chip-design fundamentals. The course explains the important concepts in a clear, student-friendly way and connects them to the type of work students will actually do in labs, assignments and academic projects.\n\nStudents learn digital design basics, CMOS fundamentals, VLSI design flow, HDL introduction, verification concepts and layout awareness. The training is designed to build confidence step by step, starting with the basics and moving towards practical application. This makes the course useful not only for exams, but also for real academic and career preparation.\n\nThe practical importance of VLSI lies in how it helps students apply classroom knowledge to real problems. By the end of the course, learners should be able to handle practical tasks more independently, explain their methods clearly and use the subject confidently in higher studies or project work.",
-    "description": "The course covers digital design basics, CMOS fundamentals, VLSI design flow, HDL introduction, verification concepts and layout awareness, with each topic introduced through simple explanations and reinforced with examples. Students are guided on how to use HDL editors, simulation tools and basic VLSI design flow examples, understand the logic behind each step and avoid common mistakes.\n\nThe learning approach combines theory with practice. Trainers demonstrate key procedures, students attempt guided exercises, and each session ends with application-based tasks or short assignments. logic simulation, module design exercises and design-flow demonstrations are used throughout the course so learners can connect theoretical ideas with observable results.\n\nSpecial attention is given to clarity, accuracy and confidence. Instead of memorising steps, students are encouraged to understand why each concept matters and how it can be used in different situations. This approach helps them in internal assessments, lab work, project discussions and future learning.",
+    "about": "VLSI covers chip design with millions of transistors. It helps electronics students build and verify digital blocks.",
+    "description": "Topics include CMOS logic, layout, and timing checks. Cadence Virtuoso, Synopsys Design Compiler, and ModelSim are used.",
     "learn": [
-      "Understand the core principles of very-large-scale integration concepts and chip-design fundamentals",
-      "Explain and apply key topics including digital design basics, CMOS fundamentals, VLSI design flow, HDL introduction, verification concepts and layout awareness",
-      "Use HDL editors, simulation tools and basic VLSI design flow examples with basic confidence",
-      "Follow a structured approach to practical tasks and assignments",
-      "Apply concepts to academic exercises and real problem situations",
-      "Identify and correct common errors through guided practice",
-      "Document work, results and observations in a clear manner",
-      "Complete a simple digital block implemented through HDL with trainer guidance"
+      "Draw CMOS gates",
+      "Write basic Verilog",
+      "Run DRC and LVS",
+      "Check timing paths"
     ],
-    "practical": "Hands-on training is conducted through demonstrations, guided practice and independent assignments. The trainer first shows how a task should be performed, explains the expected result and highlights common errors. Students then perform similar exercises themselves while the trainer provides individual guidance.\n\nPractical sessions include logic simulation, module design exercises and design-flow demonstrations. Students also work on a simple digital block implemented through HDL, allowing them to apply what they have learned in a focused way. This regular practice helps learners build accuracy, confidence and a clear understanding of how the subject is used outside textbooks.",
+    "practical": "Students lay out a small inverter in Cadence. They simulate a counter and read timing reports.",
     "modules": [
       {
-        "title": "Module 1: Foundations and Overview",
-        "text": "Introduction to VLSI, basic terminology, relevance, and the core idea behind very-large-scale integration concepts and chip-design fundamentals."
+        "title": "Module 1: CMOS",
+        "text": "Study MOS gates and noise margins."
       },
       {
-        "title": "Module 2: Core Concepts and Tools",
-        "text": "Detailed study of digital design basics, CMOS fundamentals, VLSI design flow, HDL introduction, verification concepts and layout awareness, including guided use of HDL editors, simulation tools and basic VLSI design flow examples."
+        "title": "Module 2: Layout",
+        "text": "Draw transistor shapes and check spacing."
       },
       {
-        "title": "Module 3: Guided Practice and Applications",
-        "text": "logic simulation, module design exercises and design-flow demonstrations with trainer support, focusing on accuracy and method."
-      },
-      {
-        "title": "Module 4: Intermediate Problem Solving",
-        "text": "Applying concepts to slightly more complex exercises, assignments and real academic scenarios."
-      },
-      {
-        "title": "Module 5: Project Work and Review",
-        "text": "Students complete a simple digital block implemented through HDL, review their work and learn how to present results clearly."
+        "title": "Module 3: Verilog",
+        "text": "Simulate simple sequential logic."
       }
     ],
-    "who": "This course is suitable for ECE, EEE and CSE students interested in semiconductor design. Basic digital electronics is recommended. The sessions are paced so beginners can follow the foundations while students with some background can strengthen their practical understanding.",
+    "who": "This course suits third-year electronics students. Digital electronics and semiconductor basics are expected.",
     "skills": [
-      "Very-large-scale integration concepts and chip-design fundamentals understanding",
-      "Hands-on use of HDL editors, simulation tools and basic VLSI design flow examples",
-      "Practical problem solving",
-      "Assignment and project handling",
-      "Clear documentation and reporting",
-      "digital design, HDL basics, VLSI flow understanding and verification awareness"
-    ]
+      "Virtuoso layout",
+      "RTL coding",
+      "STA review",
+      "Netlist checks"
+    ],
+    "mode": {
+      "online": "Online sessions use shared EDA views and timing files.",
+      "offline": "Offline labs use licensed tool servers for circuit entry."
+    }
   },
   {
     "match": [
       "vlsi design"
     ],
-    "about": "VLSI Design focuses on applied VLSI design with practical implementation flow. The course explains the important concepts in a clear, student-friendly way and connects them to the type of work students will actually do in labs, assignments and academic projects.\n\nStudents learn RTL design, synthesis basics, timing concepts, verification, physical design overview and design optimization. The training is designed to build confidence step by step, starting with the basics and moving towards practical application. This makes the course useful not only for exams, but also for real academic and career preparation.\n\nThe practical importance of VLSI Design lies in how it helps students apply classroom knowledge to real problems. By the end of the course, learners should be able to handle practical tasks more independently, explain their methods clearly and use the subject confidently in higher studies or project work.",
-    "description": "The course covers RTL design, synthesis basics, timing concepts, verification, physical design overview and design optimization, with each topic introduced through simple explanations and reinforced with examples. Students are guided on how to use HDL simulators, synthesis tools and design-flow demonstrations, understand the logic behind each step and avoid common mistakes.\n\nThe learning approach combines theory with practice. Trainers demonstrate key procedures, students attempt guided exercises, and each session ends with application-based tasks or short assignments. RTL coding, simulation, timing checks and design review exercises are used throughout the course so learners can connect theoretical ideas with observable results.\n\nSpecial attention is given to clarity, accuracy and confidence. Instead of memorising steps, students are encouraged to understand why each concept matters and how it can be used in different situations. This approach helps them in internal assessments, lab work, project discussions and future learning.",
+    "about": "VLSI Design covers the flow from Verilog code to chip layout. It helps students handle synthesis and physical design tasks.",
+    "description": "Topics include RTL, netlists, floorplans, routing, and sign-off. Design Compiler, Innovus, and ModelSim support the flow.",
     "learn": [
-      "Understand the core principles of applied VLSI design with practical implementation flow",
-      "Explain and apply key topics including RTL design, synthesis basics, timing concepts, verification, physical design overview and design optimization",
-      "Use HDL simulators, synthesis tools and design-flow demonstrations with basic confidence",
-      "Follow a structured approach to practical tasks and assignments",
-      "Apply concepts to academic exercises and real problem situations",
-      "Identify and correct common errors through guided practice",
-      "Document work, results and observations in a clear manner",
-      "Complete a small RTL module with verification and documentation with trainer guidance"
+      "Write synthesizable Verilog",
+      "Set timing constraints",
+      "Place standard cells",
+      "Route signal nets"
     ],
-    "practical": "Hands-on training is conducted through demonstrations, guided practice and independent assignments. The trainer first shows how a task should be performed, explains the expected result and highlights common errors. Students then perform similar exercises themselves while the trainer provides individual guidance.\n\nPractical sessions include RTL coding, simulation, timing checks and design review exercises. Students also work on a small RTL module with verification and documentation, allowing them to apply what they have learned in a focused way. This regular practice helps learners build accuracy, confidence and a clear understanding of how the subject is used outside textbooks.",
+    "practical": "Students take a small ALU to a placed layout. They check area, power, and timing reports.",
     "modules": [
       {
-        "title": "Module 1: Foundations and Overview",
-        "text": "Introduction to VLSI Design, basic terminology, relevance, and the core idea behind applied VLSI design with practical implementation flow."
+        "title": "Module 1: RTL",
+        "text": "Verify adders and state machines."
       },
       {
-        "title": "Module 2: Core Concepts and Tools",
-        "text": "Detailed study of RTL design, synthesis basics, timing concepts, verification, physical design overview and design optimization, including guided use of HDL simulators, synthesis tools and design-flow demonstrations."
+        "title": "Module 2: Synthesis",
+        "text": "Convert RTL into a gate netlist."
       },
       {
-        "title": "Module 3: Guided Practice and Applications",
-        "text": "RTL coding, simulation, timing checks and design review exercises with trainer support, focusing on accuracy and method."
-      },
-      {
-        "title": "Module 4: Intermediate Problem Solving",
-        "text": "Applying concepts to slightly more complex exercises, assignments and real academic scenarios."
-      },
-      {
-        "title": "Module 5: Project Work and Review",
-        "text": "Students complete a small RTL module with verification and documentation, review their work and learn how to present results clearly."
+        "title": "Module 3: Physical",
+        "text": "Check congestion and spacing."
       }
     ],
-    "who": "This course is suitable for advanced ECE students and learners targeting VLSI roles. Basic digital design and HDL knowledge is useful. The sessions are paced so beginners can follow the foundations while students with some background can strengthen their practical understanding.",
+    "who": "This course suits final-year electronics students. Basic Verilog and digital design are expected.",
     "skills": [
-      "Applied VLSI design with practical implementation flow understanding",
-      "Hands-on use of HDL simulators, synthesis tools and design-flow demonstrations",
-      "Practical problem solving",
-      "Assignment and project handling",
-      "Clear documentation and reporting",
-      "RTL design, simulation, verification awareness and structured chip-design practice"
-    ]
+      "Synthesis setup",
+      "Floorplan checks",
+      "Timing closure",
+      "Power checks"
+    ],
+    "mode": {
+      "online": "Online walkthroughs show tool steps and shared reports.",
+      "offline": "Offline labs run synthesis and layout on project datasets."
+    }
   },
   {
     "match": [
       "embedded systems"
     ],
-    "about": "Embedded Systems focuses on microcontroller-based system design and interfacing. The course explains the important concepts in a clear, student-friendly way and connects them to the type of work students will actually do in labs, assignments and academic projects.\n\nStudents learn embedded C, microcontroller architecture, GPIO handling, sensors, actuators, interrupts, timers and communication interfaces. The training is designed to build confidence step by step, starting with the basics and moving towards practical application. This makes the course useful not only for exams, but also for real academic and career preparation.\n\nThe practical importance of Embedded Systems lies in how it helps students apply classroom knowledge to real problems. By the end of the course, learners should be able to handle practical tasks more independently, explain their methods clearly and use the subject confidently in higher studies or project work.",
-    "description": "The course covers embedded C, microcontroller architecture, GPIO handling, sensors, actuators, interrupts, timers and communication interfaces, with each topic introduced through simple explanations and reinforced with examples. Students are guided on how to use microcontroller boards, sensors, embedded IDEs and debugging tools, understand the logic behind each step and avoid common mistakes.\n\nThe learning approach combines theory with practice. Trainers demonstrate key procedures, students attempt guided exercises, and each session ends with application-based tasks or short assignments. circuit interfacing, code flashing, sensor reading and hardware debugging are used throughout the course so learners can connect theoretical ideas with observable results.\n\nSpecial attention is given to clarity, accuracy and confidence. Instead of memorising steps, students are encouraged to understand why each concept matters and how it can be used in different situations. This approach helps them in internal assessments, lab work, project discussions and future learning.",
+    "about": "Embedded Systems covers dedicated controllers inside everyday devices. It helps students link sensors, code, and outputs.",
+    "description": "Topics include GPIO, timers, interrupts, UART, I2C, and SPI. STM32, Arduino, and ESP32 boards are used.",
     "learn": [
-      "Understand the core principles of microcontroller-based system design and interfacing",
-      "Explain and apply key topics including embedded C, microcontroller architecture, GPIO handling, sensors, actuators, interrupts, timers and communication interfaces",
-      "Use microcontroller boards, sensors, embedded IDEs and debugging tools with basic confidence",
-      "Follow a structured approach to practical tasks and assignments",
-      "Apply concepts to academic exercises and real problem situations",
-      "Identify and correct common errors through guided practice",
-      "Document work, results and observations in a clear manner",
-      "Complete a sensor-based embedded application with trainer guidance"
+      "Set up GPIO pins",
+      "Write simple C code",
+      "Use timer interrupts",
+      "Read I2C sensors"
     ],
-    "practical": "Hands-on training is conducted through demonstrations, guided practice and independent assignments. The trainer first shows how a task should be performed, explains the expected result and highlights common errors. Students then perform similar exercises themselves while the trainer provides individual guidance.\n\nPractical sessions include circuit interfacing, code flashing, sensor reading and hardware debugging. Students also work on a sensor-based embedded application, allowing them to apply what they have learned in a focused way. This regular practice helps learners build accuracy, confidence and a clear understanding of how the subject is used outside textbooks.",
+    "practical": "Students build a sensor monitor on an STM32 board. They check signals and note test values.",
     "modules": [
       {
-        "title": "Module 1: Foundations and Overview",
-        "text": "Introduction to Embedded Systems, basic terminology, relevance, and the core idea behind microcontroller-based system design and interfacing."
+        "title": "Module 1: GPIO",
+        "text": "Blink LEDs and read switches."
       },
       {
-        "title": "Module 2: Core Concepts and Tools",
-        "text": "Detailed study of embedded C, microcontroller architecture, GPIO handling, sensors, actuators, interrupts, timers and communication interfaces, including guided use of microcontroller boards, sensors, embedded IDEs and debugging tools."
+        "title": "Module 2: Timers",
+        "text": "Use PWM and timer events."
       },
       {
-        "title": "Module 3: Guided Practice and Applications",
-        "text": "circuit interfacing, code flashing, sensor reading and hardware debugging with trainer support, focusing on accuracy and method."
-      },
-      {
-        "title": "Module 4: Intermediate Problem Solving",
-        "text": "Applying concepts to slightly more complex exercises, assignments and real academic scenarios."
-      },
-      {
-        "title": "Module 5: Project Work and Review",
-        "text": "Students complete a sensor-based embedded application, review their work and learn how to present results clearly."
+        "title": "Module 3: Links",
+        "text": "Check serial links with a probe."
       }
     ],
-    "who": "This course is suitable for ECE, EEE, IT and students interested in hardware-software integration. Basic electronics and C programming are helpful. The sessions are paced so beginners can follow the foundations while students with some background can strengthen their practical understanding.",
+    "who": "This course suits electronics and computer students. Basic C programming is expected.",
     "skills": [
-      "Microcontroller-based system design and interfacing understanding",
-      "Hands-on use of microcontroller boards, sensors, embedded IDEs and debugging tools",
-      "Practical problem solving",
-      "Assignment and project handling",
-      "Clear documentation and reporting",
-      "embedded programming, hardware interfacing, debugging and project implementation"
-    ]
+      "STM32 coding",
+      "Logic analyzer",
+      "Board wiring",
+      "Debug reports"
+    ],
+    "mode": {
+      "online": "Online classes review code and shared project files.",
+      "offline": "Offline labs wire boards and test them with analyzers."
+    }
   },
   {
     "match": [
       "iot"
     ],
-    "about": "IoT focuses on connected devices and Internet of Things application development. The course explains the important concepts in a clear, student-friendly way and connects them to the type of work students will actually do in labs, assignments and academic projects.\n\nStudents learn IoT architecture, sensors, microcontrollers, connectivity basics, data collection, dashboards and introductory cloud concepts. The training is designed to build confidence step by step, starting with the basics and moving towards practical application. This makes the course useful not only for exams, but also for real academic and career preparation.\n\nThe practical importance of IoT lies in how it helps students apply classroom knowledge to real problems. By the end of the course, learners should be able to handle practical tasks more independently, explain their methods clearly and use the subject confidently in higher studies or project work.",
-    "description": "The course covers IoT architecture, sensors, microcontrollers, connectivity basics, data collection, dashboards and introductory cloud concepts, with each topic introduced through simple explanations and reinforced with examples. Students are guided on how to use IoT boards, sensors, Wi-Fi modules and beginner-friendly dashboards, understand the logic behind each step and avoid common mistakes.\n\nThe learning approach combines theory with practice. Trainers demonstrate key procedures, students attempt guided exercises, and each session ends with application-based tasks or short assignments. sensor integration, data monitoring and connected-device demonstrations are used throughout the course so learners can connect theoretical ideas with observable results.\n\nSpecial attention is given to clarity, accuracy and confidence. Instead of memorising steps, students are encouraged to understand why each concept matters and how it can be used in different situations. This approach helps them in internal assessments, lab work, project discussions and future learning.",
+    "about": "IoT covers devices that send sensor data over networks. It helps students build small monitoring prototypes.",
+    "description": "Topics include sensors, Wi-Fi links, MQTT, and dashboards. ESP32, Node-RED, and ThingSpeak carry live readings.",
     "learn": [
-      "Understand the core principles of connected devices and Internet of Things application development",
-      "Explain and apply key topics including IoT architecture, sensors, microcontrollers, connectivity basics, data collection, dashboards and introductory cloud concepts",
-      "Use IoT boards, sensors, Wi-Fi modules and beginner-friendly dashboards with basic confidence",
-      "Follow a structured approach to practical tasks and assignments",
-      "Apply concepts to academic exercises and real problem situations",
-      "Identify and correct common errors through guided practice",
-      "Document work, results and observations in a clear manner",
-      "Complete a simple IoT monitoring application with trainer guidance"
+      "Wire temperature sensors",
+      "Publish sensor messages",
+      "Build alert rules",
+      "Read live charts"
     ],
-    "practical": "Hands-on training is conducted through demonstrations, guided practice and independent assignments. The trainer first shows how a task should be performed, explains the expected result and highlights common errors. Students then perform similar exercises themselves while the trainer provides individual guidance.\n\nPractical sessions include sensor integration, data monitoring and connected-device demonstrations. Students also work on a simple IoT monitoring application, allowing them to apply what they have learned in a focused way. This regular practice helps learners build accuracy, confidence and a clear understanding of how the subject is used outside textbooks.",
+    "practical": "Students send room readings to a cloud site. They test a dashboard alert during a demo.",
     "modules": [
       {
-        "title": "Module 1: Foundations and Overview",
-        "text": "Introduction to IoT, basic terminology, relevance, and the core idea behind connected devices and Internet of Things application development."
+        "title": "Module 1: Sensors",
+        "text": "Read temperature and humidity values."
       },
       {
-        "title": "Module 2: Core Concepts and Tools",
-        "text": "Detailed study of IoT architecture, sensors, microcontrollers, connectivity basics, data collection, dashboards and introductory cloud concepts, including guided use of IoT boards, sensors, Wi-Fi modules and beginner-friendly dashboards."
+        "title": "Module 2: Messaging",
+        "text": "Use a broker and topics."
       },
       {
-        "title": "Module 3: Guided Practice and Applications",
-        "text": "sensor integration, data monitoring and connected-device demonstrations with trainer support, focusing on accuracy and method."
-      },
-      {
-        "title": "Module 4: Intermediate Problem Solving",
-        "text": "Applying concepts to slightly more complex exercises, assignments and real academic scenarios."
-      },
-      {
-        "title": "Module 5: Project Work and Review",
-        "text": "Students complete a simple IoT monitoring application, review their work and learn how to present results clearly."
+        "title": "Module 3: Cloud",
+        "text": "Plot readings on a dashboard."
       }
     ],
-    "who": "This course is suitable for Engineering students exploring connected systems. Basic electronics knowledge is useful. The sessions are paced so beginners can follow the foundations while students with some background can strengthen their practical understanding.",
+    "who": "This course suits engineering students with basic coding. Simple circuit knowledge is useful.",
     "skills": [
-      "Connected devices and Internet of Things application development understanding",
-      "Hands-on use of IoT boards, sensors, Wi-Fi modules and beginner-friendly dashboards",
-      "Practical problem solving",
-      "Assignment and project handling",
-      "Clear documentation and reporting",
-      "IoT architecture, sensor integration, connectivity basics and applied project development"
-    ]
+      "ESP32 setup",
+      "Broker setup",
+      "Chart sharing",
+      "Link testing"
+    ],
+    "mode": {
+      "online": "Online demos show cloud flows and sample device data.",
+      "offline": "Offline kits connect sensors and check network links."
+    }
   },
   {
     "match": [
       "internet of things"
     ],
-    "about": "Internet of Things focuses on Internet of Things systems with practical connected-device projects. The course explains the important concepts in a clear, student-friendly way and connects them to the type of work students will actually do in labs, assignments and academic projects.\n\nStudents learn device communication, sensor networks, gateways, data visualization, basic cloud integration and security awareness. The training is designed to build confidence step by step, starting with the basics and moving towards practical application. This makes the course useful not only for exams, but also for real academic and career preparation.\n\nThe practical importance of Internet of Things lies in how it helps students apply classroom knowledge to real problems. By the end of the course, learners should be able to handle practical tasks more independently, explain their methods clearly and use the subject confidently in higher studies or project work.",
-    "description": "The course covers device communication, sensor networks, gateways, data visualization, basic cloud integration and security awareness, with each topic introduced through simple explanations and reinforced with examples. Students are guided on how to use development boards, sensors, communication modules and dashboard tools, understand the logic behind each step and avoid common mistakes.\n\nThe learning approach combines theory with practice. Trainers demonstrate key procedures, students attempt guided exercises, and each session ends with application-based tasks or short assignments. hardware setup, data logging, dashboard creation and troubleshooting are used throughout the course so learners can connect theoretical ideas with observable results.\n\nSpecial attention is given to clarity, accuracy and confidence. Instead of memorising steps, students are encouraged to understand why each concept matters and how it can be used in different situations. This approach helps them in internal assessments, lab work, project discussions and future learning.",
+    "about": "Internet of Things covers complete connected systems with gateways and cloud views. It helps students plan reliable monitoring projects.",
+    "description": "Topics include LoRa links, Raspberry Pi gateways, databases, and Grafana panels. Node-RED moves readings from nodes to storage.",
     "learn": [
-      "Understand the core principles of Internet of Things systems with practical connected-device projects",
-      "Explain and apply key topics including device communication, sensor networks, gateways, data visualization, basic cloud integration and security awareness",
-      "Use development boards, sensors, communication modules and dashboard tools with basic confidence",
-      "Follow a structured approach to practical tasks and assignments",
-      "Apply concepts to academic exercises and real problem situations",
-      "Identify and correct common errors through guided practice",
-      "Document work, results and observations in a clear manner",
-      "Complete a connected monitoring or control system with trainer guidance"
+      "Choose a wireless link",
+      "Set up a gateway",
+      "Log readings in a database",
+      "Build cloud panels"
     ],
-    "practical": "Hands-on training is conducted through demonstrations, guided practice and independent assignments. The trainer first shows how a task should be performed, explains the expected result and highlights common errors. Students then perform similar exercises themselves while the trainer provides individual guidance.\n\nPractical sessions include hardware setup, data logging, dashboard creation and troubleshooting. Students also work on a connected monitoring or control system, allowing them to apply what they have learned in a focused way. This regular practice helps learners build accuracy, confidence and a clear understanding of how the subject is used outside textbooks.",
+    "practical": "Students collect data from two sensor nodes at a Raspberry Pi. They compare panels and note dropped packets.",
     "modules": [
       {
-        "title": "Module 1: Foundations and Overview",
-        "text": "Introduction to Internet of Things, basic terminology, relevance, and the core idea behind Internet of Things systems with practical connected-device projects."
+        "title": "Module 1: Gateways",
+        "text": "Collect data from several nodes."
       },
       {
-        "title": "Module 2: Core Concepts and Tools",
-        "text": "Detailed study of device communication, sensor networks, gateways, data visualization, basic cloud integration and security awareness, including guided use of development boards, sensors, communication modules and dashboard tools."
+        "title": "Module 2: Storage",
+        "text": "Save readings in a local table."
       },
       {
-        "title": "Module 3: Guided Practice and Applications",
-        "text": "hardware setup, data logging, dashboard creation and troubleshooting with trainer support, focusing on accuracy and method."
-      },
-      {
-        "title": "Module 4: Intermediate Problem Solving",
-        "text": "Applying concepts to slightly more complex exercises, assignments and real academic scenarios."
-      },
-      {
-        "title": "Module 5: Project Work and Review",
-        "text": "Students complete a connected monitoring or control system, review their work and learn how to present results clearly."
+        "title": "Module 3: Reliability",
+        "text": "Add alerts for missing data."
       }
     ],
-    "who": "This course is suitable for ECE, EEE, CSE and Science students interested in IoT systems. Basic programming and electronics exposure is recommended. The sessions are paced so beginners can follow the foundations while students with some background can strengthen their practical understanding.",
+    "who": "This course suits final-year students and project teams. Basic Python or C and simple electronics are expected.",
     "skills": [
-      "Internet of Things systems with practical connected-device projects understanding",
-      "Hands-on use of development boards, sensors, communication modules and dashboard tools",
-      "Practical problem solving",
-      "Assignment and project handling",
-      "Clear documentation and reporting",
-      "device connectivity, data handling, dashboard creation and applied IoT implementation"
-    ]
+      "LoRa setup",
+      "Database logging",
+      "Grafana charts",
+      "Access control"
+    ],
+    "mode": {
+      "online": "Online classes share gateway screens and sample tables.",
+      "offline": "Offline labs assemble nodes and test link range."
+    }
   },
   {
     "match": [
       "pcb design"
     ],
-    "about": "PCB Design focuses on printed circuit board design and layout practices. The course explains the important concepts in a clear, student-friendly way and connects them to the type of work students will actually do in labs, assignments and academic projects.\n\nStudents learn schematic creation, component selection, footprint handling, routing, design rules, layer planning and manufacturing basics. The training is designed to build confidence step by step, starting with the basics and moving towards practical application. This makes the course useful not only for exams, but also for real academic and career preparation.\n\nThe practical importance of PCB Design lies in how it helps students apply classroom knowledge to real problems. By the end of the course, learners should be able to handle practical tasks more independently, explain their methods clearly and use the subject confidently in higher studies or project work.",
-    "description": "The course covers schematic creation, component selection, footprint handling, routing, design rules, layer planning and manufacturing basics, with each topic introduced through simple explanations and reinforced with examples. Students are guided on how to use PCB design software and component datasheets, understand the logic behind each step and avoid common mistakes.\n\nThe learning approach combines theory with practice. Trainers demonstrate key procedures, students attempt guided exercises, and each session ends with application-based tasks or short assignments. schematic drawing, component placement, routing review and design checks are used throughout the course so learners can connect theoretical ideas with observable results.\n\nSpecial attention is given to clarity, accuracy and confidence. Instead of memorising steps, students are encouraged to understand why each concept matters and how it can be used in different situations. This approach helps them in internal assessments, lab work, project discussions and future learning.",
+    "about": "PCB Design turns circuits into boards that can be built. It helps electronics students make neat, testable layouts.",
+    "description": "Topics include schematics, footprints, routing, and Gerber output. KiCad and Altium Designer prepare files for fabrication.",
     "learn": [
-      "Understand the core principles of printed circuit board design and layout practices",
-      "Explain and apply key topics including schematic creation, component selection, footprint handling, routing, design rules, layer planning and manufacturing basics",
-      "Use PCB design software and component datasheets with basic confidence",
-      "Follow a structured approach to practical tasks and assignments",
-      "Apply concepts to academic exercises and real problem situations",
-      "Identify and correct common errors through guided practice",
-      "Document work, results and observations in a clear manner",
-      "Complete a small PCB layout ready for review with trainer guidance"
+      "Draw a schematic",
+      "Choose footprints",
+      "Route signal tracks",
+      "Export fabrication files"
     ],
-    "practical": "Hands-on training is conducted through demonstrations, guided practice and independent assignments. The trainer first shows how a task should be performed, explains the expected result and highlights common errors. Students then perform similar exercises themselves while the trainer provides individual guidance.\n\nPractical sessions include schematic drawing, component placement, routing review and design checks. Students also work on a small PCB layout ready for review, allowing them to apply what they have learned in a focused way. This regular practice helps learners build accuracy, confidence and a clear understanding of how the subject is used outside textbooks.",
+    "practical": "Students design a two-layer sensor board in KiCad. They run rule checks and review drill files.",
     "modules": [
       {
-        "title": "Module 1: Foundations and Overview",
-        "text": "Introduction to PCB Design, basic terminology, relevance, and the core idea behind printed circuit board design and layout practices."
+        "title": "Module 1: Schematics",
+        "text": "Place symbols and check nets."
       },
       {
-        "title": "Module 2: Core Concepts and Tools",
-        "text": "Detailed study of schematic creation, component selection, footprint handling, routing, design rules, layer planning and manufacturing basics, including guided use of PCB design software and component datasheets."
+        "title": "Module 2: Layout",
+        "text": "Place parts and route tracks."
       },
       {
-        "title": "Module 3: Guided Practice and Applications",
-        "text": "schematic drawing, component placement, routing review and design checks with trainer support, focusing on accuracy and method."
-      },
-      {
-        "title": "Module 4: Intermediate Problem Solving",
-        "text": "Applying concepts to slightly more complex exercises, assignments and real academic scenarios."
-      },
-      {
-        "title": "Module 5: Project Work and Review",
-        "text": "Students complete a small PCB layout ready for review, review their work and learn how to present results clearly."
+        "title": "Module 3: Output",
+        "text": "Prepare fab files and drill maps."
       }
     ],
-    "who": "This course is suitable for ECE and EEE students interested in hardware design. Basic electronics knowledge is expected. The sessions are paced so beginners can follow the foundations while students with some background can strengthen their practical understanding.",
+    "who": "This course suits electronics students who know basic circuits. Datasheet reading is expected.",
     "skills": [
-      "Printed circuit board design and layout practices understanding",
-      "Hands-on use of PCB design software and component datasheets",
-      "Practical problem solving",
-      "Assignment and project handling",
-      "Clear documentation and reporting",
-      "schematic design, PCB layout, design-rule awareness and hardware documentation"
-    ]
+      "KiCad drafting",
+      "Footprint making",
+      "DRC checks",
+      "Silkscreen labels"
+    ],
+    "mode": {
+      "online": "Online lessons show shared KiCad board files.",
+      "offline": "Offline sessions inspect printed boards and assembly errors."
+    }
   },
   {
     "match": [
       "autocad civil"
     ],
-    "about": "AutoCAD (Civil) focuses on computer-aided drafting for civil engineering drawings. The course explains the important concepts in a clear, student-friendly way and connects them to the type of work students will actually do in labs, assignments and academic projects.\n\nStudents learn AutoCAD interface, 2D drafting, layers, dimensions, annotations, plan drawings and civil drawing standards. The training is designed to build confidence step by step, starting with the basics and moving towards practical application. This makes the course useful not only for exams, but also for real academic and career preparation.\n\nThe practical importance of AutoCAD (Civil) lies in how it helps students apply classroom knowledge to real problems. By the end of the course, learners should be able to handle practical tasks more independently, explain their methods clearly and use the subject confidently in higher studies or project work.",
-    "description": "The course covers AutoCAD interface, 2D drafting, layers, dimensions, annotations, plan drawings and civil drawing standards, with each topic introduced through simple explanations and reinforced with examples. Students are guided on how to use AutoCAD and sample civil drawings, understand the logic behind each step and avoid common mistakes.\n\nThe learning approach combines theory with practice. Trainers demonstrate key procedures, students attempt guided exercises, and each session ends with application-based tasks or short assignments. drawing exercises, layout practice and annotation tasks are used throughout the course so learners can connect theoretical ideas with observable results.\n\nSpecial attention is given to clarity, accuracy and confidence. Instead of memorising steps, students are encouraged to understand why each concept matters and how it can be used in different situations. This approach helps them in internal assessments, lab work, project discussions and future learning.",
+    "about": "AutoCAD for Civil covers drawings for sites, roads, and drains. It helps civil students prepare clear construction sheets.",
+    "description": "Topics include site plans, contours, sections, and earthwork. AutoCAD Civil 3D and DWG files support survey-based drafts.",
     "learn": [
-      "Understand the core principles of computer-aided drafting for civil engineering drawings",
-      "Explain and apply key topics including AutoCAD interface, 2D drafting, layers, dimensions, annotations, plan drawings and civil drawing standards",
-      "Use AutoCAD and sample civil drawings with basic confidence",
-      "Follow a structured approach to practical tasks and assignments",
-      "Apply concepts to academic exercises and real problem situations",
-      "Identify and correct common errors through guided practice",
-      "Document work, results and observations in a clear manner",
-      "Complete a basic civil plan or detail drawing with trainer guidance"
+      "Plot survey points",
+      "Draw road sections",
+      "Label contour levels",
+      "Calculate cut and fill"
     ],
-    "practical": "Hands-on training is conducted through demonstrations, guided practice and independent assignments. The trainer first shows how a task should be performed, explains the expected result and highlights common errors. Students then perform similar exercises themselves while the trainer provides individual guidance.\n\nPractical sessions include drawing exercises, layout practice and annotation tasks. Students also work on a basic civil plan or detail drawing, allowing them to apply what they have learned in a focused way. This regular practice helps learners build accuracy, confidence and a clear understanding of how the subject is used outside textbooks.",
+    "practical": "Students draft a road and drain layout from survey data. They add levels and print a drawing sheet.",
     "modules": [
       {
-        "title": "Module 1: Foundations and Overview",
-        "text": "Introduction to AutoCAD (Civil), basic terminology, relevance, and the core idea behind computer-aided drafting for civil engineering drawings."
+        "title": "Module 1: Site",
+        "text": "Set scale, layers, and boundaries."
       },
       {
-        "title": "Module 2: Core Concepts and Tools",
-        "text": "Detailed study of AutoCAD interface, 2D drafting, layers, dimensions, annotations, plan drawings and civil drawing standards, including guided use of AutoCAD and sample civil drawings."
+        "title": "Module 2: Roads",
+        "text": "Build alignments and cross-sections."
       },
       {
-        "title": "Module 3: Guided Practice and Applications",
-        "text": "drawing exercises, layout practice and annotation tasks with trainer support, focusing on accuracy and method."
-      },
-      {
-        "title": "Module 4: Intermediate Problem Solving",
-        "text": "Applying concepts to slightly more complex exercises, assignments and real academic scenarios."
-      },
-      {
-        "title": "Module 5: Project Work and Review",
-        "text": "Students complete a basic civil plan or detail drawing, review their work and learn how to present results clearly."
+        "title": "Module 3: Drains",
+        "text": "Draw inlets, pipes, and manholes."
       }
     ],
-    "who": "This course is suitable for Civil Engineering students and learners interested in drafting. No advanced software experience is required. The sessions are paced so beginners can follow the foundations while students with some background can strengthen their practical understanding.",
+    "who": "This course suits civil students and diploma holders. Surveying and engineering drawing are expected.",
     "skills": [
-      "Computer-aided drafting for civil engineering drawings understanding",
-      "Hands-on use of AutoCAD and sample civil drawings",
-      "Practical problem solving",
-      "Assignment and project handling",
-      "Clear documentation and reporting",
-      "2D drafting, drawing accuracy, layer management and civil documentation"
-    ]
+      "Civil 3D",
+      "Alignment drafting",
+      "Drain symbols",
+      "Sheet setup"
+    ],
+    "mode": {
+      "online": "Online classes show sample DWG and survey files.",
+      "offline": "Offline labs draft from printed survey sheets."
+    }
   },
   {
     "match": [
       "revit architecture"
     ],
-    "about": "Revit Architecture focuses on building information modeling and architectural design documentation. The course explains the important concepts in a clear, student-friendly way and connects them to the type of work students will actually do in labs, assignments and academic projects.\n\nStudents learn Revit interface, walls, doors, windows, floors, roofs, views, schedules and basic BIM workflows. The training is designed to build confidence step by step, starting with the basics and moving towards practical application. This makes the course useful not only for exams, but also for real academic and career preparation.\n\nThe practical importance of Revit Architecture lies in how it helps students apply classroom knowledge to real problems. By the end of the course, learners should be able to handle practical tasks more independently, explain their methods clearly and use the subject confidently in higher studies or project work.",
-    "description": "The course covers Revit interface, walls, doors, windows, floors, roofs, views, schedules and basic BIM workflows, with each topic introduced through simple explanations and reinforced with examples. Students are guided on how to use Autodesk Revit and sample building models, understand the logic behind each step and avoid common mistakes.\n\nThe learning approach combines theory with practice. Trainers demonstrate key procedures, students attempt guided exercises, and each session ends with application-based tasks or short assignments. model creation, view generation and documentation exercises are used throughout the course so learners can connect theoretical ideas with observable results.\n\nSpecial attention is given to clarity, accuracy and confidence. Instead of memorising steps, students are encouraged to understand why each concept matters and how it can be used in different situations. This approach helps them in internal assessments, lab work, project discussions and future learning.",
+    "about": "Revit Architecture covers building models linked to plans and schedules. It helps architecture and civil students coordinate 3D views.",
+    "description": "Topics include walls, families, roofs, views, and rendering. Autodesk Revit creates plans, sections, and material schedules.",
     "learn": [
-      "Understand the core principles of building information modeling and architectural design documentation",
-      "Explain and apply key topics including Revit interface, walls, doors, windows, floors, roofs, views, schedules and basic BIM workflows",
-      "Use Autodesk Revit and sample building models with basic confidence",
-      "Follow a structured approach to practical tasks and assignments",
-      "Apply concepts to academic exercises and real problem situations",
-      "Identify and correct common errors through guided practice",
-      "Document work, results and observations in a clear manner",
-      "Complete a simple building model with plans and schedules with trainer guidance"
+      "Model walls and floors",
+      "Add doors and windows",
+      "Create floor plans",
+      "Generate door schedules"
     ],
-    "practical": "Hands-on training is conducted through demonstrations, guided practice and independent assignments. The trainer first shows how a task should be performed, explains the expected result and highlights common errors. Students then perform similar exercises themselves while the trainer provides individual guidance.\n\nPractical sessions include model creation, view generation and documentation exercises. Students also work on a simple building model with plans and schedules, allowing them to apply what they have learned in a focused way. This regular practice helps learners build accuracy, confidence and a clear understanding of how the subject is used outside textbooks.",
+    "practical": "Students model a small building and print views. They check a room list against the 3D view.",
     "modules": [
       {
-        "title": "Module 1: Foundations and Overview",
-        "text": "Introduction to Revit Architecture, basic terminology, relevance, and the core idea behind building information modeling and architectural design documentation."
+        "title": "Module 1: Setup",
+        "text": "Create levels, grids, and units."
       },
       {
-        "title": "Module 2: Core Concepts and Tools",
-        "text": "Detailed study of Revit interface, walls, doors, windows, floors, roofs, views, schedules and basic BIM workflows, including guided use of Autodesk Revit and sample building models."
+        "title": "Module 2: Elements",
+        "text": "Add roofs, stairs, and families."
       },
       {
-        "title": "Module 3: Guided Practice and Applications",
-        "text": "model creation, view generation and documentation exercises with trainer support, focusing on accuracy and method."
-      },
-      {
-        "title": "Module 4: Intermediate Problem Solving",
-        "text": "Applying concepts to slightly more complex exercises, assignments and real academic scenarios."
-      },
-      {
-        "title": "Module 5: Project Work and Review",
-        "text": "Students complete a simple building model with plans and schedules, review their work and learn how to present results clearly."
+        "title": "Module 3: Views",
+        "text": "Make sections and render views."
       }
     ],
-    "who": "This course is suitable for Civil Engineering and architecture-related learners. Basic drawing understanding is helpful. The sessions are paced so beginners can follow the foundations while students with some background can strengthen their practical understanding.",
+    "who": "This course suits architecture and civil students. Basic building drawing is expected.",
     "skills": [
-      "Building information modeling and architectural design documentation understanding",
-      "Hands-on use of Autodesk Revit and sample building models",
-      "Practical problem solving",
-      "Assignment and project handling",
-      "Clear documentation and reporting",
-      "BIM modeling, architectural documentation, view creation and coordinated design practice"
-    ]
+      "Revit modeling",
+      "Family editing",
+      "View templates",
+      "Sheet export"
+    ],
+    "mode": {
+      "online": "Online sessions walk through shared Revit projects.",
+      "offline": "Offline labs model buildings and print coordinated sheets."
+    }
   },
   {
     "match": [
       "staad pro"
     ],
-    "about": "STAAD Pro focuses on structural analysis and design using industry software. The course explains the important concepts in a clear, student-friendly way and connects them to the type of work students will actually do in labs, assignments and academic projects.\n\nStudents learn modeling, loads, supports, load combinations, analysis, result interpretation and basic design checks. The training is designed to build confidence step by step, starting with the basics and moving towards practical application. This makes the course useful not only for exams, but also for real academic and career preparation.\n\nThe practical importance of STAAD Pro lies in how it helps students apply classroom knowledge to real problems. By the end of the course, learners should be able to handle practical tasks more independently, explain their methods clearly and use the subject confidently in higher studies or project work.",
-    "description": "The course covers modeling, loads, supports, load combinations, analysis, result interpretation and basic design checks, with each topic introduced through simple explanations and reinforced with examples. Students are guided on how to use STAAD Pro and structural problem sheets, understand the logic behind each step and avoid common mistakes.\n\nThe learning approach combines theory with practice. Trainers demonstrate key procedures, students attempt guided exercises, and each session ends with application-based tasks or short assignments. model building, load application, analysis runs and result review are used throughout the course so learners can connect theoretical ideas with observable results.\n\nSpecial attention is given to clarity, accuracy and confidence. Instead of memorising steps, students are encouraged to understand why each concept matters and how it can be used in different situations. This approach helps them in internal assessments, lab work, project discussions and future learning.",
+    "about": "STAAD Pro covers structural checks for frames and trusses. It helps civil students test beams and columns against codes.",
+    "description": "Topics include modeling, loads, combinations, and member design. STAAD Pro Connect Edition uses IS code checks.",
     "learn": [
-      "Understand the core principles of structural analysis and design using industry software",
-      "Explain and apply key topics including modeling, loads, supports, load combinations, analysis, result interpretation and basic design checks",
-      "Use STAAD Pro and structural problem sheets with basic confidence",
-      "Follow a structured approach to practical tasks and assignments",
-      "Apply concepts to academic exercises and real problem situations",
-      "Identify and correct common errors through guided practice",
-      "Document work, results and observations in a clear manner",
-      "Complete a structural analysis model with a short result report with trainer guidance"
+      "Build a frame model",
+      "Apply wind loads",
+      "Define load cases",
+      "Check member forces"
     ],
-    "practical": "Hands-on training is conducted through demonstrations, guided practice and independent assignments. The trainer first shows how a task should be performed, explains the expected result and highlights common errors. Students then perform similar exercises themselves while the trainer provides individual guidance.\n\nPractical sessions include model building, load application, analysis runs and result review. Students also work on a structural analysis model with a short result report, allowing them to apply what they have learned in a focused way. This regular practice helps learners build accuracy, confidence and a clear understanding of how the subject is used outside textbooks.",
+    "practical": "Students analyze a two-storey frame and review deflection. They revise members that fail the check.",
     "modules": [
       {
-        "title": "Module 1: Foundations and Overview",
-        "text": "Introduction to STAAD Pro, basic terminology, relevance, and the core idea behind structural analysis and design using industry software."
+        "title": "Module 1: Model",
+        "text": "Create nodes, members, and supports."
       },
       {
-        "title": "Module 2: Core Concepts and Tools",
-        "text": "Detailed study of modeling, loads, supports, load combinations, analysis, result interpretation and basic design checks, including guided use of STAAD Pro and structural problem sheets."
+        "title": "Module 2: Loads",
+        "text": "Add dead, live, and seismic loads."
       },
       {
-        "title": "Module 3: Guided Practice and Applications",
-        "text": "model building, load application, analysis runs and result review with trainer support, focusing on accuracy and method."
-      },
-      {
-        "title": "Module 4: Intermediate Problem Solving",
-        "text": "Applying concepts to slightly more complex exercises, assignments and real academic scenarios."
-      },
-      {
-        "title": "Module 5: Project Work and Review",
-        "text": "Students complete a structural analysis model with a short result report, review their work and learn how to present results clearly."
+        "title": "Module 3: Design",
+        "text": "Check beams and columns by code."
       }
     ],
-    "who": "This course is suitable for Civil Engineering students focusing on structures. Basic structural engineering concepts are recommended. The sessions are paced so beginners can follow the foundations while students with some background can strengthen their practical understanding.",
+    "who": "This course suits civil students with structural analysis basics. Reinforced concrete knowledge is expected.",
     "skills": [
-      "Structural analysis and design using industry software understanding",
-      "Hands-on use of STAAD Pro and structural problem sheets",
-      "Practical problem solving",
-      "Assignment and project handling",
-      "Clear documentation and reporting",
-      "structural modeling, load handling, analysis interpretation and technical reporting"
-    ]
+      "Support setup",
+      "Result review",
+      "Section updates",
+      "IS checks"
+    ],
+    "mode": {
+      "online": "Online classes analyze shared models and result views.",
+      "offline": "Offline labs create models on licensed systems."
+    }
   },
   {
     "match": [
       "autocad"
     ],
-    "about": "AutoCAD focuses on mechanical drafting and technical drawing using AutoCAD. The course explains the important concepts in a clear, student-friendly way and connects them to the type of work students will actually do in labs, assignments and academic projects.\n\nStudents learn AutoCAD tools, 2D drafting, dimensioning, annotations, layers, symbols and mechanical drawing conventions. The training is designed to build confidence step by step, starting with the basics and moving towards practical application. This makes the course useful not only for exams, but also for real academic and career preparation.\n\nThe practical importance of AutoCAD lies in how it helps students apply classroom knowledge to real problems. By the end of the course, learners should be able to handle practical tasks more independently, explain their methods clearly and use the subject confidently in higher studies or project work.",
-    "description": "The course covers AutoCAD tools, 2D drafting, dimensioning, annotations, layers, symbols and mechanical drawing conventions, with each topic introduced through simple explanations and reinforced with examples. Students are guided on how to use AutoCAD and mechanical drawing samples, understand the logic behind each step and avoid common mistakes.\n\nThe learning approach combines theory with practice. Trainers demonstrate key procedures, students attempt guided exercises, and each session ends with application-based tasks or short assignments. drawing creation, dimension practice and layout exercises are used throughout the course so learners can connect theoretical ideas with observable results.\n\nSpecial attention is given to clarity, accuracy and confidence. Instead of memorising steps, students are encouraged to understand why each concept matters and how it can be used in different situations. This approach helps them in internal assessments, lab work, project discussions and future learning.",
+    "about": "AutoCAD covers 2D drafting and simple 3D views. It helps students make accurate drawings for projects.",
+    "description": "Topics include layers, dimensions, blocks, Xrefs, and plotting. AutoCAD uses DWG files and title blocks.",
     "learn": [
-      "Understand the core principles of mechanical drafting and technical drawing using AutoCAD",
-      "Explain and apply key topics including AutoCAD tools, 2D drafting, dimensioning, annotations, layers, symbols and mechanical drawing conventions",
-      "Use AutoCAD and mechanical drawing samples with basic confidence",
-      "Follow a structured approach to practical tasks and assignments",
-      "Apply concepts to academic exercises and real problem situations",
-      "Identify and correct common errors through guided practice",
-      "Document work, results and observations in a clear manner",
-      "Complete a mechanical part drawing with proper dimensions with trainer guidance"
+      "Draw accurate 2D shapes",
+      "Manage drawing layers",
+      "Add dimensions and notes",
+      "Plot scaled sheets"
     ],
-    "practical": "Hands-on training is conducted through demonstrations, guided practice and independent assignments. The trainer first shows how a task should be performed, explains the expected result and highlights common errors. Students then perform similar exercises themselves while the trainer provides individual guidance.\n\nPractical sessions include drawing creation, dimension practice and layout exercises. Students also work on a mechanical part drawing with proper dimensions, allowing them to apply what they have learned in a focused way. This regular practice helps learners build accuracy, confidence and a clear understanding of how the subject is used outside textbooks.",
+    "practical": "Students draft a part from a sketch and add notes. They build a block set and print one sheet.",
     "modules": [
       {
-        "title": "Module 1: Foundations and Overview",
-        "text": "Introduction to AutoCAD, basic terminology, relevance, and the core idea behind mechanical drafting and technical drawing using AutoCAD."
+        "title": "Module 1: Basics",
+        "text": "Set units, layers, and snap."
       },
       {
-        "title": "Module 2: Core Concepts and Tools",
-        "text": "Detailed study of AutoCAD tools, 2D drafting, dimensioning, annotations, layers, symbols and mechanical drawing conventions, including guided use of AutoCAD and mechanical drawing samples."
+        "title": "Module 2: Details",
+        "text": "Add text, leaders, and blocks."
       },
       {
-        "title": "Module 3: Guided Practice and Applications",
-        "text": "drawing creation, dimension practice and layout exercises with trainer support, focusing on accuracy and method."
-      },
-      {
-        "title": "Module 4: Intermediate Problem Solving",
-        "text": "Applying concepts to slightly more complex exercises, assignments and real academic scenarios."
-      },
-      {
-        "title": "Module 5: Project Work and Review",
-        "text": "Students complete a mechanical part drawing with proper dimensions, review their work and learn how to present results clearly."
+        "title": "Module 3: Output",
+        "text": "Set up layouts and print scales."
       }
     ],
-    "who": "This course is suitable for Mechanical Engineering students and drafting learners. No prior AutoCAD experience is needed. The sessions are paced so beginners can follow the foundations while students with some background can strengthen their practical understanding.",
+    "who": "This course suits first-year engineering students. Basic engineering drawing is helpful.",
     "skills": [
-      "Mechanical drafting and technical drawing using AutoCAD understanding",
-      "Hands-on use of AutoCAD and mechanical drawing samples",
-      "Practical problem solving",
-      "Assignment and project handling",
-      "Clear documentation and reporting",
-      "technical drawing, mechanical drafting, dimensioning and drawing accuracy"
-    ]
+      "DWG setup",
+      "Layer control",
+      "Block library",
+      "PDF export"
+    ],
+    "mode": {
+      "online": "Online classes draw along with shared DWG exercises.",
+      "offline": "Offline labs check printed sheets for scale and line weight."
+    }
   },
   {
     "match": [
       "autocad mechanical"
     ],
-    "about": "AutoCAD (Mechanical) focuses on applied mechanical design drafting in AutoCAD. The course explains the important concepts in a clear, student-friendly way and connects them to the type of work students will actually do in labs, assignments and academic projects.\n\nStudents learn part drawing, section views, tolerance basics, assembly drawings, symbols and drawing presentation. The training is designed to build confidence step by step, starting with the basics and moving towards practical application. This makes the course useful not only for exams, but also for real academic and career preparation.\n\nThe practical importance of AutoCAD (Mechanical) lies in how it helps students apply classroom knowledge to real problems. By the end of the course, learners should be able to handle practical tasks more independently, explain their methods clearly and use the subject confidently in higher studies or project work.",
-    "description": "The course covers part drawing, section views, tolerance basics, assembly drawings, symbols and drawing presentation, with each topic introduced through simple explanations and reinforced with examples. Students are guided on how to use AutoCAD and mechanical part references, understand the logic behind each step and avoid common mistakes.\n\nThe learning approach combines theory with practice. Trainers demonstrate key procedures, students attempt guided exercises, and each session ends with application-based tasks or short assignments. part drawing, sectional representation and assembly-layout practice are used throughout the course so learners can connect theoretical ideas with observable results.\n\nSpecial attention is given to clarity, accuracy and confidence. Instead of memorising steps, students are encouraged to understand why each concept matters and how it can be used in different situations. This approach helps them in internal assessments, lab work, project discussions and future learning.",
+    "about": "AutoCAD for Mechanical covers 2D drawings of machine parts. It helps mechanical students prepare parts lists and shop sheets.",
+    "description": "Topics include sections, fits, tolerances, and fasteners. AutoCAD Mechanical provides symbol libraries and BOM tools.",
     "learn": [
-      "Understand the core principles of applied mechanical design drafting in AutoCAD",
-      "Explain and apply key topics including part drawing, section views, tolerance basics, assembly drawings, symbols and drawing presentation",
-      "Use AutoCAD and mechanical part references with basic confidence",
-      "Follow a structured approach to practical tasks and assignments",
-      "Apply concepts to academic exercises and real problem situations",
-      "Identify and correct common errors through guided practice",
-      "Document work, results and observations in a clear manner",
-      "Complete a mechanical component drawing set with trainer guidance"
+      "Draft shafts and brackets",
+      "Add section views",
+      "Apply GD&T symbols",
+      "Insert standard bolts"
     ],
-    "practical": "Hands-on training is conducted through demonstrations, guided practice and independent assignments. The trainer first shows how a task should be performed, explains the expected result and highlights common errors. Students then perform similar exercises themselves while the trainer provides individual guidance.\n\nPractical sessions include part drawing, sectional representation and assembly-layout practice. Students also work on a mechanical component drawing set, allowing them to apply what they have learned in a focused way. This regular practice helps learners build accuracy, confidence and a clear understanding of how the subject is used outside textbooks.",
+    "practical": "Students draft a shaft and bracket assembly. They add fits, finish notes, and a parts list.",
     "modules": [
       {
-        "title": "Module 1: Foundations and Overview",
-        "text": "Introduction to AutoCAD (Mechanical), basic terminology, relevance, and the core idea behind applied mechanical design drafting in AutoCAD."
+        "title": "Module 1: Parts",
+        "text": "Draw part views with centerlines."
       },
       {
-        "title": "Module 2: Core Concepts and Tools",
-        "text": "Detailed study of part drawing, section views, tolerance basics, assembly drawings, symbols and drawing presentation, including guided use of AutoCAD and mechanical part references."
+        "title": "Module 2: Details",
+        "text": "Apply fits and surface finish."
       },
       {
-        "title": "Module 3: Guided Practice and Applications",
-        "text": "part drawing, sectional representation and assembly-layout practice with trainer support, focusing on accuracy and method."
-      },
-      {
-        "title": "Module 4: Intermediate Problem Solving",
-        "text": "Applying concepts to slightly more complex exercises, assignments and real academic scenarios."
-      },
-      {
-        "title": "Module 5: Project Work and Review",
-        "text": "Students complete a mechanical component drawing set, review their work and learn how to present results clearly."
+        "title": "Module 3: Assembly",
+        "text": "Number parts and list fasteners."
       }
     ],
-    "who": "This course is suitable for Mechanical Engineering students and learners preparing for design work. Basic engineering drawing knowledge is useful. The sessions are paced so beginners can follow the foundations while students with some background can strengthen their practical understanding.",
+    "who": "This course suits mechanical students with engineering drawing basics. Shop practice knowledge is useful.",
     "skills": [
-      "Applied mechanical design drafting in AutoCAD understanding",
-      "Hands-on use of AutoCAD and mechanical part references",
-      "Practical problem solving",
-      "Assignment and project handling",
-      "Clear documentation and reporting",
-      "mechanical drawing interpretation, part drafting, assembly representation and precision"
-    ]
+      "Mechanical libraries",
+      "Section drafting",
+      "BOM setup",
+      "Fit checks"
+    ],
+    "mode": {
+      "online": "Online lessons review shared part drawings and symbols.",
+      "offline": "Offline labs check full-size part and assembly sheets."
+    }
   },
   {
     "match": [
       "solidworks"
     ],
-    "about": "SolidWorks focuses on 3D mechanical modeling and assembly design. The course explains the important concepts in a clear, student-friendly way and connects them to the type of work students will actually do in labs, assignments and academic projects.\n\nStudents learn sketching, part modeling, features, assemblies, drawings, dimensioning and basic design modification. The training is designed to build confidence step by step, starting with the basics and moving towards practical application. This makes the course useful not only for exams, but also for real academic and career preparation.\n\nThe practical importance of SolidWorks lies in how it helps students apply classroom knowledge to real problems. By the end of the course, learners should be able to handle practical tasks more independently, explain their methods clearly and use the subject confidently in higher studies or project work.",
-    "description": "The course covers sketching, part modeling, features, assemblies, drawings, dimensioning and basic design modification, with each topic introduced through simple explanations and reinforced with examples. Students are guided on how to use SolidWorks and sample part files, understand the logic behind each step and avoid common mistakes.\n\nThe learning approach combines theory with practice. Trainers demonstrate key procedures, students attempt guided exercises, and each session ends with application-based tasks or short assignments. sketch constraints, feature creation, assembly handling and drawing generation are used throughout the course so learners can connect theoretical ideas with observable results.\n\nSpecial attention is given to clarity, accuracy and confidence. Instead of memorising steps, students are encouraged to understand why each concept matters and how it can be used in different situations. This approach helps them in internal assessments, lab work, project discussions and future learning.",
+    "about": "SolidWorks covers 3D models of machine parts and assemblies. It helps mechanical students check fits and make drawings.",
+    "description": "Topics include sketches, features, mates, sheet metal, and stress studies. SolidWorks Part, Assembly, Drawing, and Simulation are used.",
     "learn": [
-      "Understand the core principles of 3D mechanical modeling and assembly design",
-      "Explain and apply key topics including sketching, part modeling, features, assemblies, drawings, dimensioning and basic design modification",
-      "Use SolidWorks and sample part files with basic confidence",
-      "Follow a structured approach to practical tasks and assignments",
-      "Apply concepts to academic exercises and real problem situations",
-      "Identify and correct common errors through guided practice",
-      "Document work, results and observations in a clear manner",
-      "Complete a 3D part and small assembly with drawings with trainer guidance"
+      "Constrain sketches",
+      "Create part features",
+      "Mate assembly parts",
+      "Make part drawings"
     ],
-    "practical": "Hands-on training is conducted through demonstrations, guided practice and independent assignments. The trainer first shows how a task should be performed, explains the expected result and highlights common errors. Students then perform similar exercises themselves while the trainer provides individual guidance.\n\nPractical sessions include sketch constraints, feature creation, assembly handling and drawing generation. Students also work on a 3D part and small assembly with drawings, allowing them to apply what they have learned in a focused way. This regular practice helps learners build accuracy, confidence and a clear understanding of how the subject is used outside textbooks.",
+    "practical": "Students model a bracket with shafts and bearings. They run a load study and update weak areas.",
     "modules": [
       {
-        "title": "Module 1: Foundations and Overview",
-        "text": "Introduction to SolidWorks, basic terminology, relevance, and the core idea behind 3D mechanical modeling and assembly design."
+        "title": "Module 1: Parts",
+        "text": "Build sketches with dimensions."
       },
       {
-        "title": "Module 2: Core Concepts and Tools",
-        "text": "Detailed study of sketching, part modeling, features, assemblies, drawings, dimensioning and basic design modification, including guided use of SolidWorks and sample part files."
+        "title": "Module 2: Assemblies",
+        "text": "Apply mates and check clearance."
       },
       {
-        "title": "Module 3: Guided Practice and Applications",
-        "text": "sketch constraints, feature creation, assembly handling and drawing generation with trainer support, focusing on accuracy and method."
-      },
-      {
-        "title": "Module 4: Intermediate Problem Solving",
-        "text": "Applying concepts to slightly more complex exercises, assignments and real academic scenarios."
-      },
-      {
-        "title": "Module 5: Project Work and Review",
-        "text": "Students complete a 3D part and small assembly with drawings, review their work and learn how to present results clearly."
+        "title": "Module 3: Studies",
+        "text": "Review stress and displacement plots."
       }
     ],
-    "who": "This course is suitable for Mechanical Engineering students interested in product and machine design. Basic engineering drawing knowledge is helpful. The sessions are paced so beginners can follow the foundations while students with some background can strengthen their practical understanding.",
+    "who": "This course suits mechanical diploma and degree students. Engineering drawing basics are expected.",
     "skills": [
-      "3D mechanical modeling and assembly design understanding",
-      "Hands-on use of SolidWorks and sample part files",
-      "Practical problem solving",
-      "Assignment and project handling",
-      "Clear documentation and reporting",
-      "3D modeling, assembly design, technical drawing and design iteration"
-    ]
+      "Constraint tools",
+      "Detail drawings",
+      "Feature edits",
+      "Drawing export"
+    ],
+    "mode": {
+      "online": "Online demos show feature trees and mating steps.",
+      "offline": "Offline labs model parts and inspect their assemblies."
+    }
   },
   {
     "match": [
       "catia"
     ],
-    "about": "CATIA focuses on product design and advanced 3D modeling. The course explains the important concepts in a clear, student-friendly way and connects them to the type of work students will actually do in labs, assignments and academic projects.\n\nStudents learn sketcher, part design, surface basics, assemblies, drafting and design modifications. The training is designed to build confidence step by step, starting with the basics and moving towards practical application. This makes the course useful not only for exams, but also for real academic and career preparation.\n\nThe practical importance of CATIA lies in how it helps students apply classroom knowledge to real problems. By the end of the course, learners should be able to handle practical tasks more independently, explain their methods clearly and use the subject confidently in higher studies or project work.",
-    "description": "The course covers sketcher, part design, surface basics, assemblies, drafting and design modifications, with each topic introduced through simple explanations and reinforced with examples. Students are guided on how to use CATIA and sample product models, understand the logic behind each step and avoid common mistakes.\n\nThe learning approach combines theory with practice. Trainers demonstrate key procedures, students attempt guided exercises, and each session ends with application-based tasks or short assignments. feature-based modeling, assembly creation and drawing exercises are used throughout the course so learners can connect theoretical ideas with observable results.\n\nSpecial attention is given to clarity, accuracy and confidence. Instead of memorising steps, students are encouraged to understand why each concept matters and how it can be used in different situations. This approach helps them in internal assessments, lab work, project discussions and future learning.",
+    "about": "CATIA covers advanced 3D design for vehicles and products. It helps students build curved parts and large assemblies.",
+    "description": "Topics include sketches, Part Design, surface modeling, and Drafting. CATIA V5 uses Generative Shape Design for curved parts.",
     "learn": [
-      "Understand the core principles of product design and advanced 3D modeling",
-      "Explain and apply key topics including sketcher, part design, surface basics, assemblies, drafting and design modifications",
-      "Use CATIA and sample product models with basic confidence",
-      "Follow a structured approach to practical tasks and assignments",
-      "Apply concepts to academic exercises and real problem situations",
-      "Identify and correct common errors through guided practice",
-      "Document work, results and observations in a clear manner",
-      "Complete a product component modeled with basic assembly context with trainer guidance"
+      "Sketch constrained profiles",
+      "Build solid features",
+      "Create lofted surfaces",
+      "Check assembly clashes"
     ],
-    "practical": "Hands-on training is conducted through demonstrations, guided practice and independent assignments. The trainer first shows how a task should be performed, explains the expected result and highlights common errors. Students then perform similar exercises themselves while the trainer provides individual guidance.\n\nPractical sessions include feature-based modeling, assembly creation and drawing exercises. Students also work on a product component modeled with basic assembly context, allowing them to apply what they have learned in a focused way. This regular practice helps learners build accuracy, confidence and a clear understanding of how the subject is used outside textbooks.",
+    "practical": "Students design a curved panel and a bracket. They assemble both parts and export a drawing.",
     "modules": [
       {
-        "title": "Module 1: Foundations and Overview",
-        "text": "Introduction to CATIA, basic terminology, relevance, and the core idea behind product design and advanced 3D modeling."
+        "title": "Module 1: Parts",
+        "text": "Pad, pocket, and pattern profiles."
       },
       {
-        "title": "Module 2: Core Concepts and Tools",
-        "text": "Detailed study of sketcher, part design, surface basics, assemblies, drafting and design modifications, including guided use of CATIA and sample product models."
+        "title": "Module 2: Surfaces",
+        "text": "Sweep and trim curved shapes."
       },
       {
-        "title": "Module 3: Guided Practice and Applications",
-        "text": "feature-based modeling, assembly creation and drawing exercises with trainer support, focusing on accuracy and method."
-      },
-      {
-        "title": "Module 4: Intermediate Problem Solving",
-        "text": "Applying concepts to slightly more complex exercises, assignments and real academic scenarios."
-      },
-      {
-        "title": "Module 5: Project Work and Review",
-        "text": "Students complete a product component modeled with basic assembly context, review their work and learn how to present results clearly."
+        "title": "Module 3: Assembly",
+        "text": "Group parts into subassemblies."
       }
     ],
-    "who": "This course is suitable for Mechanical and automotive-focused engineering learners. Basic CAD understanding is useful. The sessions are paced so beginners can follow the foundations while students with some background can strengthen their practical understanding.",
+    "who": "This course suits mechanical or aerospace students with CAD basics. Prior 3D modeling helps.",
     "skills": [
-      "Product design and advanced 3D modeling understanding",
-      "Hands-on use of CATIA and sample product models",
-      "Practical problem solving",
-      "Assignment and project handling",
-      "Clear documentation and reporting",
-      "product modeling, assembly handling, surface awareness and engineering documentation"
-    ]
+      "CATIA V5",
+      "Surface trims",
+      "Clash reports",
+      "Drafting export"
+    ],
+    "mode": {
+      "online": "Online sessions show workbench steps with sample files.",
+      "offline": "Offline labs use licensed seats for surface modeling."
+    }
   },
   {
     "match": [
       "ansys"
     ],
-    "about": "ANSYS focuses on engineering simulation and analysis using FEA concepts. The course explains the important concepts in a clear, student-friendly way and connects them to the type of work students will actually do in labs, assignments and academic projects.\n\nStudents learn pre-processing, geometry handling, meshing, boundary conditions, solving, result interpretation and basic structural or thermal analysis. The training is designed to build confidence step by step, starting with the basics and moving towards practical application. This makes the course useful not only for exams, but also for real academic and career preparation.\n\nThe practical importance of ANSYS lies in how it helps students apply classroom knowledge to real problems. By the end of the course, learners should be able to handle practical tasks more independently, explain their methods clearly and use the subject confidently in higher studies or project work.",
-    "description": "The course covers pre-processing, geometry handling, meshing, boundary conditions, solving, result interpretation and basic structural or thermal analysis, with each topic introduced through simple explanations and reinforced with examples. Students are guided on how to use ANSYS and sample analysis models, understand the logic behind each step and avoid common mistakes.\n\nThe learning approach combines theory with practice. Trainers demonstrate key procedures, students attempt guided exercises, and each session ends with application-based tasks or short assignments. model setup, meshing practice, solution review and result discussion are used throughout the course so learners can connect theoretical ideas with observable results.\n\nSpecial attention is given to clarity, accuracy and confidence. Instead of memorising steps, students are encouraged to understand why each concept matters and how it can be used in different situations. This approach helps them in internal assessments, lab work, project discussions and future learning.",
+    "about": "ANSYS covers stress, heat, and flow checks on computer models. It helps students test designs before lab work.",
+    "description": "Topics include meshing, loads, and result review. ANSYS Mechanical and ANSYS Fluent run structural and fluid cases.",
     "learn": [
-      "Understand the core principles of engineering simulation and analysis using FEA concepts",
-      "Explain and apply key topics including pre-processing, geometry handling, meshing, boundary conditions, solving, result interpretation and basic structural or thermal analysis",
-      "Use ANSYS and sample analysis models with basic confidence",
-      "Follow a structured approach to practical tasks and assignments",
-      "Apply concepts to academic exercises and real problem situations",
-      "Identify and correct common errors through guided practice",
-      "Document work, results and observations in a clear manner",
-      "Complete a basic structural or thermal analysis case study with trainer guidance"
+      "Clean import geometry",
+      "Set material data",
+      "Set boundary conditions",
+      "Read result plots"
     ],
-    "practical": "Hands-on training is conducted through demonstrations, guided practice and independent assignments. The trainer first shows how a task should be performed, explains the expected result and highlights common errors. Students then perform similar exercises themselves while the trainer provides individual guidance.\n\nPractical sessions include model setup, meshing practice, solution review and result discussion. Students also work on a basic structural or thermal analysis case study, allowing them to apply what they have learned in a focused way. This regular practice helps learners build accuracy, confidence and a clear understanding of how the subject is used outside textbooks.",
+    "practical": "Students check a bracket in Mechanical and a duct in Fluent. They compare results with simple hand sums.",
     "modules": [
       {
-        "title": "Module 1: Foundations and Overview",
-        "text": "Introduction to ANSYS, basic terminology, relevance, and the core idea behind engineering simulation and analysis using FEA concepts."
+        "title": "Module 1: Mesh",
+        "text": "Import parts and check element quality."
       },
       {
-        "title": "Module 2: Core Concepts and Tools",
-        "text": "Detailed study of pre-processing, geometry handling, meshing, boundary conditions, solving, result interpretation and basic structural or thermal analysis, including guided use of ANSYS and sample analysis models."
+        "title": "Module 2: Structure",
+        "text": "Apply fixtures and loads."
       },
       {
-        "title": "Module 3: Guided Practice and Applications",
-        "text": "model setup, meshing practice, solution review and result discussion with trainer support, focusing on accuracy and method."
-      },
-      {
-        "title": "Module 4: Intermediate Problem Solving",
-        "text": "Applying concepts to slightly more complex exercises, assignments and real academic scenarios."
-      },
-      {
-        "title": "Module 5: Project Work and Review",
-        "text": "Students complete a basic structural or thermal analysis case study, review their work and learn how to present results clearly."
+        "title": "Module 3: Flow",
+        "text": "Set up a simple duct case."
       }
     ],
-    "who": "This course is suitable for Mechanical, Civil and EEE students interested in simulation. Basic engineering mechanics knowledge is recommended. The sessions are paced so beginners can follow the foundations while students with some background can strengthen their practical understanding.",
+    "who": "This course suits final-year engineering students. Mechanics and basic CAD are expected.",
     "skills": [
-      "Engineering simulation and analysis using FEA concepts understanding",
-      "Hands-on use of ANSYS and sample analysis models",
-      "Practical problem solving",
-      "Assignment and project handling",
-      "Clear documentation and reporting",
-      "simulation setup, meshing awareness, result interpretation and analysis reporting"
-    ]
-  },
-  {
-    "match": [
-      "programming with python"
+      "Mechanical setup",
+      "Fluent setup",
+      "Solver checks",
+      "Result validation"
     ],
-    "about": "Programming with Python focuses on Python programming for computing students. The course explains the important concepts in a clear, student-friendly way and connects them to the type of work students will actually do in labs, assignments and academic projects.\n\nStudents learn Python syntax, data structures, functions, files, modules, error handling and introductory problem solving. The training is designed to build confidence step by step, starting with the basics and moving towards practical application. This makes the course useful not only for exams, but also for real academic and career preparation.\n\nThe practical importance of Programming with Python lies in how it helps students apply classroom knowledge to real problems. By the end of the course, learners should be able to handle practical tasks more independently, explain their methods clearly and use the subject confidently in higher studies or project work.",
-    "description": "The course covers Python syntax, data structures, functions, files, modules, error handling and introductory problem solving, with each topic introduced through simple explanations and reinforced with examples. Students are guided on how to use Python and a code editor, understand the logic behind each step and avoid common mistakes.\n\nThe learning approach combines theory with practice. Trainers demonstrate key procedures, students attempt guided exercises, and each session ends with application-based tasks or short assignments. lab exercises, guided coding and debugging tasks are used throughout the course so learners can connect theoretical ideas with observable results.\n\nSpecial attention is given to clarity, accuracy and confidence. Instead of memorising steps, students are encouraged to understand why each concept matters and how it can be used in different situations. This approach helps them in internal assessments, lab work, project discussions and future learning.",
-    "learn": [
-      "Understand the core principles of Python programming for computing students",
-      "Explain and apply key topics including Python syntax, data structures, functions, files, modules, error handling and introductory problem solving",
-      "Use Python and a code editor with basic confidence",
-      "Follow a structured approach to practical tasks and assignments",
-      "Apply concepts to academic exercises and real problem situations",
-      "Identify and correct common errors through guided practice",
-      "Document work, results and observations in a clear manner",
-      "Complete a small Python application or automation script with trainer guidance"
-    ],
-    "practical": "Hands-on training is conducted through demonstrations, guided practice and independent assignments. The trainer first shows how a task should be performed, explains the expected result and highlights common errors. Students then perform similar exercises themselves while the trainer provides individual guidance.\n\nPractical sessions include lab exercises, guided coding and debugging tasks. Students also work on a small Python application or automation script, allowing them to apply what they have learned in a focused way. This regular practice helps learners build accuracy, confidence and a clear understanding of how the subject is used outside textbooks.",
-    "modules": [
-      {
-        "title": "Module 1: Foundations and Overview",
-        "text": "Introduction to Programming with Python, basic terminology, relevance, and the core idea behind Python programming for computing students."
-      },
-      {
-        "title": "Module 2: Core Concepts and Tools",
-        "text": "Detailed study of Python syntax, data structures, functions, files, modules, error handling and introductory problem solving, including guided use of Python and a code editor."
-      },
-      {
-        "title": "Module 3: Guided Practice and Applications",
-        "text": "lab exercises, guided coding and debugging tasks with trainer support, focusing on accuracy and method."
-      },
-      {
-        "title": "Module 4: Intermediate Problem Solving",
-        "text": "Applying concepts to slightly more complex exercises, assignments and real academic scenarios."
-      },
-      {
-        "title": "Module 5: Project Work and Review",
-        "text": "Students complete a small Python application or automation script, review their work and learn how to present results clearly."
-      }
-    ],
-    "who": "This course is suitable for B.Sc Computer Science students and computing learners. Beginners can join; no prior programming is required. The sessions are paced so beginners can follow the foundations while students with some background can strengthen their practical understanding.",
-    "skills": [
-      "Python programming for computing students understanding",
-      "Hands-on use of Python and a code editor",
-      "Practical problem solving",
-      "Assignment and project handling",
-      "Clear documentation and reporting",
-      "Python coding, lab confidence, file handling and applied problem solving"
-    ]
-  },
-  {
-    "match": [
-      "web development basics"
-    ],
-    "about": "Web Development Basics focuses on basic website design and front-end development. The course explains the important concepts in a clear, student-friendly way and connects them to the type of work students will actually do in labs, assignments and academic projects.\n\nStudents learn HTML, CSS, JavaScript basics, forms, layout design and simple hosting concepts. The training is designed to build confidence step by step, starting with the basics and moving towards practical application. This makes the course useful not only for exams, but also for real academic and career preparation.\n\nThe practical importance of Web Development Basics lies in how it helps students apply classroom knowledge to real problems. By the end of the course, learners should be able to handle practical tasks more independently, explain their methods clearly and use the subject confidently in higher studies or project work.",
-    "description": "The course covers HTML, CSS, JavaScript basics, forms, layout design and simple hosting concepts, with each topic introduced through simple explanations and reinforced with examples. Students are guided on how to use VS Code, browsers and developer tools, understand the logic behind each step and avoid common mistakes.\n\nThe learning approach combines theory with practice. Trainers demonstrate key procedures, students attempt guided exercises, and each session ends with application-based tasks or short assignments. page creation, styling tasks and simple scripts are used throughout the course so learners can connect theoretical ideas with observable results.\n\nSpecial attention is given to clarity, accuracy and confidence. Instead of memorising steps, students are encouraged to understand why each concept matters and how it can be used in different situations. This approach helps them in internal assessments, lab work, project discussions and future learning.",
-    "learn": [
-      "Understand the core principles of basic website design and front-end development",
-      "Explain and apply key topics including HTML, CSS, JavaScript basics, forms, layout design and simple hosting concepts",
-      "Use VS Code, browsers and developer tools with basic confidence",
-      "Follow a structured approach to practical tasks and assignments",
-      "Apply concepts to academic exercises and real problem situations",
-      "Identify and correct common errors through guided practice",
-      "Document work, results and observations in a clear manner",
-      "Complete a basic responsive website with trainer guidance"
-    ],
-    "practical": "Hands-on training is conducted through demonstrations, guided practice and independent assignments. The trainer first shows how a task should be performed, explains the expected result and highlights common errors. Students then perform similar exercises themselves while the trainer provides individual guidance.\n\nPractical sessions include page creation, styling tasks and simple scripts. Students also work on a basic responsive website, allowing them to apply what they have learned in a focused way. This regular practice helps learners build accuracy, confidence and a clear understanding of how the subject is used outside textbooks.",
-    "modules": [
-      {
-        "title": "Module 1: Foundations and Overview",
-        "text": "Introduction to Web Development Basics, basic terminology, relevance, and the core idea behind basic website design and front-end development."
-      },
-      {
-        "title": "Module 2: Core Concepts and Tools",
-        "text": "Detailed study of HTML, CSS, JavaScript basics, forms, layout design and simple hosting concepts, including guided use of VS Code, browsers and developer tools."
-      },
-      {
-        "title": "Module 3: Guided Practice and Applications",
-        "text": "page creation, styling tasks and simple scripts with trainer support, focusing on accuracy and method."
-      },
-      {
-        "title": "Module 4: Intermediate Problem Solving",
-        "text": "Applying concepts to slightly more complex exercises, assignments and real academic scenarios."
-      },
-      {
-        "title": "Module 5: Project Work and Review",
-        "text": "Students complete a basic responsive website, review their work and learn how to present results clearly."
-      }
-    ],
-    "who": "This course is suitable for BCA and other computer application students. No advanced programming experience is needed. The sessions are paced so beginners can follow the foundations while students with some background can strengthen their practical understanding.",
-    "skills": [
-      "Basic website design and front-end development understanding",
-      "Hands-on use of VS Code, browsers and developer tools",
-      "Practical problem solving",
-      "Assignment and project handling",
-      "Clear documentation and reporting",
-      "HTML/CSS structure, JavaScript basics, responsive layout and web confidence"
-    ]
-  },
-  {
-    "match": [
-      "tally"
-    ],
-    "about": "Tally focuses on accounting software and practical bookkeeping with Tally. The course explains the important concepts in a clear, student-friendly way and connects them to the type of work students will actually do in labs, assignments and academic projects.\n\nStudents learn company creation, ledgers, vouchers, accounting entries, inventory basics and reports. The training is designed to build confidence step by step, starting with the basics and moving towards practical application. This makes the course useful not only for exams, but also for real academic and career preparation.\n\nThe practical importance of Tally lies in how it helps students apply classroom knowledge to real problems. By the end of the course, learners should be able to handle practical tasks more independently, explain their methods clearly and use the subject confidently in higher studies or project work.",
-    "description": "The course covers company creation, ledgers, vouchers, accounting entries, inventory basics and reports, with each topic introduced through simple explanations and reinforced with examples. Students are guided on how to use Tally and sample accounting data, understand the logic behind each step and avoid common mistakes.\n\nThe learning approach combines theory with practice. Trainers demonstrate key procedures, students attempt guided exercises, and each session ends with application-based tasks or short assignments. entry practice, ledger creation and report generation are used throughout the course so learners can connect theoretical ideas with observable results.\n\nSpecial attention is given to clarity, accuracy and confidence. Instead of memorising steps, students are encouraged to understand why each concept matters and how it can be used in different situations. This approach helps them in internal assessments, lab work, project discussions and future learning.",
-    "learn": [
-      "Understand the core principles of accounting software and practical bookkeeping with Tally",
-      "Explain and apply key topics including company creation, ledgers, vouchers, accounting entries, inventory basics and reports",
-      "Use Tally and sample accounting data with basic confidence",
-      "Follow a structured approach to practical tasks and assignments",
-      "Apply concepts to academic exercises and real problem situations",
-      "Identify and correct common errors through guided practice",
-      "Document work, results and observations in a clear manner",
-      "Complete a small accounting setup with sample transactions with trainer guidance"
-    ],
-    "practical": "Hands-on training is conducted through demonstrations, guided practice and independent assignments. The trainer first shows how a task should be performed, explains the expected result and highlights common errors. Students then perform similar exercises themselves while the trainer provides individual guidance.\n\nPractical sessions include entry practice, ledger creation and report generation. Students also work on a small accounting setup with sample transactions, allowing them to apply what they have learned in a focused way. This regular practice helps learners build accuracy, confidence and a clear understanding of how the subject is used outside textbooks.",
-    "modules": [
-      {
-        "title": "Module 1: Foundations and Overview",
-        "text": "Introduction to Tally, basic terminology, relevance, and the core idea behind accounting software and practical bookkeeping with Tally."
-      },
-      {
-        "title": "Module 2: Core Concepts and Tools",
-        "text": "Detailed study of company creation, ledgers, vouchers, accounting entries, inventory basics and reports, including guided use of Tally and sample accounting data."
-      },
-      {
-        "title": "Module 3: Guided Practice and Applications",
-        "text": "entry practice, ledger creation and report generation with trainer support, focusing on accuracy and method."
-      },
-      {
-        "title": "Module 4: Intermediate Problem Solving",
-        "text": "Applying concepts to slightly more complex exercises, assignments and real academic scenarios."
-      },
-      {
-        "title": "Module 5: Project Work and Review",
-        "text": "Students complete a small accounting setup with sample transactions, review their work and learn how to present results clearly."
-      }
-    ],
-    "who": "This course is suitable for B.Com, commerce and accounting-focused students. Basic accounting understanding is helpful. The sessions are paced so beginners can follow the foundations while students with some background can strengthen their practical understanding.",
-    "skills": [
-      "Accounting software and practical bookkeeping with Tally understanding",
-      "Hands-on use of Tally and sample accounting data",
-      "Practical problem solving",
-      "Assignment and project handling",
-      "Clear documentation and reporting",
-      "Tally operations, ledger management, voucher handling and accounting reporting"
-    ]
-  },
-  {
-    "match": [
-      "advanced excel"
-    ],
-    "about": "Advanced Excel focuses on spreadsheet skills for business, commerce and data tasks. The course explains the important concepts in a clear, student-friendly way and connects them to the type of work students will actually do in labs, assignments and academic projects.\n\nStudents learn formulas, functions, worksheets, charts, pivot tables, data validation, conditional formatting and business reports. The training is designed to build confidence step by step, starting with the basics and moving towards practical application. This makes the course useful not only for exams, but also for real academic and career preparation.\n\nThe practical importance of Advanced Excel lies in how it helps students apply classroom knowledge to real problems. By the end of the course, learners should be able to handle practical tasks more independently, explain their methods clearly and use the subject confidently in higher studies or project work.",
-    "description": "The course covers formulas, functions, worksheets, charts, pivot tables, data validation, conditional formatting and business reports, with each topic introduced through simple explanations and reinforced with examples. Students are guided on how to use Microsoft Excel or compatible spreadsheet software, understand the logic behind each step and avoid common mistakes.\n\nThe learning approach combines theory with practice. Trainers demonstrate key procedures, students attempt guided exercises, and each session ends with application-based tasks or short assignments. formula exercises, dataset handling, chart creation and report formatting are used throughout the course so learners can connect theoretical ideas with observable results.\n\nSpecial attention is given to clarity, accuracy and confidence. Instead of memorising steps, students are encouraged to understand why each concept matters and how it can be used in different situations. This approach helps them in internal assessments, lab work, project discussions and future learning.",
-    "learn": [
-      "Understand the core principles of spreadsheet skills for business, commerce and data tasks",
-      "Explain and apply key topics including formulas, functions, worksheets, charts, pivot tables, data validation, conditional formatting and business reports",
-      "Use Microsoft Excel or compatible spreadsheet software with basic confidence",
-      "Follow a structured approach to practical tasks and assignments",
-      "Apply concepts to academic exercises and real problem situations",
-      "Identify and correct common errors through guided practice",
-      "Document work, results and observations in a clear manner",
-      "Complete a formatted business spreadsheet with charts and summaries with trainer guidance"
-    ],
-    "practical": "Hands-on training is conducted through demonstrations, guided practice and independent assignments. The trainer first shows how a task should be performed, explains the expected result and highlights common errors. Students then perform similar exercises themselves while the trainer provides individual guidance.\n\nPractical sessions include formula exercises, dataset handling, chart creation and report formatting. Students also work on a formatted business spreadsheet with charts and summaries, allowing them to apply what they have learned in a focused way. This regular practice helps learners build accuracy, confidence and a clear understanding of how the subject is used outside textbooks.",
-    "modules": [
-      {
-        "title": "Module 1: Foundations and Overview",
-        "text": "Introduction to Advanced Excel, basic terminology, relevance, and the core idea behind spreadsheet skills for business, commerce and data tasks."
-      },
-      {
-        "title": "Module 2: Core Concepts and Tools",
-        "text": "Detailed study of formulas, functions, worksheets, charts, pivot tables, data validation, conditional formatting and business reports, including guided use of Microsoft Excel or compatible spreadsheet software."
-      },
-      {
-        "title": "Module 3: Guided Practice and Applications",
-        "text": "formula exercises, dataset handling, chart creation and report formatting with trainer support, focusing on accuracy and method."
-      },
-      {
-        "title": "Module 4: Intermediate Problem Solving",
-        "text": "Applying concepts to slightly more complex exercises, assignments and real academic scenarios."
-      },
-      {
-        "title": "Module 5: Project Work and Review",
-        "text": "Students complete a formatted business spreadsheet with charts and summaries, review their work and learn how to present results clearly."
-      }
-    ],
-    "who": "This course is suitable for Commerce, Management and Science students who handle data. Basic computer knowledge is enough. The sessions are paced so beginners can follow the foundations while students with some background can strengthen their practical understanding.",
-    "skills": [
-      "Spreadsheet skills for business, commerce and data tasks understanding",
-      "Hands-on use of Microsoft Excel or compatible spreadsheet software",
-      "Practical problem solving",
-      "Assignment and project handling",
-      "Clear documentation and reporting",
-      "spreadsheet formulas, data organization, charting, pivot analysis and reporting"
-    ]
-  },
-  {
-    "match": [
-      "business accounting"
-    ],
-    "about": "Business Accounting focuses on advanced accounting practice and business reporting. The course explains the important concepts in a clear, student-friendly way and connects them to the type of work students will actually do in labs, assignments and academic projects.\n\nStudents learn financial accounting concepts, journal and ledger work, trial balance, final accounts, reporting and case-based practice. The training is designed to build confidence step by step, starting with the basics and moving towards practical application. This makes the course useful not only for exams, but also for real academic and career preparation.\n\nThe practical importance of Business Accounting lies in how it helps students apply classroom knowledge to real problems. By the end of the course, learners should be able to handle practical tasks more independently, explain their methods clearly and use the subject confidently in higher studies or project work.",
-    "description": "The course covers financial accounting concepts, journal and ledger work, trial balance, final accounts, reporting and case-based practice, with each topic introduced through simple explanations and reinforced with examples. Students are guided on how to use accounting worksheets and sample business cases, understand the logic behind each step and avoid common mistakes.\n\nThe learning approach combines theory with practice. Trainers demonstrate key procedures, students attempt guided exercises, and each session ends with application-based tasks or short assignments. accounting entries, statement preparation and case exercises are used throughout the course so learners can connect theoretical ideas with observable results.\n\nSpecial attention is given to clarity, accuracy and confidence. Instead of memorising steps, students are encouraged to understand why each concept matters and how it can be used in different situations. This approach helps them in internal assessments, lab work, project discussions and future learning.",
-    "learn": [
-      "Understand the core principles of advanced accounting practice and business reporting",
-      "Explain and apply key topics including financial accounting concepts, journal and ledger work, trial balance, final accounts, reporting and case-based practice",
-      "Use accounting worksheets and sample business cases with basic confidence",
-      "Follow a structured approach to practical tasks and assignments",
-      "Apply concepts to academic exercises and real problem situations",
-      "Identify and correct common errors through guided practice",
-      "Document work, results and observations in a clear manner",
-      "Complete a short accounting case with final reports with trainer guidance"
-    ],
-    "practical": "Hands-on training is conducted through demonstrations, guided practice and independent assignments. The trainer first shows how a task should be performed, explains the expected result and highlights common errors. Students then perform similar exercises themselves while the trainer provides individual guidance.\n\nPractical sessions include accounting entries, statement preparation and case exercises. Students also work on a short accounting case with final reports, allowing them to apply what they have learned in a focused way. This regular practice helps learners build accuracy, confidence and a clear understanding of how the subject is used outside textbooks.",
-    "modules": [
-      {
-        "title": "Module 1: Foundations and Overview",
-        "text": "Introduction to Business Accounting, basic terminology, relevance, and the core idea behind advanced accounting practice and business reporting."
-      },
-      {
-        "title": "Module 2: Core Concepts and Tools",
-        "text": "Detailed study of financial accounting concepts, journal and ledger work, trial balance, final accounts, reporting and case-based practice, including guided use of accounting worksheets and sample business cases."
-      },
-      {
-        "title": "Module 3: Guided Practice and Applications",
-        "text": "accounting entries, statement preparation and case exercises with trainer support, focusing on accuracy and method."
-      },
-      {
-        "title": "Module 4: Intermediate Problem Solving",
-        "text": "Applying concepts to slightly more complex exercises, assignments and real academic scenarios."
-      },
-      {
-        "title": "Module 5: Project Work and Review",
-        "text": "Students complete a short accounting case with final reports, review their work and learn how to present results clearly."
-      }
-    ],
-    "who": "This course is suitable for M.Com, B.Com and management students. Basic accounting knowledge is expected. The sessions are paced so beginners can follow the foundations while students with some background can strengthen their practical understanding.",
-    "skills": [
-      "Advanced accounting practice and business reporting understanding",
-      "Hands-on use of accounting worksheets and sample business cases",
-      "Practical problem solving",
-      "Assignment and project handling",
-      "Clear documentation and reporting",
-      "advanced accounting entries, financial reporting, case analysis and accuracy"
-    ]
-  },
-  {
-    "match": [
-      "business communication"
-    ],
-    "about": "Business Communication focuses on professional communication for management and workplace settings. The course explains the important concepts in a clear, student-friendly way and connects them to the type of work students will actually do in labs, assignments and academic projects.\n\nStudents learn business writing, email etiquette, presentations, meeting skills, interpersonal communication and interview basics. The training is designed to build confidence step by step, starting with the basics and moving towards practical application. This makes the course useful not only for exams, but also for real academic and career preparation.\n\nThe practical importance of Business Communication lies in how it helps students apply classroom knowledge to real problems. By the end of the course, learners should be able to handle practical tasks more independently, explain their methods clearly and use the subject confidently in higher studies or project work.",
-    "description": "The course covers business writing, email etiquette, presentations, meeting skills, interpersonal communication and interview basics, with each topic introduced through simple explanations and reinforced with examples. Students are guided on how to use presentation software, templates and communication exercises, understand the logic behind each step and avoid common mistakes.\n\nThe learning approach combines theory with practice. Trainers demonstrate key procedures, students attempt guided exercises, and each session ends with application-based tasks or short assignments. role plays, writing tasks, presentation practice and peer review are used throughout the course so learners can connect theoretical ideas with observable results.\n\nSpecial attention is given to clarity, accuracy and confidence. Instead of memorising steps, students are encouraged to understand why each concept matters and how it can be used in different situations. This approach helps them in internal assessments, lab work, project discussions and future learning.",
-    "learn": [
-      "Understand the core principles of professional communication for management and workplace settings",
-      "Explain and apply key topics including business writing, email etiquette, presentations, meeting skills, interpersonal communication and interview basics",
-      "Use presentation software, templates and communication exercises with basic confidence",
-      "Follow a structured approach to practical tasks and assignments",
-      "Apply concepts to academic exercises and real problem situations",
-      "Identify and correct common errors through guided practice",
-      "Document work, results and observations in a clear manner",
-      "Complete a business presentation and professional email set with trainer guidance"
-    ],
-    "practical": "Hands-on training is conducted through demonstrations, guided practice and independent assignments. The trainer first shows how a task should be performed, explains the expected result and highlights common errors. Students then perform similar exercises themselves while the trainer provides individual guidance.\n\nPractical sessions include role plays, writing tasks, presentation practice and peer review. Students also work on a business presentation and professional email set, allowing them to apply what they have learned in a focused way. This regular practice helps learners build accuracy, confidence and a clear understanding of how the subject is used outside textbooks.",
-    "modules": [
-      {
-        "title": "Module 1: Foundations and Overview",
-        "text": "Introduction to Business Communication, basic terminology, relevance, and the core idea behind professional communication for management and workplace settings."
-      },
-      {
-        "title": "Module 2: Core Concepts and Tools",
-        "text": "Detailed study of business writing, email etiquette, presentations, meeting skills, interpersonal communication and interview basics, including guided use of presentation software, templates and communication exercises."
-      },
-      {
-        "title": "Module 3: Guided Practice and Applications",
-        "text": "role plays, writing tasks, presentation practice and peer review with trainer support, focusing on accuracy and method."
-      },
-      {
-        "title": "Module 4: Intermediate Problem Solving",
-        "text": "Applying concepts to slightly more complex exercises, assignments and real academic scenarios."
-      },
-      {
-        "title": "Module 5: Project Work and Review",
-        "text": "Students complete a business presentation and professional email set, review their work and learn how to present results clearly."
-      }
-    ],
-    "who": "This course is suitable for BBA, MBA and Arts & Science students preparing for workplaces. No special background is required. The sessions are paced so beginners can follow the foundations while students with some background can strengthen their practical understanding.",
-    "skills": [
-      "Professional communication for management and workplace settings understanding",
-      "Hands-on use of presentation software, templates and communication exercises",
-      "Practical problem solving",
-      "Assignment and project handling",
-      "Clear documentation and reporting",
-      "professional writing, presentation delivery, confident speaking and workplace communication"
-    ]
-  },
-  {
-    "match": [
-      "management skills"
-    ],
-    "about": "Management Skills focuses on practical management and leadership skills. The course explains the important concepts in a clear, student-friendly way and connects them to the type of work students will actually do in labs, assignments and academic projects.\n\nStudents learn planning, organizing, leadership basics, decision making, team coordination, time management and presentation skills. The training is designed to build confidence step by step, starting with the basics and moving towards practical application. This makes the course useful not only for exams, but also for real academic and career preparation.\n\nThe practical importance of Management Skills lies in how it helps students apply classroom knowledge to real problems. By the end of the course, learners should be able to handle practical tasks more independently, explain their methods clearly and use the subject confidently in higher studies or project work.",
-    "description": "The course covers planning, organizing, leadership basics, decision making, team coordination, time management and presentation skills, with each topic introduced through simple explanations and reinforced with examples. Students are guided on how to use case studies, worksheets and group activities, understand the logic behind each step and avoid common mistakes.\n\nThe learning approach combines theory with practice. Trainers demonstrate key procedures, students attempt guided exercises, and each session ends with application-based tasks or short assignments. case discussions, group exercises and planning tasks are used throughout the course so learners can connect theoretical ideas with observable results.\n\nSpecial attention is given to clarity, accuracy and confidence. Instead of memorising steps, students are encouraged to understand why each concept matters and how it can be used in different situations. This approach helps them in internal assessments, lab work, project discussions and future learning.",
-    "learn": [
-      "Understand the core principles of practical management and leadership skills",
-      "Explain and apply key topics including planning, organizing, leadership basics, decision making, team coordination, time management and presentation skills",
-      "Use case studies, worksheets and group activities with basic confidence",
-      "Follow a structured approach to practical tasks and assignments",
-      "Apply concepts to academic exercises and real problem situations",
-      "Identify and correct common errors through guided practice",
-      "Document work, results and observations in a clear manner",
-      "Complete a simple management plan or team activity report with trainer guidance"
-    ],
-    "practical": "Hands-on training is conducted through demonstrations, guided practice and independent assignments. The trainer first shows how a task should be performed, explains the expected result and highlights common errors. Students then perform similar exercises themselves while the trainer provides individual guidance.\n\nPractical sessions include case discussions, group exercises and planning tasks. Students also work on a simple management plan or team activity report, allowing them to apply what they have learned in a focused way. This regular practice helps learners build accuracy, confidence and a clear understanding of how the subject is used outside textbooks.",
-    "modules": [
-      {
-        "title": "Module 1: Foundations and Overview",
-        "text": "Introduction to Management Skills, basic terminology, relevance, and the core idea behind practical management and leadership skills."
-      },
-      {
-        "title": "Module 2: Core Concepts and Tools",
-        "text": "Detailed study of planning, organizing, leadership basics, decision making, team coordination, time management and presentation skills, including guided use of case studies, worksheets and group activities."
-      },
-      {
-        "title": "Module 3: Guided Practice and Applications",
-        "text": "case discussions, group exercises and planning tasks with trainer support, focusing on accuracy and method."
-      },
-      {
-        "title": "Module 4: Intermediate Problem Solving",
-        "text": "Applying concepts to slightly more complex exercises, assignments and real academic scenarios."
-      },
-      {
-        "title": "Module 5: Project Work and Review",
-        "text": "Students complete a simple management plan or team activity report, review their work and learn how to present results clearly."
-      }
-    ],
-    "who": "This course is suitable for MBA, BBA and learners interested in leadership roles. No advanced technical background is needed. The sessions are paced so beginners can follow the foundations while students with some background can strengthen their practical understanding.",
-    "skills": [
-      "Practical management and leadership skills understanding",
-      "Hands-on use of case studies, worksheets and group activities",
-      "Practical problem solving",
-      "Assignment and project handling",
-      "Clear documentation and reporting",
-      "planning, leadership awareness, decision making, teamwork and managerial communication"
-    ]
+    "mode": {
+      "online": "Online classes share solver files and result plots.",
+      "offline": "Offline labs mesh, solve, and discuss outputs."
+    }
   },
   {
     "match": [
       "mathematics for engineers"
     ],
-    "about": "Mathematics for Engineers focuses on applied mathematics for engineering and computing problems. The course explains the important concepts in a clear, student-friendly way and connects them to the type of work students will actually do in labs, assignments and academic projects.\n\nStudents learn calculus basics, matrices, vectors, differential equations introduction, numerical methods and engineering applications. The training is designed to build confidence step by step, starting with the basics and moving towards practical application. This makes the course useful not only for exams, but also for real academic and career preparation.\n\nThe practical importance of Mathematics for Engineers lies in how it helps students apply classroom knowledge to real problems. By the end of the course, learners should be able to handle practical tasks more independently, explain their methods clearly and use the subject confidently in higher studies or project work.",
-    "description": "The course covers calculus basics, matrices, vectors, differential equations introduction, numerical methods and engineering applications, with each topic introduced through simple explanations and reinforced with examples. Students are guided on how to use calculation sheets and basic mathematical software, understand the logic behind each step and avoid common mistakes.\n\nThe learning approach combines theory with practice. Trainers demonstrate key procedures, students attempt guided exercises, and each session ends with application-based tasks or short assignments. problem solving, numerical exercises and application-based assignments are used throughout the course so learners can connect theoretical ideas with observable results.\n\nSpecial attention is given to clarity, accuracy and confidence. Instead of memorising steps, students are encouraged to understand why each concept matters and how it can be used in different situations. This approach helps them in internal assessments, lab work, project discussions and future learning.",
+    "about": "Mathematics for Engineers covers maths used in engineering calculations. It helps students solve calculus, matrix, and numerical problems.",
+    "description": "Topics include integrals, vectors, Laplace transforms, and root finding. MATLAB and Python with NumPy check hand work.",
     "learn": [
-      "Understand the core principles of applied mathematics for engineering and computing problems",
-      "Explain and apply key topics including calculus basics, matrices, vectors, differential equations introduction, numerical methods and engineering applications",
-      "Use calculation sheets and basic mathematical software with basic confidence",
-      "Follow a structured approach to practical tasks and assignments",
-      "Apply concepts to academic exercises and real problem situations",
-      "Identify and correct common errors through guided practice",
-      "Document work, results and observations in a clear manner",
-      "Complete a short applied mathematics problem set or report with trainer guidance"
+      "Differentiate functions",
+      "Evaluate integrals",
+      "Solve matrix equations",
+      "Find numerical roots"
     ],
-    "practical": "Hands-on training is conducted through demonstrations, guided practice and independent assignments. The trainer first shows how a task should be performed, explains the expected result and highlights common errors. Students then perform similar exercises themselves while the trainer provides individual guidance.\n\nPractical sessions include problem solving, numerical exercises and application-based assignments. Students also work on a short applied mathematics problem set or report, allowing them to apply what they have learned in a focused way. This regular practice helps learners build accuracy, confidence and a clear understanding of how the subject is used outside textbooks.",
+    "practical": "Students solve circuit and motion problems on paper. They verify answers with short programs.",
     "modules": [
       {
-        "title": "Module 1: Foundations and Overview",
-        "text": "Introduction to Mathematics for Engineers, basic terminology, relevance, and the core idea behind applied mathematics for engineering and computing problems."
+        "title": "Module 1: Calculus",
+        "text": "Differentiate and integrate common functions."
       },
       {
-        "title": "Module 2: Core Concepts and Tools",
-        "text": "Detailed study of calculus basics, matrices, vectors, differential equations introduction, numerical methods and engineering applications, including guided use of calculation sheets and basic mathematical software."
+        "title": "Module 2: Matrices",
+        "text": "Solve linear systems with matrices."
       },
       {
-        "title": "Module 3: Guided Practice and Applications",
-        "text": "problem solving, numerical exercises and application-based assignments with trainer support, focusing on accuracy and method."
-      },
-      {
-        "title": "Module 4: Intermediate Problem Solving",
-        "text": "Applying concepts to slightly more complex exercises, assignments and real academic scenarios."
-      },
-      {
-        "title": "Module 5: Project Work and Review",
-        "text": "Students complete a short applied mathematics problem set or report, review their work and learn how to present results clearly."
+        "title": "Module 3: Numerical",
+        "text": "Use iteration and check errors."
       }
     ],
-    "who": "This course is suitable for Engineering students and Mathematics students interested in applications. Basic higher-secondary mathematics is expected. The sessions are paced so beginners can follow the foundations while students with some background can strengthen their practical understanding.",
+    "who": "This course suits first-year engineering students. School algebra and trigonometry are expected.",
     "skills": [
-      "Applied mathematics for engineering and computing problems understanding",
-      "Hands-on use of calculation sheets and basic mathematical software",
-      "Practical problem solving",
-      "Assignment and project handling",
-      "Clear documentation and reporting",
-      "applied calculation, matrix handling, numerical thinking and technical problem solving"
-    ]
+      "MATLAB scripts",
+      "NumPy checks",
+      "Laplace use",
+      "Error estimates"
+    ],
+    "mode": {
+      "online": "Online classes work through shared notebooks and problem sets.",
+      "offline": "Offline sessions practice derivations on the board."
+    }
+  },
+  {
+    "match": [
+      "programming with python"
+    ],
+    "about": "This course teaches basic Python to computing students. It helps them write small programs for lab tasks.",
+    "description": "Topics are variables, loops, functions, lists and files. Students code in Python 3 with VS Code and test with IDLE.",
+    "learn": [
+      "Write simple Python syntax",
+      "Use loops and functions",
+      "Store data in lists",
+      "Read and write text files"
+    ],
+    "practical": "Students type short scripts in each lab and check the output with the trainer. They finish by counting words in a sample paragraph.",
+    "modules": [
+      {
+        "title": "Module 1: Python Setup",
+        "text": "Students install Python and write a first hello program."
+      },
+      {
+        "title": "Module 2: Loops and Functions",
+        "text": "Learners repeat tasks with loops and group code in functions."
+      },
+      {
+        "title": "Module 3: Data and Files",
+        "text": "The class stores values in lists and opens text files."
+      }
+    ],
+    "who": "BSc computer science students can join this course. No coding background is needed.",
+    "skills": [
+      "Python 3 coding",
+      "Print based debugging",
+      "Code formatting",
+      "Script testing"
+    ],
+    "mode": {
+      "online": "Online classes share a code editor and submit scripts each week.",
+      "offline": "Campus labs have Python installed for practice."
+    }
+  },
+  {
+    "match": [
+      "web development basics"
+    ],
+    "about": "This course teaches students to build simple websites. It suits those making pages for projects.",
+    "description": "Students use HTML, CSS and JavaScript for pages, forms and basic effects. They preview work in Chrome developer tools and publish on a free host.",
+    "learn": [
+      "Write HTML page structure",
+      "Style with CSS rules",
+      "Add simple JavaScript clicks",
+      "Upload a finished site"
+    ],
+    "practical": "Students create one page in each lab and inspect it in a browser. They end by fixing layout issues on a sample page.",
+    "modules": [
+      {
+        "title": "Module 1: HTML Tags",
+        "text": "Learners build pages with headings, links and images."
+      },
+      {
+        "title": "Module 2: CSS Styles",
+        "text": "The class adds colours, spacing and a simple layout."
+      },
+      {
+        "title": "Module 3: Live Page",
+        "text": "Students add a button script and preview the site."
+      }
+    ],
+    "who": "BCA students and beginners can join. Basic computer use is enough.",
+    "skills": [
+      "VS Code editing",
+      "Browser inspection",
+      "Form validation",
+      "Site testing"
+    ],
+    "mode": {
+      "online": "Online learners share page links for weekly review.",
+      "offline": "Lab computers have VS Code and a browser ready."
+    }
+  },
+  {
+    "match": [
+      "tally"
+    ],
+    "about": "This course teaches bookkeeping in Tally for commerce students. It covers daily entries and simple reports.",
+    "description": "Students set up a company, add ledgers and record vouchers in Tally Prime. They check trial balance after each entry set.",
+    "learn": [
+      "Create a Tally company",
+      "Add ledger groups",
+      "Record sale vouchers",
+      "Read trial balance"
+    ],
+    "practical": "Students enter sample transactions in each lab and verify the totals. They submit a small company file at the end.",
+    "modules": [
+      {
+        "title": "Module 1: Company Setup",
+        "text": "Learners create a company and set the financial year."
+      },
+      {
+        "title": "Module 2: Ledgers and Vouchers",
+        "text": "Students open ledgers and record payment entries."
+      },
+      {
+        "title": "Module 3: Basic Reports",
+        "text": "The class checks trial balance from the entries made."
+      }
+    ],
+    "who": "BCom students can join this course. Basic debit and credit knowledge helps.",
+    "skills": [
+      "Tally Prime menus",
+      "Company file handling",
+      "Voucher accuracy",
+      "Stock tracking"
+    ],
+    "mode": {
+      "online": "Online students use Tally at home and send report exports.",
+      "offline": "Campus systems carry a Tally license and sample data."
+    }
+  },
+  {
+    "match": [
+      "advanced excel"
+    ],
+    "about": "This course helps business students use Excel for reports. It goes past basic typing into formulas and summaries.",
+    "description": "Students learn lookups, validation, pivot tables and charts in Microsoft Excel. They clean a sample sales sheet before analysis.",
+    "learn": [
+      "Write lookup formulas",
+      "Apply data validation",
+      "Build pivot tables",
+      "Make simple charts"
+    ],
+    "practical": "Each class uses a sample workbook with messy rows to tidy. Students then check totals against the original file.",
+    "modules": [
+      {
+        "title": "Module 1: Formulas",
+        "text": "Learners use lookup and text functions on a sheet."
+      },
+      {
+        "title": "Module 2: Clean Data",
+        "text": "The class applies filters and validation rules."
+      },
+      {
+        "title": "Module 3: Pivot Views",
+        "text": "Students group rows into a small pivot table."
+      }
+    ],
+    "who": "BCom and management students with basic Excel use can join. No advanced maths is needed.",
+    "skills": [
+      "Excel shortcuts",
+      "Duplicate removal",
+      "Chart formatting",
+      "Workbook review"
+    ],
+    "mode": {
+      "online": "Online classes share a workbook and review formulas on screen.",
+      "offline": "Lab PCs have Excel and a shared practice file."
+    }
+  },
+  {
+    "match": [
+      "business accounting"
+    ],
+    "about": "This course trains commerce students in preparing business accounts. It links class rules to entries used in firms.",
+    "description": "Students work on journals, ledgers, depreciation and bank reconciliation. They use Excel sheets and a Tally demo file for entries.",
+    "learn": [
+      "Post journal entries",
+      "Balance ledgers",
+      "Calculate depreciation",
+      "Draft final accounts"
+    ],
+    "practical": "Students record a weekly set of transactions by hand and in Excel. They compare final totals with the trainer.",
+    "modules": [
+      {
+        "title": "Module 1: Journals",
+        "text": "Learners record transactions with debit and credit."
+      },
+      {
+        "title": "Module 2: Adjustments",
+        "text": "The class works on depreciation and outstanding amounts."
+      },
+      {
+        "title": "Module 3: Final Accounts",
+        "text": "Students prepare a trading and profit account."
+      }
+    ],
+    "who": "MCom students can join this course. Basic accounting terms should be known.",
+    "skills": [
+      "Depreciation methods",
+      "Bank reconciliation",
+      "Report checking",
+      "Error correction"
+    ],
+    "mode": {
+      "online": "Online students upload scanned workings for review.",
+      "offline": "Campus classes use printed transaction sheets."
+    }
+  },
+  {
+    "match": [
+      "business communication"
+    ],
+    "about": "This course improves writing and speaking for office work. It focuses on emails, calls and short presentations.",
+    "description": "Students draft emails, reports and slides in Word and PowerPoint. They practise calls and group discussions in class.",
+    "learn": [
+      "Write a clear email",
+      "Draft a short report",
+      "Speak on a call",
+      "Present with slides"
+    ],
+    "practical": "Students act out a client call in pairs each week. They note peer comments on their speaking style.",
+    "modules": [
+      {
+        "title": "Module 1: Written Work",
+        "text": "Learners write emails with a clear subject line."
+      },
+      {
+        "title": "Module 2: Phone and Meetings",
+        "text": "The class practises polite greetings and short calls."
+      },
+      {
+        "title": "Module 3: Slide Talk",
+        "text": "Students present a few slides to the group."
+      }
+    ],
+    "who": "BBA and MBA students can join. Basic English writing is expected.",
+    "skills": [
+      "Word templates",
+      "Proofreading",
+      "Meeting notes",
+      "Slide timing"
+    ],
+    "mode": {
+      "online": "Online sessions use video calls for role play.",
+      "offline": "Class sessions use pair practice in the training room."
+    }
+  },
+  {
+    "match": [
+      "management skills"
+    ],
+    "about": "This course builds team handling skills in students. It covers planning, shared work and feedback.",
+    "description": "Students set goals, assign tasks and track work on Trello. They use Excel templates for simple plans.",
+    "learn": [
+      "Set clear goals",
+      "Plan task deadlines",
+      "Assign team work",
+      "Give short feedback"
+    ],
+    "practical": "Groups plan a mock event on a shared Trello board. They explain any delays to the trainer.",
+    "modules": [
+      {
+        "title": "Module 1: Goal Setting",
+        "text": "Learners write goals with a date and clear outcome."
+      },
+      {
+        "title": "Module 2: Team Work",
+        "text": "The class assigns tasks to group members."
+      },
+      {
+        "title": "Module 3: Review",
+        "text": "Students discuss what changed in their plan."
+      }
+    ],
+    "who": "BBA and MBA students can join. No team leadership experience is needed.",
+    "skills": [
+      "Trello boards",
+      "Task tracking",
+      "Conflict handling",
+      "Progress review"
+    ],
+    "mode": {
+      "online": "Online groups keep a shared board and meet weekly.",
+      "offline": "Campus teams use a wall board during class."
+    }
   },
   {
     "match": [
       "physics practical support"
     ],
-    "about": "Physics Practical Support focuses on hands-on support for physics laboratory work. The course explains the important concepts in a clear, student-friendly way and connects them to the type of work students will actually do in labs, assignments and academic projects.\n\nStudents learn measurement techniques, error handling, lab records, instruments, observations, graphs and practical reporting. The training is designed to build confidence step by step, starting with the basics and moving towards practical application. This makes the course useful not only for exams, but also for real academic and career preparation.\n\nThe practical importance of Physics Practical Support lies in how it helps students apply classroom knowledge to real problems. By the end of the course, learners should be able to handle practical tasks more independently, explain their methods clearly and use the subject confidently in higher studies or project work.",
-    "description": "The course covers measurement techniques, error handling, lab records, instruments, observations, graphs and practical reporting, with each topic introduced through simple explanations and reinforced with examples. Students are guided on how to use lab equipment references, notebooks and graphing tools, understand the logic behind each step and avoid common mistakes.\n\nThe learning approach combines theory with practice. Trainers demonstrate key procedures, students attempt guided exercises, and each session ends with application-based tasks or short assignments. observation practice, calculation checks, graph drawing and record maintenance are used throughout the course so learners can connect theoretical ideas with observable results.\n\nSpecial attention is given to clarity, accuracy and confidence. Instead of memorising steps, students are encouraged to understand why each concept matters and how it can be used in different situations. This approach helps them in internal assessments, lab work, project discussions and future learning.",
+    "about": "This course helps BSc physics students with lab work. It covers setups, readings and short reports.",
+    "description": "Students use a vernier caliper, multimeter and lenses in experiments. They record values in a notebook and plot graphs in a sheet.",
     "learn": [
-      "Understand the core principles of hands-on support for physics laboratory work",
-      "Explain and apply key topics including measurement techniques, error handling, lab records, instruments, observations, graphs and practical reporting",
-      "Use lab equipment references, notebooks and graphing tools with basic confidence",
-      "Follow a structured approach to practical tasks and assignments",
-      "Apply concepts to academic exercises and real problem situations",
-      "Identify and correct common errors through guided practice",
-      "Document work, results and observations in a clear manner",
-      "Complete a well-documented physics practical record with trainer guidance"
+      "Set up optics experiments",
+      "Read a vernier caliper",
+      "Record readings in tables",
+      "Plot simple graphs"
     ],
-    "practical": "Hands-on training is conducted through demonstrations, guided practice and independent assignments. The trainer first shows how a task should be performed, explains the expected result and highlights common errors. Students then perform similar exercises themselves while the trainer provides individual guidance.\n\nPractical sessions include observation practice, calculation checks, graph drawing and record maintenance. Students also work on a well-documented physics practical record, allowing them to apply what they have learned in a focused way. This regular practice helps learners build accuracy, confidence and a clear understanding of how the subject is used outside textbooks.",
+    "practical": "Students repeat each measurement three times at the bench. They submit one checked experiment file.",
     "modules": [
       {
-        "title": "Module 1: Foundations and Overview",
-        "text": "Introduction to Physics Practical Support, basic terminology, relevance, and the core idea behind hands-on support for physics laboratory work."
+        "title": "Module 1: Instruments",
+        "text": "Learners handle calipers and note least counts."
       },
       {
-        "title": "Module 2: Core Concepts and Tools",
-        "text": "Detailed study of measurement techniques, error handling, lab records, instruments, observations, graphs and practical reporting, including guided use of lab equipment references, notebooks and graphing tools."
+        "title": "Module 2: Optics and Circuits",
+        "text": "The class times a pendulum and checks a circuit."
       },
       {
-        "title": "Module 3: Guided Practice and Applications",
-        "text": "observation practice, calculation checks, graph drawing and record maintenance with trainer support, focusing on accuracy and method."
-      },
-      {
-        "title": "Module 4: Intermediate Problem Solving",
-        "text": "Applying concepts to slightly more complex exercises, assignments and real academic scenarios."
-      },
-      {
-        "title": "Module 5: Project Work and Review",
-        "text": "Students complete a well-documented physics practical record, review their work and learn how to present results clearly."
+        "title": "Module 3: Graphs",
+        "text": "Students draw axes and plot their values."
       }
     ],
-    "who": "This course is suitable for B.Sc Physics and engineering students with lab coursework. Basic physics concepts are expected. The sessions are paced so beginners can follow the foundations while students with some background can strengthen their practical understanding.",
+    "who": "BSc physics students can join. Basic algebra is enough.",
     "skills": [
-      "Hands-on support for physics laboratory work understanding",
-      "Hands-on use of lab equipment references, notebooks and graphing tools",
-      "Practical problem solving",
-      "Assignment and project handling",
-      "Clear documentation and reporting",
-      "practical observation, measurement accuracy, graph handling and lab documentation"
-    ]
+      "Multimeter use",
+      "Error checking",
+      "Graph scaling",
+      "Lab file writing"
+    ],
+    "mode": {
+      "online": "Online learners watch setup clips and send reading photos.",
+      "offline": "Campus labs have instruments ready for each task."
+    }
   },
   {
     "match": [
       "chemistry practical support"
     ],
-    "about": "Chemistry Practical Support focuses on guided chemistry laboratory practice and reporting. The course explains the important concepts in a clear, student-friendly way and connects them to the type of work students will actually do in labs, assignments and academic projects.\n\nStudents learn lab safety, measurements, titrations, observations, reactions, inference writing and practical record preparation. The training is designed to build confidence step by step, starting with the basics and moving towards practical application. This makes the course useful not only for exams, but also for real academic and career preparation.\n\nThe practical importance of Chemistry Practical Support lies in how it helps students apply classroom knowledge to real problems. By the end of the course, learners should be able to handle practical tasks more independently, explain their methods clearly and use the subject confidently in higher studies or project work.",
-    "description": "The course covers lab safety, measurements, titrations, observations, reactions, inference writing and practical record preparation, with each topic introduced through simple explanations and reinforced with examples. Students are guided on how to use lab manuals, chemical equations and record formats, understand the logic behind each step and avoid common mistakes.\n\nThe learning approach combines theory with practice. Trainers demonstrate key procedures, students attempt guided exercises, and each session ends with application-based tasks or short assignments. observation practice, calculation checks and inference-based exercises are used throughout the course so learners can connect theoretical ideas with observable results.\n\nSpecial attention is given to clarity, accuracy and confidence. Instead of memorising steps, students are encouraged to understand why each concept matters and how it can be used in different situations. This approach helps them in internal assessments, lab work, project discussions and future learning.",
+    "about": "This course helps BSc chemistry students work safely in labs. It focuses on titration, tests and neat records.",
+    "description": "Students use burettes, pipettes and pH strips in practice sessions. They follow a lab manual and note colour changes.",
     "learn": [
-      "Understand the core principles of guided chemistry laboratory practice and reporting",
-      "Explain and apply key topics including lab safety, measurements, titrations, observations, reactions, inference writing and practical record preparation",
-      "Use lab manuals, chemical equations and record formats with basic confidence",
-      "Follow a structured approach to practical tasks and assignments",
-      "Apply concepts to academic exercises and real problem situations",
-      "Identify and correct common errors through guided practice",
-      "Document work, results and observations in a clear manner",
-      "Complete a structured chemistry practical record with trainer guidance"
+      "Rinse a burette",
+      "Run an acid base titration",
+      "Test pH of a sample",
+      "Record colour changes"
     ],
-    "practical": "Hands-on training is conducted through demonstrations, guided practice and independent assignments. The trainer first shows how a task should be performed, explains the expected result and highlights common errors. Students then perform similar exercises themselves while the trainer provides individual guidance.\n\nPractical sessions include observation practice, calculation checks and inference-based exercises. Students also work on a structured chemistry practical record, allowing them to apply what they have learned in a focused way. This regular practice helps learners build accuracy, confidence and a clear understanding of how the subject is used outside textbooks.",
+    "practical": "Students repeat titration readings until they match closely. They submit a checked record of the results.",
     "modules": [
       {
-        "title": "Module 1: Foundations and Overview",
-        "text": "Introduction to Chemistry Practical Support, basic terminology, relevance, and the core idea behind guided chemistry laboratory practice and reporting."
+        "title": "Module 1: Lab Safety",
+        "text": "Learners label solutions and check glassware."
       },
       {
-        "title": "Module 2: Core Concepts and Tools",
-        "text": "Detailed study of lab safety, measurements, titrations, observations, reactions, inference writing and practical record preparation, including guided use of lab manuals, chemical equations and record formats."
+        "title": "Module 2: Titration",
+        "text": "The class takes burette readings and calculates the result."
       },
       {
-        "title": "Module 3: Guided Practice and Applications",
-        "text": "observation practice, calculation checks and inference-based exercises with trainer support, focusing on accuracy and method."
-      },
-      {
-        "title": "Module 4: Intermediate Problem Solving",
-        "text": "Applying concepts to slightly more complex exercises, assignments and real academic scenarios."
-      },
-      {
-        "title": "Module 5: Project Work and Review",
-        "text": "Students complete a structured chemistry practical record, review their work and learn how to present results clearly."
+        "title": "Module 3: Spot Tests",
+        "text": "Students identify ions from simple colour tests."
       }
     ],
-    "who": "This course is suitable for B.Sc Chemistry and related science students. Basic chemistry knowledge is expected. The sessions are paced so beginners can follow the foundations while students with some background can strengthen their practical understanding.",
+    "who": "BSc chemistry students can join. School level chemistry is enough.",
     "skills": [
-      "Guided chemistry laboratory practice and reporting understanding",
-      "Hands-on use of lab manuals, chemical equations and record formats",
-      "Practical problem solving",
-      "Assignment and project handling",
-      "Clear documentation and reporting",
-      "lab safety awareness, observation skills, chemical reporting and practical accuracy"
-    ]
+      "Pipette handling",
+      "pH measurement",
+      "Observation notes",
+      "Waste disposal"
+    ],
+    "mode": {
+      "online": "Online learners watch demos and upload reading photos.",
+      "offline": "Lab benches have glassware and a trainer nearby."
+    }
   },
   {
     "match": [
       "english communication"
     ],
-    "about": "English Communication focuses on spoken and written English communication skills. The course explains the important concepts in a clear, student-friendly way and connects them to the type of work students will actually do in labs, assignments and academic projects.\n\nStudents learn spoken English, grammar practice, vocabulary, writing skills, presentation basics and conversation practice. The training is designed to build confidence step by step, starting with the basics and moving towards practical application. This makes the course useful not only for exams, but also for real academic and career preparation.\n\nThe practical importance of English Communication lies in how it helps students apply classroom knowledge to real problems. By the end of the course, learners should be able to handle practical tasks more independently, explain their methods clearly and use the subject confidently in higher studies or project work.",
-    "description": "The course covers spoken English, grammar practice, vocabulary, writing skills, presentation basics and conversation practice, with each topic introduced through simple explanations and reinforced with examples. Students are guided on how to use language exercises, audio-visual material and presentation templates, understand the logic behind each step and avoid common mistakes.\n\nThe learning approach combines theory with practice. Trainers demonstrate key procedures, students attempt guided exercises, and each session ends with application-based tasks or short assignments. speaking drills, writing practice, role plays and presentations are used throughout the course so learners can connect theoretical ideas with observable results.\n\nSpecial attention is given to clarity, accuracy and confidence. Instead of memorising steps, students are encouraged to understand why each concept matters and how it can be used in different situations. This approach helps them in internal assessments, lab work, project discussions and future learning.",
+    "about": "This course improves daily English speaking and writing. It targets short talks and simple written work.",
+    "description": "Students revise grammar, learn useful words and listen to short clips. They write paragraphs and emails in Word.",
     "learn": [
-      "Understand the core principles of spoken and written English communication skills",
-      "Explain and apply key topics including spoken English, grammar practice, vocabulary, writing skills, presentation basics and conversation practice",
-      "Use language exercises, audio-visual material and presentation templates with basic confidence",
-      "Follow a structured approach to practical tasks and assignments",
-      "Apply concepts to academic exercises and real problem situations",
-      "Identify and correct common errors through guided practice",
-      "Document work, results and observations in a clear manner",
-      "Complete a short presentation or written assignment with trainer guidance"
+      "Build correct sentences",
+      "Use common words",
+      "Follow a short clip",
+      "Speak for one minute"
     ],
-    "practical": "Hands-on training is conducted through demonstrations, guided practice and independent assignments. The trainer first shows how a task should be performed, explains the expected result and highlights common errors. Students then perform similar exercises themselves while the trainer provides individual guidance.\n\nPractical sessions include speaking drills, writing practice, role plays and presentations. Students also work on a short presentation or written assignment, allowing them to apply what they have learned in a focused way. This regular practice helps learners build accuracy, confidence and a clear understanding of how the subject is used outside textbooks.",
+    "practical": "Students talk in pairs after each listening clip. They edit one paragraph after comments.",
     "modules": [
       {
-        "title": "Module 1: Foundations and Overview",
-        "text": "Introduction to English Communication, basic terminology, relevance, and the core idea behind spoken and written English communication skills."
+        "title": "Module 1: Sentences",
+        "text": "Learners fix tense and word order errors."
       },
       {
-        "title": "Module 2: Core Concepts and Tools",
-        "text": "Detailed study of spoken English, grammar practice, vocabulary, writing skills, presentation basics and conversation practice, including guided use of language exercises, audio-visual material and presentation templates."
+        "title": "Module 2: Listening",
+        "text": "The class plays brief clips and answers questions."
       },
       {
-        "title": "Module 3: Guided Practice and Applications",
-        "text": "speaking drills, writing practice, role plays and presentations with trainer support, focusing on accuracy and method."
-      },
-      {
-        "title": "Module 4: Intermediate Problem Solving",
-        "text": "Applying concepts to slightly more complex exercises, assignments and real academic scenarios."
-      },
-      {
-        "title": "Module 5: Project Work and Review",
-        "text": "Students complete a short presentation or written assignment, review their work and learn how to present results clearly."
+        "title": "Module 3: Speaking",
+        "text": "Students give a one minute self introduction."
       }
     ],
-    "who": "This course is suitable for BA English, Arts and other students improving communication. Beginners are welcome. The sessions are paced so beginners can follow the foundations while students with some background can strengthen their practical understanding.",
+    "who": "First year students can join. School level English is enough.",
     "skills": [
-      "Spoken and written English communication skills understanding",
-      "Hands-on use of language exercises, audio-visual material and presentation templates",
-      "Practical problem solving",
-      "Assignment and project handling",
-      "Clear documentation and reporting",
-      "spoken confidence, writing clarity, grammar awareness and presentation skills"
-    ]
+      "Vocabulary building",
+      "Pair discussion",
+      "Email editing",
+      "Clear pronunciation"
+    ],
+    "mode": {
+      "online": "Online sessions use breakout rooms for pair speaking.",
+      "offline": "Class pairs speak face to face at their desks."
+    }
   },
   {
     "match": [
       "b sc computer science"
     ],
-    "about": "B.Sc Computer Science focuses on computing and programming support for B.Sc Computer Science students. The course explains the important concepts in a clear, student-friendly way and connects them to the type of work students will actually do in labs, assignments and academic projects.\n\nStudents learn programming fundamentals, data structures basics, web basics, databases introduction and project guidance. The training is designed to build confidence step by step, starting with the basics and moving towards practical application. This makes the course useful not only for exams, but also for real academic and career preparation.\n\nThe practical importance of B.Sc Computer Science lies in how it helps students apply classroom knowledge to real problems. By the end of the course, learners should be able to handle practical tasks more independently, explain their methods clearly and use the subject confidently in higher studies or project work.",
-    "description": "The course covers programming fundamentals, data structures basics, web basics, databases introduction and project guidance, with each topic introduced through simple explanations and reinforced with examples. Students are guided on how to use Python or C/C++ tools, browsers and basic database tools, understand the logic behind each step and avoid common mistakes.\n\nThe learning approach combines theory with practice. Trainers demonstrate key procedures, students attempt guided exercises, and each session ends with application-based tasks or short assignments. coding exercises, lab support and project discussions are used throughout the course so learners can connect theoretical ideas with observable results.\n\nSpecial attention is given to clarity, accuracy and confidence. Instead of memorising steps, students are encouraged to understand why each concept matters and how it can be used in different situations. This approach helps them in internal assessments, lab work, project discussions and future learning.",
+    "about": "This course supports computer science students in degree projects. It adds regular coding practice to class work.",
+    "description": "Students revise Python, Java, SQL and simple web pages. They use VS Code and Git for code and versions.",
     "learn": [
-      "Understand the core principles of computing and programming support for B.Sc Computer Science students",
-      "Explain and apply key topics including programming fundamentals, data structures basics, web basics, databases introduction and project guidance",
-      "Use Python or C/C++ tools, browsers and basic database tools with basic confidence",
-      "Follow a structured approach to practical tasks and assignments",
-      "Apply concepts to academic exercises and real problem situations",
-      "Identify and correct common errors through guided practice",
-      "Document work, results and observations in a clear manner",
-      "Complete a small computing project or lab assignment with trainer guidance"
+      "Write Python and Java code",
+      "Use basic data structures",
+      "Query with SQL",
+      "Save work in Git"
     ],
-    "practical": "Hands-on training is conducted through demonstrations, guided practice and independent assignments. The trainer first shows how a task should be performed, explains the expected result and highlights common errors. Students then perform similar exercises themselves while the trainer provides individual guidance.\n\nPractical sessions include coding exercises, lab support and project discussions. Students also work on a small computing project or lab assignment, allowing them to apply what they have learned in a focused way. This regular practice helps learners build accuracy, confidence and a clear understanding of how the subject is used outside textbooks.",
+    "practical": "Students solve one lab problem each week and explain their code. They end with a small program and page.",
     "modules": [
       {
-        "title": "Module 1: Foundations and Overview",
-        "text": "Introduction to B.Sc Computer Science, basic terminology, relevance, and the core idea behind computing and programming support for B.Sc Computer Science students."
+        "title": "Module 1: Coding Review",
+        "text": "Learners solve short Python and Java tasks."
       },
       {
-        "title": "Module 2: Core Concepts and Tools",
-        "text": "Detailed study of programming fundamentals, data structures basics, web basics, databases introduction and project guidance, including guided use of Python or C/C++ tools, browsers and basic database tools."
+        "title": "Module 2: Data and SQL",
+        "text": "The class uses lists and a small database."
       },
       {
-        "title": "Module 3: Guided Practice and Applications",
-        "text": "coding exercises, lab support and project discussions with trainer support, focusing on accuracy and method."
-      },
-      {
-        "title": "Module 4: Intermediate Problem Solving",
-        "text": "Applying concepts to slightly more complex exercises, assignments and real academic scenarios."
-      },
-      {
-        "title": "Module 5: Project Work and Review",
-        "text": "Students complete a small computing project or lab assignment, review their work and learn how to present results clearly."
+        "title": "Module 3: Mini Project",
+        "text": "Students combine code and a page into one task."
       }
     ],
-    "who": "This course is suitable for B.Sc Computer Science students. Beginners can join with basic computer knowledge. The sessions are paced so beginners can follow the foundations while students with some background can strengthen their practical understanding.",
+    "who": "Students in a Bachelor of Science computer science program can join. Basic maths is expected.",
     "skills": [
-      "Computing and programming support for B.Sc Computer Science students understanding",
-      "Hands-on use of Python or C/C++ tools, browsers and basic database tools",
-      "Practical problem solving",
-      "Assignment and project handling",
-      "Clear documentation and reporting",
-      "programming confidence, lab support, basic data handling and project practice"
-    ]
+      "Stack and queue use",
+      "Schema basics",
+      "Git commits",
+      "Project explanation"
+    ],
+    "mode": {
+      "online": "Online learners push code to a shared repository.",
+      "offline": "Campus labs provide installed tools and trainer help."
+    }
   },
   {
     "match": [
       "bca"
     ],
-    "about": "BCA focuses on computer applications and practical development skills. The course explains the important concepts in a clear, student-friendly way and connects them to the type of work students will actually do in labs, assignments and academic projects.\n\nStudents learn programming basics, web fundamentals, database basics, office tools and project support. The training is designed to build confidence step by step, starting with the basics and moving towards practical application. This makes the course useful not only for exams, but also for real academic and career preparation.\n\nThe practical importance of BCA lies in how it helps students apply classroom knowledge to real problems. By the end of the course, learners should be able to handle practical tasks more independently, explain their methods clearly and use the subject confidently in higher studies or project work.",
-    "description": "The course covers programming basics, web fundamentals, database basics, office tools and project support, with each topic introduced through simple explanations and reinforced with examples. Students are guided on how to use code editor, browser tools and basic database software, understand the logic behind each step and avoid common mistakes.\n\nThe learning approach combines theory with practice. Trainers demonstrate key procedures, students attempt guided exercises, and each session ends with application-based tasks or short assignments. hands-on coding, web exercises and database practice are used throughout the course so learners can connect theoretical ideas with observable results.\n\nSpecial attention is given to clarity, accuracy and confidence. Instead of memorising steps, students are encouraged to understand why each concept matters and how it can be used in different situations. This approach helps them in internal assessments, lab work, project discussions and future learning.",
+    "about": "This course supports BCA students with course related practice. It turns class topics into short tasks.",
+    "description": "Students use Python, HTML, CSS, MySQL and LibreOffice. Each task ends with a saved file or a short page.",
     "learn": [
-      "Understand the core principles of computer applications and practical development skills",
-      "Explain and apply key topics including programming basics, web fundamentals, database basics, office tools and project support",
-      "Use code editor, browser tools and basic database software with basic confidence",
-      "Follow a structured approach to practical tasks and assignments",
-      "Apply concepts to academic exercises and real problem situations",
-      "Identify and correct common errors through guided practice",
-      "Document work, results and observations in a clear manner",
-      "Complete a small application or website assignment with trainer guidance"
+      "Write basic Python scripts",
+      "Build a styled page",
+      "Run simple SQL queries",
+      "Format a report file"
     ],
-    "practical": "Hands-on training is conducted through demonstrations, guided practice and independent assignments. The trainer first shows how a task should be performed, explains the expected result and highlights common errors. Students then perform similar exercises themselves while the trainer provides individual guidance.\n\nPractical sessions include hands-on coding, web exercises and database practice. Students also work on a small application or website assignment, allowing them to apply what they have learned in a focused way. This regular practice helps learners build accuracy, confidence and a clear understanding of how the subject is used outside textbooks.",
+    "practical": "Each lab gives one small task to finish and keep. Students show their folder at the end.",
     "modules": [
       {
-        "title": "Module 1: Foundations and Overview",
-        "text": "Introduction to BCA, basic terminology, relevance, and the core idea behind computer applications and practical development skills."
+        "title": "Module 1: Scripts",
+        "text": "Learners write scripts with inputs and loops."
       },
       {
-        "title": "Module 2: Core Concepts and Tools",
-        "text": "Detailed study of programming basics, web fundamentals, database basics, office tools and project support, including guided use of code editor, browser tools and basic database software."
+        "title": "Module 2: Web and Data",
+        "text": "The class builds a page and a MySQL table."
       },
       {
-        "title": "Module 3: Guided Practice and Applications",
-        "text": "hands-on coding, web exercises and database practice with trainer support, focusing on accuracy and method."
-      },
-      {
-        "title": "Module 4: Intermediate Problem Solving",
-        "text": "Applying concepts to slightly more complex exercises, assignments and real academic scenarios."
-      },
-      {
-        "title": "Module 5: Project Work and Review",
-        "text": "Students complete a small application or website assignment, review their work and learn how to present results clearly."
+        "title": "Module 3: Office Files",
+        "text": "Students format a report and a sheet."
       }
     ],
-    "who": "This course is suitable for BCA students and computer application learners. No advanced programming background is required. The sessions are paced so beginners can follow the foundations while students with some background can strengthen their practical understanding.",
+    "who": "BCA students can join. No advanced coding is needed.",
     "skills": [
-      "Computer applications and practical development skills understanding",
-      "Hands-on use of code editor, browser tools and basic database software",
-      "Practical problem solving",
-      "Assignment and project handling",
-      "Clear documentation and reporting",
-      "programming basics, web confidence, database awareness and applied computer skills"
-    ]
+      "LibreOffice formatting",
+      "HTML structure",
+      "Table insertion",
+      "File naming"
+    ],
+    "mode": {
+      "online": "Online students upload weekly task files.",
+      "offline": "Lab machines have the needed software installed."
+    }
   },
   {
     "match": [
       "m sc computer science"
     ],
-    "about": "M.Sc Computer Science focuses on advanced computing support and project-oriented learning. The course explains the important concepts in a clear, student-friendly way and connects them to the type of work students will actually do in labs, assignments and academic projects.\n\nStudents learn advanced programming concepts, data structures, databases, algorithms introduction and guided project work. The training is designed to build confidence step by step, starting with the basics and moving towards practical application. This makes the course useful not only for exams, but also for real academic and career preparation.\n\nThe practical importance of M.Sc Computer Science lies in how it helps students apply classroom knowledge to real problems. By the end of the course, learners should be able to handle practical tasks more independently, explain their methods clearly and use the subject confidently in higher studies or project work.",
-    "description": "The course covers advanced programming concepts, data structures, databases, algorithms introduction and guided project work, with each topic introduced through simple explanations and reinforced with examples. Students are guided on how to use programming environments, databases and project references, understand the logic behind each step and avoid common mistakes.\n\nThe learning approach combines theory with practice. Trainers demonstrate key procedures, students attempt guided exercises, and each session ends with application-based tasks or short assignments. problem solving, code review and guided implementation are used throughout the course so learners can connect theoretical ideas with observable results.\n\nSpecial attention is given to clarity, accuracy and confidence. Instead of memorising steps, students are encouraged to understand why each concept matters and how it can be used in different situations. This approach helps them in internal assessments, lab work, project discussions and future learning.",
+    "about": "This course gives postgraduate computing students extra practice. It focuses on design, data work and short reports.",
+    "description": "Students use Python with NumPy and Pandas, a database and notebooks. They check results with small experiments.",
     "learn": [
-      "Understand the core principles of advanced computing support and project-oriented learning",
-      "Explain and apply key topics including advanced programming concepts, data structures, databases, algorithms introduction and guided project work",
-      "Use programming environments, databases and project references with basic confidence",
-      "Follow a structured approach to practical tasks and assignments",
-      "Apply concepts to academic exercises and real problem situations",
-      "Identify and correct common errors through guided practice",
-      "Document work, results and observations in a clear manner",
-      "Complete a focused computing project or algorithm study with trainer guidance"
+      "Compare simple algorithms",
+      "Design small tables",
+      "Clean data with Pandas",
+      "Write notebook notes"
     ],
-    "practical": "Hands-on training is conducted through demonstrations, guided practice and independent assignments. The trainer first shows how a task should be performed, explains the expected result and highlights common errors. Students then perform similar exercises themselves while the trainer provides individual guidance.\n\nPractical sessions include problem solving, code review and guided implementation. Students also work on a focused computing project or algorithm study, allowing them to apply what they have learned in a focused way. This regular practice helps learners build accuracy, confidence and a clear understanding of how the subject is used outside textbooks.",
+    "practical": "Students finish short tasks with code and a query. The last task is a small data study.",
     "modules": [
       {
-        "title": "Module 1: Foundations and Overview",
-        "text": "Introduction to M.Sc Computer Science, basic terminology, relevance, and the core idea behind advanced computing support and project-oriented learning."
+        "title": "Module 1: Algorithms",
+        "text": "Learners compare two sorting methods on small inputs."
       },
       {
-        "title": "Module 2: Core Concepts and Tools",
-        "text": "Detailed study of advanced programming concepts, data structures, databases, algorithms introduction and guided project work, including guided use of programming environments, databases and project references."
+        "title": "Module 2: Database Design",
+        "text": "The class draws tables, keys and links."
       },
       {
-        "title": "Module 3: Guided Practice and Applications",
-        "text": "problem solving, code review and guided implementation with trainer support, focusing on accuracy and method."
-      },
-      {
-        "title": "Module 4: Intermediate Problem Solving",
-        "text": "Applying concepts to slightly more complex exercises, assignments and real academic scenarios."
-      },
-      {
-        "title": "Module 5: Project Work and Review",
-        "text": "Students complete a focused computing project or algorithm study, review their work and learn how to present results clearly."
+        "title": "Module 3: Data Study",
+        "text": "Students load a file and clean its columns."
       }
     ],
-    "who": "This course is suitable for M.Sc Computer Science students and advanced computing learners. Basic programming and computer science fundamentals are expected. The sessions are paced so beginners can follow the foundations while students with some background can strengthen their practical understanding.",
+    "who": "Students in a Master of Science computer science program can join. A computing degree is expected.",
     "skills": [
-      "Advanced computing support and project-oriented learning understanding",
-      "Hands-on use of programming environments, databases and project references",
-      "Practical problem solving",
-      "Assignment and project handling",
-      "Clear documentation and reporting",
-      "advanced coding, algorithm thinking, database use and project guidance"
-    ]
+      "NumPy basics",
+      "Normal forms",
+      "Notebook export",
+      "Result explanation"
+    ],
+    "mode": {
+      "online": "Online learners run notebooks and share exports.",
+      "offline": "Campus lab supports design discussions after each task."
+    }
   },
   {
     "match": [
       "b com"
     ],
-    "about": "B.Com focuses on commerce and accounting skill development. The course explains the important concepts in a clear, student-friendly way and connects them to the type of work students will actually do in labs, assignments and academic projects.\n\nStudents learn accounting basics, business documentation, office applications, Tally introduction and practical commerce tasks. The training is designed to build confidence step by step, starting with the basics and moving towards practical application. This makes the course useful not only for exams, but also for real academic and career preparation.\n\nThe practical importance of B.Com lies in how it helps students apply classroom knowledge to real problems. By the end of the course, learners should be able to handle practical tasks more independently, explain their methods clearly and use the subject confidently in higher studies or project work.",
-    "description": "The course covers accounting basics, business documentation, office applications, Tally introduction and practical commerce tasks, with each topic introduced through simple explanations and reinforced with examples. Students are guided on how to use accounting formats, spreadsheets and Tally demonstrations, understand the logic behind each step and avoid common mistakes.\n\nThe learning approach combines theory with practice. Trainers demonstrate key procedures, students attempt guided exercises, and each session ends with application-based tasks or short assignments. entry practice, business report preparation and spreadsheet tasks are used throughout the course so learners can connect theoretical ideas with observable results.\n\nSpecial attention is given to clarity, accuracy and confidence. Instead of memorising steps, students are encouraged to understand why each concept matters and how it can be used in different situations. This approach helps them in internal assessments, lab work, project discussions and future learning.",
+    "about": "This course supports BCom students with accounts and office work. It helps them handle records and simple reports.",
+    "description": "Students revise entries, documents, Excel and basic Tally. They prepare records in Word and a sample sheet.",
     "learn": [
-      "Understand the core principles of commerce and accounting skill development",
-      "Explain and apply key topics including accounting basics, business documentation, office applications, Tally introduction and practical commerce tasks",
-      "Use accounting formats, spreadsheets and Tally demonstrations with basic confidence",
-      "Follow a structured approach to practical tasks and assignments",
-      "Apply concepts to academic exercises and real problem situations",
-      "Identify and correct common errors through guided practice",
-      "Document work, results and observations in a clear manner",
-      "Complete a basic accounting or business report assignment with trainer guidance"
+      "Record simple entries",
+      "Make an invoice",
+      "Use sheet formulas",
+      "Open a Tally company"
     ],
-    "practical": "Hands-on training is conducted through demonstrations, guided practice and independent assignments. The trainer first shows how a task should be performed, explains the expected result and highlights common errors. Students then perform similar exercises themselves while the trainer provides individual guidance.\n\nPractical sessions include entry practice, business report preparation and spreadsheet tasks. Students also work on a basic accounting or business report assignment, allowing them to apply what they have learned in a focused way. This regular practice helps learners build accuracy, confidence and a clear understanding of how the subject is used outside textbooks.",
+    "practical": "Students repeat sample transactions on paper and in Excel. They submit one short report file.",
     "modules": [
       {
-        "title": "Module 1: Foundations and Overview",
-        "text": "Introduction to B.Com, basic terminology, relevance, and the core idea behind commerce and accounting skill development."
+        "title": "Module 1: Business Papers",
+        "text": "Learners prepare invoices and receipts."
       },
       {
-        "title": "Module 2: Core Concepts and Tools",
-        "text": "Detailed study of accounting basics, business documentation, office applications, Tally introduction and practical commerce tasks, including guided use of accounting formats, spreadsheets and Tally demonstrations."
+        "title": "Module 2: Excel Basics",
+        "text": "The class adds totals and simple charts."
       },
       {
-        "title": "Module 3: Guided Practice and Applications",
-        "text": "entry practice, business report preparation and spreadsheet tasks with trainer support, focusing on accuracy and method."
-      },
-      {
-        "title": "Module 4: Intermediate Problem Solving",
-        "text": "Applying concepts to slightly more complex exercises, assignments and real academic scenarios."
-      },
-      {
-        "title": "Module 5: Project Work and Review",
-        "text": "Students complete a basic accounting or business report assignment, review their work and learn how to present results clearly."
+        "title": "Module 3: Tally Start",
+        "text": "Students open a company and add ledgers."
       }
     ],
-    "who": "This course is suitable for B.Com and commerce students. Basic commerce understanding is helpful. The sessions are paced so beginners can follow the foundations while students with some background can strengthen their practical understanding.",
+    "who": "BCom students can join. Basic maths and computer use are enough.",
     "skills": [
-      "Commerce and accounting skill development understanding",
-      "Hands-on use of accounting formats, spreadsheets and Tally demonstrations",
-      "Practical problem solving",
-      "Assignment and project handling",
-      "Clear documentation and reporting",
-      "accounting basics, business documentation, spreadsheet use and practical commerce confidence"
-    ]
+      "Document layout",
+      "Formula checking",
+      "Ledger creation",
+      "Report saving"
+    ],
+    "mode": {
+      "online": "Online students download samples and send their report.",
+      "offline": "Campus lab has office software and Tally ready."
+    }
   },
   {
     "match": [
       "b com ca"
     ],
-    "about": "B.Com CA focuses on commerce with computer application skills. The course explains the important concepts in a clear, student-friendly way and connects them to the type of work students will actually do in labs, assignments and academic projects.\n\nStudents learn accounting entries, computer applications, spreadsheets, Tally basics and business data handling. The training is designed to build confidence step by step, starting with the basics and moving towards practical application. This makes the course useful not only for exams, but also for real academic and career preparation.\n\nThe practical importance of B.Com CA lies in how it helps students apply classroom knowledge to real problems. By the end of the course, learners should be able to handle practical tasks more independently, explain their methods clearly and use the subject confidently in higher studies or project work.",
-    "description": "The course covers accounting entries, computer applications, spreadsheets, Tally basics and business data handling, with each topic introduced through simple explanations and reinforced with examples. Students are guided on how to use Tally, Excel and office productivity tools, understand the logic behind each step and avoid common mistakes.\n\nThe learning approach combines theory with practice. Trainers demonstrate key procedures, students attempt guided exercises, and each session ends with application-based tasks or short assignments. hands-on accounting entries, spreadsheet tasks and data organization are used throughout the course so learners can connect theoretical ideas with observable results.\n\nSpecial attention is given to clarity, accuracy and confidence. Instead of memorising steps, students are encouraged to understand why each concept matters and how it can be used in different situations. This approach helps them in internal assessments, lab work, project discussions and future learning.",
+    "about": "This course blends accounts with computer tools for BCom CA students. It keeps records and files tidy.",
+    "description": "Students work in Tally Prime, Excel and Word on ledger and list tasks. They export reports and format sheets.",
     "learn": [
-      "Understand the core principles of commerce with computer application skills",
-      "Explain and apply key topics including accounting entries, computer applications, spreadsheets, Tally basics and business data handling",
-      "Use Tally, Excel and office productivity tools with basic confidence",
-      "Follow a structured approach to practical tasks and assignments",
-      "Apply concepts to academic exercises and real problem situations",
-      "Identify and correct common errors through guided practice",
-      "Document work, results and observations in a clear manner",
-      "Complete a small commerce-and-computer application assignment with trainer guidance"
+      "Enter ledgers in Tally",
+      "Use Excel totals",
+      "Sort a data list",
+      "Format a Word report"
     ],
-    "practical": "Hands-on training is conducted through demonstrations, guided practice and independent assignments. The trainer first shows how a task should be performed, explains the expected result and highlights common errors. Students then perform similar exercises themselves while the trainer provides individual guidance.\n\nPractical sessions include hands-on accounting entries, spreadsheet tasks and data organization. Students also work on a small commerce-and-computer application assignment, allowing them to apply what they have learned in a focused way. This regular practice helps learners build accuracy, confidence and a clear understanding of how the subject is used outside textbooks.",
+    "practical": "Each lab pairs a voucher task with a file task. Students submit a small report set.",
     "modules": [
       {
-        "title": "Module 1: Foundations and Overview",
-        "text": "Introduction to B.Com CA, basic terminology, relevance, and the core idea behind commerce with computer application skills."
+        "title": "Module 1: Tally Entries",
+        "text": "Learners open ledgers and post vouchers."
       },
       {
-        "title": "Module 2: Core Concepts and Tools",
-        "text": "Detailed study of accounting entries, computer applications, spreadsheets, Tally basics and business data handling, including guided use of Tally, Excel and office productivity tools."
+        "title": "Module 2: Excel Lists",
+        "text": "The class sorts rows and checks totals."
       },
       {
-        "title": "Module 3: Guided Practice and Applications",
-        "text": "hands-on accounting entries, spreadsheet tasks and data organization with trainer support, focusing on accuracy and method."
-      },
-      {
-        "title": "Module 4: Intermediate Problem Solving",
-        "text": "Applying concepts to slightly more complex exercises, assignments and real academic scenarios."
-      },
-      {
-        "title": "Module 5: Project Work and Review",
-        "text": "Students complete a small commerce-and-computer application assignment, review their work and learn how to present results clearly."
+        "title": "Module 3: Report Set",
+        "text": "Students format a sheet and a Word page."
       }
     ],
-    "who": "This course is suitable for B.Com CA and commerce students. Basic accounting knowledge is useful. The sessions are paced so beginners can follow the foundations while students with some background can strengthen their practical understanding.",
+    "who": "BCom computer applications students can join. Basic accounting terms are expected.",
     "skills": [
-      "Commerce with computer application skills understanding",
-      "Hands-on use of Tally, Excel and office productivity tools",
-      "Practical problem solving",
-      "Assignment and project handling",
-      "Clear documentation and reporting",
-      "accounting software basics, computer applications, data handling and reporting"
-    ]
+      "Tally exports",
+      "Lookup formulas",
+      "Duplicate removal",
+      "File naming"
+    ],
+    "mode": {
+      "online": "Online learners use their own Tally login and share exports.",
+      "offline": "Campus labs provide Tally and office tools."
+    }
   },
   {
     "match": [
       "m com"
     ],
-    "about": "M.Com focuses on advanced commerce and accounting practice. The course explains the important concepts in a clear, student-friendly way and connects them to the type of work students will actually do in labs, assignments and academic projects.\n\nStudents learn advanced accounting, financial reporting, business analysis, taxation awareness and case-based practice. The training is designed to build confidence step by step, starting with the basics and moving towards practical application. This makes the course useful not only for exams, but also for real academic and career preparation.\n\nThe practical importance of M.Com lies in how it helps students apply classroom knowledge to real problems. By the end of the course, learners should be able to handle practical tasks more independently, explain their methods clearly and use the subject confidently in higher studies or project work.",
-    "description": "The course covers advanced accounting, financial reporting, business analysis, taxation awareness and case-based practice, with each topic introduced through simple explanations and reinforced with examples. Students are guided on how to use accounting worksheets, reports and case materials, understand the logic behind each step and avoid common mistakes.\n\nThe learning approach combines theory with practice. Trainers demonstrate key procedures, students attempt guided exercises, and each session ends with application-based tasks or short assignments. case analysis, report preparation and practical accounting tasks are used throughout the course so learners can connect theoretical ideas with observable results.\n\nSpecial attention is given to clarity, accuracy and confidence. Instead of memorising steps, students are encouraged to understand why each concept matters and how it can be used in different situations. This approach helps them in internal assessments, lab work, project discussions and future learning.",
+    "about": "This course supports MCom students with advanced accounts. It uses short cases to explain figures.",
+    "description": "Students cover reporting, cost and tax basics with Excel models. They check case figures in a Tally demo file.",
     "learn": [
-      "Understand the core principles of advanced commerce and accounting practice",
-      "Explain and apply key topics including advanced accounting, financial reporting, business analysis, taxation awareness and case-based practice",
-      "Use accounting worksheets, reports and case materials with basic confidence",
-      "Follow a structured approach to practical tasks and assignments",
-      "Apply concepts to academic exercises and real problem situations",
-      "Identify and correct common errors through guided practice",
-      "Document work, results and observations in a clear manner",
-      "Complete a detailed accounting or business analysis report with trainer guidance"
+      "Read a financial statement",
+      "Apply cost methods",
+      "Compute simple tax",
+      "Build an Excel model"
     ],
-    "practical": "Hands-on training is conducted through demonstrations, guided practice and independent assignments. The trainer first shows how a task should be performed, explains the expected result and highlights common errors. Students then perform similar exercises themselves while the trainer provides individual guidance.\n\nPractical sessions include case analysis, report preparation and practical accounting tasks. Students also work on a detailed accounting or business analysis report, allowing them to apply what they have learned in a focused way. This regular practice helps learners build accuracy, confidence and a clear understanding of how the subject is used outside textbooks.",
+    "practical": "Students prepare workings for a case and discuss them in class. They submit a short written view.",
     "modules": [
       {
-        "title": "Module 1: Foundations and Overview",
-        "text": "Introduction to M.Com, basic terminology, relevance, and the core idea behind advanced commerce and accounting practice."
+        "title": "Module 1: Statements",
+        "text": "Learners read a profit and loss account."
       },
       {
-        "title": "Module 2: Core Concepts and Tools",
-        "text": "Detailed study of advanced accounting, financial reporting, business analysis, taxation awareness and case-based practice, including guided use of accounting worksheets, reports and case materials."
+        "title": "Module 2: Cost and Tax",
+        "text": "The class works on simple cost and tax sums."
       },
       {
-        "title": "Module 3: Guided Practice and Applications",
-        "text": "case analysis, report preparation and practical accounting tasks with trainer support, focusing on accuracy and method."
-      },
-      {
-        "title": "Module 4: Intermediate Problem Solving",
-        "text": "Applying concepts to slightly more complex exercises, assignments and real academic scenarios."
-      },
-      {
-        "title": "Module 5: Project Work and Review",
-        "text": "Students complete a detailed accounting or business analysis report, review their work and learn how to present results clearly."
+        "title": "Module 3: Case Write Up",
+        "text": "Students link inputs to final figures."
       }
     ],
-    "who": "This course is suitable for M.Com and advanced commerce students. Basic accounting knowledge is expected. The sessions are paced so beginners can follow the foundations while students with some background can strengthen their practical understanding.",
+    "who": "MCom students can join. A bachelor level accounting base is expected.",
     "skills": [
-      "Advanced commerce and accounting practice understanding",
-      "Hands-on use of accounting worksheets, reports and case materials",
-      "Practical problem solving",
-      "Assignment and project handling",
-      "Clear documentation and reporting",
-      "advanced accounting, reporting, analysis and professional documentation"
-    ]
+      "Balance sheet reading",
+      "Tax rules",
+      "Model checking",
+      "Assumption notes"
+    ],
+    "mode": {
+      "online": "Online classes share case files and a discussion board.",
+      "offline": "Campus sessions work through printed cases."
+    }
   },
   {
     "match": [
       "bba"
     ],
-    "about": "BBA focuses on business and management skill development. The course explains the important concepts in a clear, student-friendly way and connects them to the type of work students will actually do in labs, assignments and academic projects.\n\nStudents learn management fundamentals, business communication, marketing basics, accounting awareness and teamwork. The training is designed to build confidence step by step, starting with the basics and moving towards practical application. This makes the course useful not only for exams, but also for real academic and career preparation.\n\nThe practical importance of BBA lies in how it helps students apply classroom knowledge to real problems. By the end of the course, learners should be able to handle practical tasks more independently, explain their methods clearly and use the subject confidently in higher studies or project work.",
-    "description": "The course covers management fundamentals, business communication, marketing basics, accounting awareness and teamwork, with each topic introduced through simple explanations and reinforced with examples. Students are guided on how to use case studies, presentation tools and business templates, understand the logic behind each step and avoid common mistakes.\n\nThe learning approach combines theory with practice. Trainers demonstrate key procedures, students attempt guided exercises, and each session ends with application-based tasks or short assignments. group activities, presentation practice and case discussions are used throughout the course so learners can connect theoretical ideas with observable results.\n\nSpecial attention is given to clarity, accuracy and confidence. Instead of memorising steps, students are encouraged to understand why each concept matters and how it can be used in different situations. This approach helps them in internal assessments, lab work, project discussions and future learning.",
+    "about": "This course gives BBA students practice in business tasks. It links marketing, finance and teams.",
+    "description": "Students plan with Excel budgets and present slides in PowerPoint. They work in groups on a mock service.",
     "learn": [
-      "Understand the core principles of business and management skill development",
-      "Explain and apply key topics including management fundamentals, business communication, marketing basics, accounting awareness and teamwork",
-      "Use case studies, presentation tools and business templates with basic confidence",
-      "Follow a structured approach to practical tasks and assignments",
-      "Apply concepts to academic exercises and real problem situations",
-      "Identify and correct common errors through guided practice",
-      "Document work, results and observations in a clear manner",
-      "Complete a simple business plan or management report with trainer guidance"
+      "Make a simple budget",
+      "Describe a customer",
+      "Plan a team task",
+      "Present a proposal"
     ],
-    "practical": "Hands-on training is conducted through demonstrations, guided practice and independent assignments. The trainer first shows how a task should be performed, explains the expected result and highlights common errors. Students then perform similar exercises themselves while the trainer provides individual guidance.\n\nPractical sessions include group activities, presentation practice and case discussions. Students also work on a simple business plan or management report, allowing them to apply what they have learned in a focused way. This regular practice helps learners build accuracy, confidence and a clear understanding of how the subject is used outside textbooks.",
+    "practical": "Groups plan a small campus service and assign roles. They answer questions after the talk.",
     "modules": [
       {
-        "title": "Module 1: Foundations and Overview",
-        "text": "Introduction to BBA, basic terminology, relevance, and the core idea behind business and management skill development."
+        "title": "Module 1: Business Functions",
+        "text": "Learners map marketing, finance and operations."
       },
       {
-        "title": "Module 2: Core Concepts and Tools",
-        "text": "Detailed study of management fundamentals, business communication, marketing basics, accounting awareness and teamwork, including guided use of case studies, presentation tools and business templates."
+        "title": "Module 2: Budget Sheet",
+        "text": "The class builds a cost sheet in Excel."
       },
       {
-        "title": "Module 3: Guided Practice and Applications",
-        "text": "group activities, presentation practice and case discussions with trainer support, focusing on accuracy and method."
-      },
-      {
-        "title": "Module 4: Intermediate Problem Solving",
-        "text": "Applying concepts to slightly more complex exercises, assignments and real academic scenarios."
-      },
-      {
-        "title": "Module 5: Project Work and Review",
-        "text": "Students complete a simple business plan or management report, review their work and learn how to present results clearly."
+        "title": "Module 3: Group Proposal",
+        "text": "Students present a short plan with slides."
       }
     ],
-    "who": "This course is suitable for BBA and management-focused students. Beginners can join. The sessions are paced so beginners can follow the foundations while students with some background can strengthen their practical understanding.",
+    "who": "BBA students can join. Group participation is expected.",
     "skills": [
-      "Business and management skill development understanding",
-      "Hands-on use of case studies, presentation tools and business templates",
-      "Practical problem solving",
-      "Assignment and project handling",
-      "Clear documentation and reporting",
-      "management awareness, business communication, teamwork and planning"
-    ]
+      "PowerPoint slides",
+      "Cost tracking",
+      "Customer mapping",
+      "Peer questions"
+    ],
+    "mode": {
+      "online": "Online groups meet on video and share a plan file.",
+      "offline": "Class teams present from their tables."
+    }
   },
   {
     "match": [
       "mba"
     ],
-    "about": "MBA focuses on professional management and leadership support. The course explains the important concepts in a clear, student-friendly way and connects them to the type of work students will actually do in labs, assignments and academic projects.\n\nStudents learn strategic thinking basics, leadership, decision making, marketing, operations awareness and professional communication. The training is designed to build confidence step by step, starting with the basics and moving towards practical application. This makes the course useful not only for exams, but also for real academic and career preparation.\n\nThe practical importance of MBA lies in how it helps students apply classroom knowledge to real problems. By the end of the course, learners should be able to handle practical tasks more independently, explain their methods clearly and use the subject confidently in higher studies or project work.",
-    "description": "The course covers strategic thinking basics, leadership, decision making, marketing, operations awareness and professional communication, with each topic introduced through simple explanations and reinforced with examples. Students are guided on how to use case studies, business frameworks and presentation tools, understand the logic behind each step and avoid common mistakes.\n\nThe learning approach combines theory with practice. Trainers demonstrate key procedures, students attempt guided exercises, and each session ends with application-based tasks or short assignments. case analysis, leadership exercises and presentation practice are used throughout the course so learners can connect theoretical ideas with observable results.\n\nSpecial attention is given to clarity, accuracy and confidence. Instead of memorising steps, students are encouraged to understand why each concept matters and how it can be used in different situations. This approach helps them in internal assessments, lab work, project discussions and future learning.",
+    "about": "This course helps MBA students work through short business cases. It focuses on decisions and clear recommendations.",
+    "description": "Students use Excel for a simple valuation and PowerPoint for case decks. They track group work on a shared board.",
     "learn": [
-      "Understand the core principles of professional management and leadership support",
-      "Explain and apply key topics including strategic thinking basics, leadership, decision making, marketing, operations awareness and professional communication",
-      "Use case studies, business frameworks and presentation tools with basic confidence",
-      "Follow a structured approach to practical tasks and assignments",
-      "Apply concepts to academic exercises and real problem situations",
-      "Identify and correct common errors through guided practice",
-      "Document work, results and observations in a clear manner",
-      "Complete a management case report or strategy presentation with trainer guidance"
+      "Frame a business problem",
+      "Compare two options",
+      "Build a small model",
+      "Defend a choice"
     ],
-    "practical": "Hands-on training is conducted through demonstrations, guided practice and independent assignments. The trainer first shows how a task should be performed, explains the expected result and highlights common errors. Students then perform similar exercises themselves while the trainer provides individual guidance.\n\nPractical sessions include case analysis, leadership exercises and presentation practice. Students also work on a management case report or strategy presentation, allowing them to apply what they have learned in a focused way. This regular practice helps learners build accuracy, confidence and a clear understanding of how the subject is used outside textbooks.",
+    "practical": "Each case ends with a short group talk and questions. Students submit one deck after feedback.",
     "modules": [
       {
-        "title": "Module 1: Foundations and Overview",
-        "text": "Introduction to MBA, basic terminology, relevance, and the core idea behind professional management and leadership support."
+        "title": "Module 1: Case Facts",
+        "text": "Learners separate facts from assumptions."
       },
       {
-        "title": "Module 2: Core Concepts and Tools",
-        "text": "Detailed study of strategic thinking basics, leadership, decision making, marketing, operations awareness and professional communication, including guided use of case studies, business frameworks and presentation tools."
+        "title": "Module 2: Option Model",
+        "text": "The class compares two options in Excel."
       },
       {
-        "title": "Module 3: Guided Practice and Applications",
-        "text": "case analysis, leadership exercises and presentation practice with trainer support, focusing on accuracy and method."
-      },
-      {
-        "title": "Module 4: Intermediate Problem Solving",
-        "text": "Applying concepts to slightly more complex exercises, assignments and real academic scenarios."
-      },
-      {
-        "title": "Module 5: Project Work and Review",
-        "text": "Students complete a management case report or strategy presentation, review their work and learn how to present results clearly."
+        "title": "Module 3: Recommendation",
+        "text": "Students present a choice with reasons."
       }
     ],
-    "who": "This course is suitable for MBA students and working learners developing management skills. Basic business exposure is helpful. The sessions are paced so beginners can follow the foundations while students with some background can strengthen their practical understanding.",
+    "who": "MBA students and working learners can join. Basic accounting and statistics are assumed.",
     "skills": [
-      "Professional management and leadership support understanding",
-      "Hands-on use of case studies, business frameworks and presentation tools",
-      "Practical problem solving",
-      "Assignment and project handling",
-      "Clear documentation and reporting",
-      "leadership, decision making, strategic thinking and professional presentation"
-    ]
+      "Valuation basics",
+      "Assumption checks",
+      "Deck design",
+      "Question handling"
+    ],
+    "mode": {
+      "online": "Online cohorts submit a deck after each case call.",
+      "offline": "Campus cases use group tables and a final talk."
+    }
   },
   {
     "match": [
       "b sc mathematics"
     ],
-    "about": "B.Sc Mathematics focuses on mathematical problem solving and practical tool support. The course explains the important concepts in a clear, student-friendly way and connects them to the type of work students will actually do in labs, assignments and academic projects.\n\nStudents learn calculus, algebra, matrices, numerical methods, probability introduction and applied problem solving. The training is designed to build confidence step by step, starting with the basics and moving towards practical application. This makes the course useful not only for exams, but also for real academic and career preparation.\n\nThe practical importance of B.Sc Mathematics lies in how it helps students apply classroom knowledge to real problems. By the end of the course, learners should be able to handle practical tasks more independently, explain their methods clearly and use the subject confidently in higher studies or project work.",
-    "description": "The course covers calculus, algebra, matrices, numerical methods, probability introduction and applied problem solving, with each topic introduced through simple explanations and reinforced with examples. Students are guided on how to use calculation sheets and basic mathematical software, understand the logic behind each step and avoid common mistakes.\n\nThe learning approach combines theory with practice. Trainers demonstrate key procedures, students attempt guided exercises, and each session ends with application-based tasks or short assignments. problem solving, numerical exercises and application tasks are used throughout the course so learners can connect theoretical ideas with observable results.\n\nSpecial attention is given to clarity, accuracy and confidence. Instead of memorising steps, students are encouraged to understand why each concept matters and how it can be used in different situations. This approach helps them in internal assessments, lab work, project discussions and future learning.",
+    "about": "This course supports maths students with solved problems and checks. It links theory to short computations.",
+    "description": "Students revise calculus, matrices, probability and roots with a calculator and SymPy. They compare hand work with code.",
     "learn": [
-      "Understand the core principles of mathematical problem solving and practical tool support",
-      "Explain and apply key topics including calculus, algebra, matrices, numerical methods, probability introduction and applied problem solving",
-      "Use calculation sheets and basic mathematical software with basic confidence",
-      "Follow a structured approach to practical tasks and assignments",
-      "Apply concepts to academic exercises and real problem situations",
-      "Identify and correct common errors through guided practice",
-      "Document work, results and observations in a clear manner",
-      "Complete a short applied mathematics report with trainer guidance"
+      "Solve basic derivatives",
+      "Work with matrices",
+      "Find simple probabilities",
+      "Use a root method"
     ],
-    "practical": "Hands-on training is conducted through demonstrations, guided practice and independent assignments. The trainer first shows how a task should be performed, explains the expected result and highlights common errors. Students then perform similar exercises themselves while the trainer provides individual guidance.\n\nPractical sessions include problem solving, numerical exercises and application tasks. Students also work on a short applied mathematics report, allowing them to apply what they have learned in a focused way. This regular practice helps learners build accuracy, confidence and a clear understanding of how the subject is used outside textbooks.",
+    "practical": "Students solve a problem on paper and check it in Python. They submit both steps for review.",
     "modules": [
       {
-        "title": "Module 1: Foundations and Overview",
-        "text": "Introduction to B.Sc Mathematics, basic terminology, relevance, and the core idea behind mathematical problem solving and practical tool support."
+        "title": "Module 1: Calculus",
+        "text": "Learners work on limits and derivatives."
       },
       {
-        "title": "Module 2: Core Concepts and Tools",
-        "text": "Detailed study of calculus, algebra, matrices, numerical methods, probability introduction and applied problem solving, including guided use of calculation sheets and basic mathematical software."
+        "title": "Module 2: Matrices",
+        "text": "The class solves small systems with determinants."
       },
       {
-        "title": "Module 3: Guided Practice and Applications",
-        "text": "problem solving, numerical exercises and application tasks with trainer support, focusing on accuracy and method."
-      },
-      {
-        "title": "Module 4: Intermediate Problem Solving",
-        "text": "Applying concepts to slightly more complex exercises, assignments and real academic scenarios."
-      },
-      {
-        "title": "Module 5: Project Work and Review",
-        "text": "Students complete a short applied mathematics report, review their work and learn how to present results clearly."
+        "title": "Module 3: Checks",
+        "text": "Students verify hand work with SymPy."
       }
     ],
-    "who": "This course is suitable for B.Sc Mathematics and Engineering students. Higher-secondary mathematics is expected. The sessions are paced so beginners can follow the foundations while students with some background can strengthen their practical understanding.",
+    "who": "Students in a Bachelor of Science mathematics program can join. School level algebra is expected.",
     "skills": [
-      "Mathematical problem solving and practical tool support understanding",
-      "Hands-on use of calculation sheets and basic mathematical software",
-      "Practical problem solving",
-      "Assignment and project handling",
-      "Clear documentation and reporting",
-      "analytical thinking, numerical methods, matrix handling and applied calculation"
-    ]
+      "Integral practice",
+      "Determinant use",
+      "Iterative roots",
+      "Notebook checks"
+    ],
+    "mode": {
+      "online": "Online learners send worked pages or notebooks.",
+      "offline": "Class problems are solved at the board."
+    }
   },
   {
     "match": [
       "b sc physics"
     ],
-    "about": "B.Sc Physics focuses on physics learning support and practical lab skills. The course explains the important concepts in a clear, student-friendly way and connects them to the type of work students will actually do in labs, assignments and academic projects.\n\nStudents learn core physics concepts, measurements, experiments, error analysis, graphs and lab reporting. The training is designed to build confidence step by step, starting with the basics and moving towards practical application. This makes the course useful not only for exams, but also for real academic and career preparation.\n\nThe practical importance of B.Sc Physics lies in how it helps students apply classroom knowledge to real problems. By the end of the course, learners should be able to handle practical tasks more independently, explain their methods clearly and use the subject confidently in higher studies or project work.",
-    "description": "The course covers core physics concepts, measurements, experiments, error analysis, graphs and lab reporting, with each topic introduced through simple explanations and reinforced with examples. Students are guided on how to use lab equipment references, notebooks and graphing tools, understand the logic behind each step and avoid common mistakes.\n\nThe learning approach combines theory with practice. Trainers demonstrate key procedures, students attempt guided exercises, and each session ends with application-based tasks or short assignments. practical observation, calculation practice and record preparation are used throughout the course so learners can connect theoretical ideas with observable results.\n\nSpecial attention is given to clarity, accuracy and confidence. Instead of memorising steps, students are encouraged to understand why each concept matters and how it can be used in different situations. This approach helps them in internal assessments, lab work, project discussions and future learning.",
+    "about": "This course links physics theory with lab and calculation work. It helps students read data with care.",
+    "description": "Students revise mechanics, optics and circuits with a multimeter and caliper. They plot readings in a spreadsheet.",
     "learn": [
-      "Understand the core principles of physics learning support and practical lab skills",
-      "Explain and apply key topics including core physics concepts, measurements, experiments, error analysis, graphs and lab reporting",
-      "Use lab equipment references, notebooks and graphing tools with basic confidence",
-      "Follow a structured approach to practical tasks and assignments",
-      "Apply concepts to academic exercises and real problem situations",
-      "Identify and correct common errors through guided practice",
-      "Document work, results and observations in a clear manner",
-      "Complete a physics practical report or experiment record with trainer guidance"
+      "Solve motion problems",
+      "Apply lens formulas",
+      "Check a circuit",
+      "Plot data with a line"
     ],
-    "practical": "Hands-on training is conducted through demonstrations, guided practice and independent assignments. The trainer first shows how a task should be performed, explains the expected result and highlights common errors. Students then perform similar exercises themselves while the trainer provides individual guidance.\n\nPractical sessions include practical observation, calculation practice and record preparation. Students also work on a physics practical report or experiment record, allowing them to apply what they have learned in a focused way. This regular practice helps learners build accuracy, confidence and a clear understanding of how the subject is used outside textbooks.",
+    "practical": "Students take repeated readings and draw a graph in class. They write a short note on the result.",
     "modules": [
       {
-        "title": "Module 1: Foundations and Overview",
-        "text": "Introduction to B.Sc Physics, basic terminology, relevance, and the core idea behind physics learning support and practical lab skills."
+        "title": "Module 1: Mechanics",
+        "text": "Learners solve force and energy sums."
       },
       {
-        "title": "Module 2: Core Concepts and Tools",
-        "text": "Detailed study of core physics concepts, measurements, experiments, error analysis, graphs and lab reporting, including guided use of lab equipment references, notebooks and graphing tools."
+        "title": "Module 2: Optics and Heat",
+        "text": "The class applies lens and heat formulas."
       },
       {
-        "title": "Module 3: Guided Practice and Applications",
-        "text": "practical observation, calculation practice and record preparation with trainer support, focusing on accuracy and method."
-      },
-      {
-        "title": "Module 4: Intermediate Problem Solving",
-        "text": "Applying concepts to slightly more complex exercises, assignments and real academic scenarios."
-      },
-      {
-        "title": "Module 5: Project Work and Review",
-        "text": "Students complete a physics practical report or experiment record, review their work and learn how to present results clearly."
+        "title": "Module 3: Data",
+        "text": "Students measure voltage and plot it."
       }
     ],
-    "who": "This course is suitable for B.Sc Physics and engineering students. Basic physics concepts are expected. The sessions are paced so beginners can follow the foundations while students with some background can strengthen their practical understanding.",
+    "who": "Students in a Bachelor of Science physics program can join. Basic calculus is expected.",
     "skills": [
-      "Physics learning support and practical lab skills understanding",
-      "Hands-on use of lab equipment references, notebooks and graphing tools",
-      "Practical problem solving",
-      "Assignment and project handling",
-      "Clear documentation and reporting",
-      "experimental handling, measurement accuracy, graph analysis and lab documentation"
-    ]
+      "Free body diagrams",
+      "Unit checks",
+      "Line fitting",
+      "Result notes"
+    ],
+    "mode": {
+      "online": "Online students use simulation links and submit graphs.",
+      "offline": "Campus labs provide instruments for each reading."
+    }
   },
   {
     "match": [
       "b sc chemistry"
     ],
-    "about": "B.Sc Chemistry focuses on chemistry learning support and practical laboratory skills. The course explains the important concepts in a clear, student-friendly way and connects them to the type of work students will actually do in labs, assignments and academic projects.\n\nStudents learn core chemistry concepts, lab safety, titration basics, observations, reactions and record writing. The training is designed to build confidence step by step, starting with the basics and moving towards practical application. This makes the course useful not only for exams, but also for real academic and career preparation.\n\nThe practical importance of B.Sc Chemistry lies in how it helps students apply classroom knowledge to real problems. By the end of the course, learners should be able to handle practical tasks more independently, explain their methods clearly and use the subject confidently in higher studies or project work.",
-    "description": "The course covers core chemistry concepts, lab safety, titration basics, observations, reactions and record writing, with each topic introduced through simple explanations and reinforced with examples. Students are guided on how to use lab manuals, chemical references and record formats, understand the logic behind each step and avoid common mistakes.\n\nThe learning approach combines theory with practice. Trainers demonstrate key procedures, students attempt guided exercises, and each session ends with application-based tasks or short assignments. observation practice, safety habits and inference writing are used throughout the course so learners can connect theoretical ideas with observable results.\n\nSpecial attention is given to clarity, accuracy and confidence. Instead of memorising steps, students are encouraged to understand why each concept matters and how it can be used in different situations. This approach helps them in internal assessments, lab work, project discussions and future learning.",
+    "about": "This course builds safe lab habits in chemistry students. It links class ideas to tests and records.",
+    "description": "Students revise bonding and moles while doing titration and ion tests. They use glassware, pH strips and a notebook.",
     "learn": [
-      "Understand the core principles of chemistry learning support and practical laboratory skills",
-      "Explain and apply key topics including core chemistry concepts, lab safety, titration basics, observations, reactions and record writing",
-      "Use lab manuals, chemical references and record formats with basic confidence",
-      "Follow a structured approach to practical tasks and assignments",
-      "Apply concepts to academic exercises and real problem situations",
-      "Identify and correct common errors through guided practice",
-      "Document work, results and observations in a clear manner",
-      "Complete a structured chemistry practical record with trainer guidance"
+      "Balance equations",
+      "Run a titration",
+      "Identify ions",
+      "Measure pH"
     ],
-    "practical": "Hands-on training is conducted through demonstrations, guided practice and independent assignments. The trainer first shows how a task should be performed, explains the expected result and highlights common errors. Students then perform similar exercises themselves while the trainer provides individual guidance.\n\nPractical sessions include observation practice, safety habits and inference writing. Students also work on a structured chemistry practical record, allowing them to apply what they have learned in a focused way. This regular practice helps learners build accuracy, confidence and a clear understanding of how the subject is used outside textbooks.",
+    "practical": "Students repeat titration readings and note each value. They submit a short result report.",
     "modules": [
       {
-        "title": "Module 1: Foundations and Overview",
-        "text": "Introduction to B.Sc Chemistry, basic terminology, relevance, and the core idea behind chemistry learning support and practical laboratory skills."
+        "title": "Module 1: Basic Ideas",
+        "text": "Learners practise mole and concentration sums."
       },
       {
-        "title": "Module 2: Core Concepts and Tools",
-        "text": "Detailed study of core chemistry concepts, lab safety, titration basics, observations, reactions and record writing, including guided use of lab manuals, chemical references and record formats."
+        "title": "Module 2: Titration",
+        "text": "The class uses a burette and calculates the answer."
       },
       {
-        "title": "Module 3: Guided Practice and Applications",
-        "text": "observation practice, safety habits and inference writing with trainer support, focusing on accuracy and method."
-      },
-      {
-        "title": "Module 4: Intermediate Problem Solving",
-        "text": "Applying concepts to slightly more complex exercises, assignments and real academic scenarios."
-      },
-      {
-        "title": "Module 5: Project Work and Review",
-        "text": "Students complete a structured chemistry practical record, review their work and learn how to present results clearly."
+        "title": "Module 3: Ion Tests",
+        "text": "Students record colour changes from spot tests."
       }
     ],
-    "who": "This course is suitable for B.Sc Chemistry and related science students. Basic chemistry knowledge is expected. The sessions are paced so beginners can follow the foundations while students with some background can strengthen their practical understanding.",
+    "who": "Students in a Bachelor of Science chemistry program can join. School chemistry is expected.",
     "skills": [
-      "Chemistry learning support and practical laboratory skills understanding",
-      "Hands-on use of lab manuals, chemical references and record formats",
-      "Practical problem solving",
-      "Assignment and project handling",
-      "Clear documentation and reporting",
-      "lab safety, observation skills, chemical reporting and practical discipline"
-    ]
+      "Burette rinsing",
+      "pH strips",
+      "Observation tables",
+      "Lab cleanup"
+    ],
+    "mode": {
+      "online": "Online learners watch lab demos and send readings.",
+      "offline": "Lab benches have glassware and safety checks."
+    }
   },
   {
     "match": [
       "ba english"
     ],
-    "about": "BA English focuses on English language and communication development. The course explains the important concepts in a clear, student-friendly way and connects them to the type of work students will actually do in labs, assignments and academic projects.\n\nStudents learn grammar, vocabulary, spoken English, writing, reading comprehension and presentation basics. The training is designed to build confidence step by step, starting with the basics and moving towards practical application. This makes the course useful not only for exams, but also for real academic and career preparation.\n\nThe practical importance of BA English lies in how it helps students apply classroom knowledge to real problems. By the end of the course, learners should be able to handle practical tasks more independently, explain their methods clearly and use the subject confidently in higher studies or project work.",
-    "description": "The course covers grammar, vocabulary, spoken English, writing, reading comprehension and presentation basics, with each topic introduced through simple explanations and reinforced with examples. Students are guided on how to use language exercises, reading material and presentation templates, understand the logic behind each step and avoid common mistakes.\n\nThe learning approach combines theory with practice. Trainers demonstrate key procedures, students attempt guided exercises, and each session ends with application-based tasks or short assignments. speaking practice, writing drills and group discussions are used throughout the course so learners can connect theoretical ideas with observable results.\n\nSpecial attention is given to clarity, accuracy and confidence. Instead of memorising steps, students are encouraged to understand why each concept matters and how it can be used in different situations. This approach helps them in internal assessments, lab work, project discussions and future learning.",
+    "about": "This course helps English students read texts with care. It builds short writing and group discussion habits.",
+    "description": "Students study prose, poetry and drama extracts with a notebook and Word. They draft and edit short responses.",
     "learn": [
-      "Understand the core principles of English language and communication development",
-      "Explain and apply key topics including grammar, vocabulary, spoken English, writing, reading comprehension and presentation basics",
-      "Use language exercises, reading material and presentation templates with basic confidence",
-      "Follow a structured approach to practical tasks and assignments",
-      "Apply concepts to academic exercises and real problem situations",
-      "Identify and correct common errors through guided practice",
-      "Document work, results and observations in a clear manner",
-      "Complete a short essay, presentation or conversation activity with trainer guidance"
+      "Read a passage closely",
+      "Note main themes",
+      "Write a short paragraph",
+      "Use text evidence"
     ],
-    "practical": "Hands-on training is conducted through demonstrations, guided practice and independent assignments. The trainer first shows how a task should be performed, explains the expected result and highlights common errors. Students then perform similar exercises themselves while the trainer provides individual guidance.\n\nPractical sessions include speaking practice, writing drills and group discussions. Students also work on a short essay, presentation or conversation activity, allowing them to apply what they have learned in a focused way. This regular practice helps learners build accuracy, confidence and a clear understanding of how the subject is used outside textbooks.",
+    "practical": "Students mark key lines in class and share a view. They revise their notes after peer comments.",
     "modules": [
       {
-        "title": "Module 1: Foundations and Overview",
-        "text": "Introduction to BA English, basic terminology, relevance, and the core idea behind English language and communication development."
+        "title": "Module 1: Close Reading",
+        "text": "Learners annotate a short prose passage."
       },
       {
-        "title": "Module 2: Core Concepts and Tools",
-        "text": "Detailed study of grammar, vocabulary, spoken English, writing, reading comprehension and presentation basics, including guided use of language exercises, reading material and presentation templates."
+        "title": "Module 2: Poetry",
+        "text": "The class compares two short poems."
       },
       {
-        "title": "Module 3: Guided Practice and Applications",
-        "text": "speaking practice, writing drills and group discussions with trainer support, focusing on accuracy and method."
-      },
-      {
-        "title": "Module 4: Intermediate Problem Solving",
-        "text": "Applying concepts to slightly more complex exercises, assignments and real academic scenarios."
-      },
-      {
-        "title": "Module 5: Project Work and Review",
-        "text": "Students complete a short essay, presentation or conversation activity, review their work and learn how to present results clearly."
+        "title": "Module 3: Response",
+        "text": "Students draft a short answer to a question."
       }
     ],
-    "who": "This course is suitable for BA English and Arts students improving language skills. All beginner levels are welcome. The sessions are paced so beginners can follow the foundations while students with some background can strengthen their practical understanding.",
+    "who": "Students in a Bachelor of Arts English program can join. Regular reading is expected.",
     "skills": [
-      "English language and communication development understanding",
-      "Hands-on use of language exercises, reading material and presentation templates",
-      "Practical problem solving",
-      "Assignment and project handling",
-      "Clear documentation and reporting",
-      "English fluency, writing clarity, vocabulary and confident expression"
-    ]
+      "Word drafting",
+      "Theme notes",
+      "Tone spotting",
+      "Group speaking"
+    ],
+    "mode": {
+      "online": "Online classes share reading files and post short replies.",
+      "offline": "Seminar room sessions read and discuss as a group."
+    }
   }
 ];
 
