@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Wrench, Users, Target, Lightbulb, GraduationCap, CheckCircle2, Star, Quote } from 'lucide-react';
 import api from '../api';
-import CourseCard from '../components/CourseCard';
 
 const heroImg = 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1600&auto=format&fit=crop';
 const engImg = 'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?q=80&w=1200&auto=format&fit=crop';
@@ -22,11 +21,9 @@ const fallbackTestimonials = [
 ];
 
 export default function Home({ settings }) {
-  const [courses, setCourses] = useState([]);
   const [testimonials, setTestimonials] = useState([]);
 
   useEffect(() => {
-    api.get('/courses?featured=1').then((r) => setCourses(r.data || [])).catch(() => {});
     api.get('/testimonials').then((r) => setTestimonials(r.data || [])).catch(() => {});
   }, []);
 
@@ -112,32 +109,6 @@ export default function Home({ settings }) {
               title="Training for Arts & Science Courses"
               desc="Computer Applications, Commerce, Management, Science and Arts programs to build strong skills."
             />
-          </div>
-        </div>
-      </section>
-
-      {/* Featured Courses */}
-      <section className="py-20 bg-primary-light/40 border-y border-[#F5EAE0]">
-        <div className="container-wrap">
-          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6">
-            <div>
-              <p className="section-label mb-4">Featured Courses</p>
-              <h2 className="section-heading">Popular <span>Courses</span></h2>
-              <p className="section-sub">Practical courses designed to help you learn, build and grow.</p>
-            </div>
-            <Link to="/engineering" className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-primary-dark self-start sm:self-auto">
-              View all courses <ArrowRight size={16} />
-            </Link>
-          </div>
-          <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {(courses.length > 0 ? courses : []).slice(0, 6).map((c) => (
-              <CourseCard key={c.id} course={c} />
-            ))}
-            {courses.length === 0 && (
-              <div className="col-span-full text-center py-10 text-muted bg-white rounded-xl border border-line">
-                Courses will appear here once added from the admin dashboard.
-              </div>
-            )}
           </div>
         </div>
       </section>
