@@ -41,7 +41,6 @@ export default function ArtsScience() {
   return (
     <div>
       <PageBanner
-        eyebrow="Arts & Science"
         title="Arts & Science"
         highlight="Departments"
         description="Skill development programs designed for Arts & Science college students across key disciplines."

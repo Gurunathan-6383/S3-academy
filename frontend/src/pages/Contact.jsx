@@ -14,7 +14,6 @@ export default function Contact({ settings }) {
   return (
     <div>
       <PageBanner
-        eyebrow="Contact Us"
         title="Get in"
         highlight="Touch"
         description="Have a question about our courses or training programs? We're here to help."

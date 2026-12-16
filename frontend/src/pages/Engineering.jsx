@@ -45,7 +45,6 @@ export default function Engineering() {
   return (
     <div>
       <PageBanner
-        eyebrow="Engineering"
         title="Engineering"
         highlight="Departments"
         description="Explore practical, industry-oriented training programs across core engineering branches."

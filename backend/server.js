@@ -419,6 +419,8 @@ async function initDatabase() {
     );
 
     if (admins.length === 0) {
+
+      
       const hash = await bcrypt.hash(adminPass, 10);
 
       await conn.query(

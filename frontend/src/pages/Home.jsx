@@ -4,9 +4,6 @@ import { ArrowRight, Wrench, Users, Target, Lightbulb, GraduationCap, CheckCircl
 import api from '../api';
 
 const heroImg = 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1600&auto=format&fit=crop';
-const engImg = 'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?q=80&w=1200&auto=format&fit=crop';
-const artsImg = 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=1200&auto=format&fit=crop';
-
 const whyFeatures = [
   { icon: Wrench, title: 'Practical Learning', desc: 'Hands-on sessions that help you understand concepts by actually doing them.' },
   { icon: Target, title: 'Industry-Oriented Training', desc: 'Curriculum designed around the skills that matter in real workplaces.' },
@@ -36,7 +33,6 @@ export default function Home({ settings }) {
         <div className="absolute top-0 right-0 w-1/2 h-full bg-primary-light/40 hidden lg:block" style={{ clipPath: 'polygon(12% 0, 100% 0, 100% 100%, 0% 100%)' }} />
         <div className="container-wrap relative py-16 sm:py-20 lg:py-24 grid lg:grid-cols-2 gap-12 items-center">
           <div className="max-w-xl">
-            <p className="section-label mb-5">Engineering and Arts &amp; Science Training</p>
             <h1 className="font-heading text-4xl sm:text-5xl lg:text-[56px] font-extrabold leading-[1.1] text-ink">
               {settings?.hero_title ? (
                 <span>{settings.hero_title}</span>
@@ -86,38 +82,10 @@ export default function Home({ settings }) {
         </div>
       </section>
 
-      {/* Department Categories */}
-      <section className="py-20 bg-white">
-        <div className="container-wrap">
-          <div className="max-w-2xl">
-            <p className="section-label mb-4">Our Training</p>
-            <h2 className="section-heading">Choose Your <span>Path</span></h2>
-            <p className="section-sub">Explore training tailored for Engineering and Arts &amp; Science students.</p>
-          </div>
-          <div className="mt-12 grid md:grid-cols-2 gap-6">
-            <CategoryCard
-              to="/engineering"
-              image={engImg}
-              tag="Engineering"
-              title="Training for Engineering Courses"
-              desc="CSE, EEE, ECE, Civil and Mechanical training with practical, industry-oriented courses."
-            />
-            <CategoryCard
-              to="/arts-science"
-              image={artsImg}
-              tag="Arts & Science"
-              title="Training for Arts & Science Courses"
-              desc="Computer Applications, Commerce, Management, Science and Arts programs to build strong skills."
-            />
-          </div>
-        </div>
-      </section>
-
       {/* Why Choose */}
       <section className="py-20 bg-white">
         <div className="container-wrap">
           <div className="text-center max-w-2xl mx-auto">
-            <p className="section-label mb-4 justify-center">Why Choose Us</p>
             <h2 className="section-heading">Why Choose <span>S3 Academy?</span></h2>
             <p className="section-sub mx-auto">A supportive learning environment focused on practical skills and real growth.</p>
           </div>
@@ -202,25 +170,6 @@ export default function Home({ settings }) {
         </div>
       </section>
     </div>
-  );
-}
-
-function CategoryCard({ to, image, tag, title, desc }) {
-  return (
-    <Link to={to} className="group relative rounded-2xl overflow-hidden border border-line min-h-[320px] flex items-end">
-      <img src={image} alt={title} className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
-      <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-black/5" />
-      <div className="relative p-7 sm:p-8 w-full">
-        <span className="inline-flex items-center gap-2 rounded-full bg-white/95 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-ink mb-4">
-          <span className="h-1.5 w-1.5 rounded-full bg-primary" /> {tag}
-        </span>
-        <h3 className="font-heading text-2xl sm:text-3xl font-extrabold text-white">{title}</h3>
-        <p className="mt-2 text-sm text-white/85 max-w-md leading-relaxed">{desc}</p>
-        <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-white">
-          Explore <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-primary text-white transition-transform group-hover:translate-x-1"><ArrowRight size={15} /></span>
-        </span>
-      </div>
-    </Link>
   );
 }
 
