@@ -29,7 +29,7 @@ export default function Home({ settings }) {
   return (
     <div>
       {/* Hero */}
-      <section className="bg-white relative overflow-hidden">
+      <section className="site-hero bg-white relative overflow-hidden">
         <div className="absolute top-0 right-0 w-1/2 h-full bg-primary-light/40 hidden lg:block" style={{ clipPath: 'polygon(12% 0, 100% 0, 100% 100%, 0% 100%)' }} />
         <div className="container-wrap relative py-16 sm:py-20 lg:py-24 grid lg:grid-cols-2 gap-12 items-center">
           <div className="max-w-xl">

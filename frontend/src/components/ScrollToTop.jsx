@@ -1,17 +1,28 @@
-import { useEffect } from 'react';
+import { useLayoutEffect } from 'react';
 import { useLocation } from 'react-router-dom';
+
+if ('scrollRestoration' in window.history) {
+  window.history.scrollRestoration = 'manual';
+}
 
 export default function ScrollToTop() {
   const { pathname, hash } = useLocation();
-  useEffect(() => {
+
+  useLayoutEffect(() => {
     if (hash) {
-      setTimeout(() => {
+      const timeout = setTimeout(() => {
         const el = document.querySelector(hash);
         if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }, 100);
-    } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return () => clearTimeout(timeout);
     }
+
+    const root = document.documentElement;
+    const previousBehavior = root.style.scrollBehavior;
+    root.style.scrollBehavior = 'auto';
+    window.scrollTo(0, 0);
+    root.style.scrollBehavior = previousBehavior;
   }, [pathname, hash]);
+
   return null;
 }
