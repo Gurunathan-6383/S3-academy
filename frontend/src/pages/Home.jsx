@@ -39,7 +39,7 @@ export default function Home({ settings }) {
         <div className="absolute top-0 right-0 w-1/2 h-full bg-primary-light/40 hidden lg:block" style={{ clipPath: 'polygon(12% 0, 100% 0, 100% 100%, 0% 100%)' }} />
         <div className="container-wrap relative py-16 sm:py-20 lg:py-24 grid lg:grid-cols-2 gap-12 items-center">
           <div className="max-w-xl">
-            <p className="section-label mb-5">Engineering &amp; Arts &amp; Science Training</p>
+            <p className="section-label mb-5">Engineering and Arts &amp; Science Training</p>
             <h1 className="font-heading text-4xl sm:text-5xl lg:text-[56px] font-extrabold leading-[1.1] text-ink">
               {settings?.hero_title ? (
                 <span>{settings.hero_title}</span>

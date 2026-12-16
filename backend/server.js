@@ -325,45 +325,33 @@ async function initDatabase() {
         INDEX idx_enquiry_mode (training_mode)
       );
     `);
-
-    // Safe migrations for existing student enquiries
     await safeAlter(
       'ALTER TABLE student_enquiries ADD COLUMN category_id INT NULL'
     );
-
     await safeAlter(
       'ALTER TABLE student_enquiries ADD COLUMN category_name VARCHAR(100) NULL'
     );
-
     await safeAlter(
       'ALTER TABLE student_enquiries ADD COLUMN department_id INT NULL'
     );
-
     await safeAlter(
       'ALTER TABLE student_enquiries ADD COLUMN department_name VARCHAR(150) NULL'
     );
-
     await safeAlter(
       "ALTER TABLE student_enquiries ADD COLUMN preferred_duration_type ENUM('weeks','months') NULL"
     );
-
     await safeAlter(
       'ALTER TABLE student_enquiries ADD COLUMN preferred_duration_value INT NULL'
     );
-
     await safeAlter(
       'ALTER TABLE student_enquiries ADD COLUMN is_read TINYINT(1) NOT NULL DEFAULT 0'
     );
-
-    // Migrate legacy enquiries
     const [legacy] = await conn.query(
       'SELECT COUNT(*) AS c FROM enquiries'
     );
-
     const [modern] = await conn.query(
       'SELECT COUNT(*) AS c FROM student_enquiries'
     );
-
     if (
       Number(legacy[0]?.c || 0) > 0 &&
       Number(modern[0]?.c || 0) === 0
@@ -371,16 +359,13 @@ async function initDatabase() {
       const [oldRows] = await conn.query(
         'SELECT * FROM enquiries ORDER BY id ASC'
       );
-
       for (const r of oldRows) {
         const ref = `S3-LEGACY-${String(r.id).padStart(4, '0')}`;
-
         const statusMap = {
           new: 'New',
           contacted: 'Contacted',
           closed: 'Closed',
         };
-
         await conn.query(
           `INSERT IGNORE INTO student_enquiries
             (
@@ -423,11 +408,8 @@ async function initDatabase() {
           ]
         );
       }
-
       console.log(`Migrated ${oldRows.length} legacy enquiries.`);
     }
-
-    // Seed admin
     const adminUser = process.env.ADMIN_USERNAME || 'admin';
     const adminPass = process.env.ADMIN_PASSWORD || 'admin123';
 
