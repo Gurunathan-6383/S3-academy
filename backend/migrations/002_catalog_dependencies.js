@@ -1,4 +1,5 @@
-// Run manually with: node backend/migrations/002_catalog_dependencies.js
+// Run manually/explicitly with: node backend/migrations/002_catalog_dependencies.js
+// Safe bootstrap only: seeds default catalogue when the DB is empty. Never overwrites admin-managed data.
 require('dotenv').config({ path: require('path').join(__dirname, '..', '.env') });
 const mysql = require('mysql2/promise');
 const { ensureCatalog } = require('../catalogSeed');
@@ -12,8 +13,12 @@ const { ensureCatalog } = require('../catalogSeed');
     database: process.env.DB_NAME || 's3_academy',
   });
   try {
-    await ensureCatalog(conn);
-    console.log('Catalog relationship migration completed. Existing records were preserved.');
+    const result = await ensureCatalog(conn);
+    if (result && result.seeded) {
+      console.log('Catalogue bootstrap completed (fresh database).');
+    } else {
+      console.log('Catalogue bootstrap skipped: existing data preserved.');
+    }
   } finally {
     await conn.end();
   }

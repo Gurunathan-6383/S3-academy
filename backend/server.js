@@ -447,10 +447,11 @@ async function initDatabase() {
       );
     }
 
-    // Seed departments and courses
-    await ensureCatalog(conn);
-
-    console.log('Catalogue departments and courses ready.');
+    // Seed default catalogue only for a fresh/empty database (never overwrite admin-managed data).
+    const catalogResult = await ensureCatalog(conn);
+    if (catalogResult && catalogResult.seeded) {
+      console.log('Seeded default catalogue (fresh database).');
+    }
 
     // Seed programs
     const [progRows] = await conn.query(

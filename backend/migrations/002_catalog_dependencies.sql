@@ -1,6 +1,6 @@
 -- Catalogue relationship migration (idempotent, non-destructive)
 -- Preferred command: node backend/migrations/002_catalog_dependencies.js
--- The Node script applies the same changes portably and seeds only missing rows.
+-- Adds missing columns/categories only. Does NOT seed/restore catalogue rows and does NOT force is_active.
 
 CREATE TABLE IF NOT EXISTS categories (
   id INT AUTO_INCREMENT PRIMARY KEY,
@@ -18,10 +18,8 @@ ALTER TABLE departments ADD COLUMN category_id INT NULL;
 ALTER TABLE departments ADD COLUMN is_active TINYINT(1) NOT NULL DEFAULT 1;
 ALTER TABLE courses ADD COLUMN is_active TINYINT(1) NOT NULL DEFAULT 1;
 
+-- Safe relationship backfill only where category_id is missing (does not override admin-managed values).
 UPDATE departments d
 JOIN categories c ON c.`key` = d.category
 SET d.category_id = c.id
 WHERE d.category_id IS NULL OR d.category_id = 0;
-
-UPDATE departments SET is_active = 1 WHERE is_active IS NULL;
-UPDATE courses SET is_active = 1 WHERE is_active IS NULL;
