@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Mail, Phone, MapPin, Clock, MessageCircle, ArrowRight } from 'lucide-react';
 import PageBanner from '../components/PageBanner';
+import Reveal from '../components/Reveal';
 
 export default function Contact({ settings }) {
   const phone = settings?.phone || '';
@@ -22,7 +23,7 @@ export default function Contact({ settings }) {
 
       <section className="py-16 bg-white">
         <div className="container-wrap grid lg:grid-cols-5 gap-10 items-start">
-          <div className="lg:col-span-2 space-y-6">
+          <Reveal className="lg:col-span-2 space-y-6">
             <div>
               <p className="section-label mb-4">Contact Information</p>
               <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-ink">Let's start your <span className="text-primary">learning journey.</span></h2>
@@ -36,9 +37,9 @@ export default function Contact({ settings }) {
               {email && <InfoCard icon={Mail} title="Email Us" value={email} href={`mailto:${email}`} />}
               <InfoCard icon={Clock} title="Working Hours" value={hours} />
             </div>
-          </div>
+          </Reveal>
 
-          <div className="lg:col-span-3">
+          <Reveal className="lg:col-span-3 space-y-6" delay={120}>
             <div className="bg-white rounded-2xl border border-line p-6 sm:p-8 shadow-[0_10px_40px_rgba(23,23,23,0.04)]">
               <p className="section-label mb-4">Student Enquiry</p>
               <h3 className="font-heading text-2xl font-bold text-ink">Tell us what you'd like to learn</h3>
@@ -48,23 +49,34 @@ export default function Contact({ settings }) {
               <Link to="/enquiry" className="btn-primary mt-6">Open Enquiry Form <ArrowRight size={16} /></Link>
               <p className="mt-4 text-xs text-muted">This is an enquiry only, not an enrollment confirmation.</p>
             </div>
-          </div>
+
+            <div className="overflow-hidden rounded-2xl border border-line bg-[#F7F3EF] shadow-[0_10px_40px_rgba(23,23,23,0.04)]">
+              <img
+                src="https://images.pexels.com/photos/18870255/pexels-photo-18870255/free-photo-of-teacher-teaching-mathematics-in-a-classroom.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&fit=crop"
+                alt="Indian male trainer teaching in a classroom using a whiteboard"
+                className="w-full aspect-[16/9] object-cover object-center"
+                loading="lazy"
+              />
+            </div>
+          </Reveal>
         </div>
       </section>
 
       <section className="pb-16 bg-white">
         <div className="container-wrap">
-          <div className="rounded-2xl overflow-hidden border border-line h-[360px] sm:h-[420px] bg-[#F7F3EF]">
-            <iframe
-              title="S3 Academy Location"
-              src={mapSrc}
-              width="100%"
-              height="100%"
-              style={{ border: 0 }}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
-          </div>
+          <Reveal>
+            <div className="rounded-2xl overflow-hidden border border-line h-[360px] sm:h-[420px] bg-[#F7F3EF]">
+              <iframe
+                title="S3 Academy Location"
+                src={mapSrc}
+                width="100%"
+                height="100%"
+                style={{ border: 0 }}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+            </div>
+          </Reveal>
         </div>
       </section>
     </div>

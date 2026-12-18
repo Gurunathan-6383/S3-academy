@@ -77,13 +77,13 @@ export default function Navbar({ settings }) {
                 to={l.to}
                 end={l.to === '/'}
                 className={({ isActive }) =>
-                  `relative py-2 text-[15px] font-medium transition-colors ${isActive ? 'text-primary' : 'text-ink hover:text-primary'}`
+                  `nav-link relative py-2 text-[15px] font-medium transition-colors duration-200 ${isActive ? 'text-primary' : 'text-ink hover:text-primary'}`
                 }
               >
                 {({ isActive }) => (
                   <>
                     {l.label}
-                    <span className={`absolute left-0 -bottom-[29px] h-[3px] rounded-full bg-primary transition-all duration-200 ${isActive ? 'w-full' : 'w-0'}`} />
+                    <span className={`nav-underline ${isActive ? 'is-active' : ''}`} />
                   </>
                 )}
               </NavLink>

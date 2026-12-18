@@ -420,7 +420,7 @@ async function initDatabase() {
 
     if (admins.length === 0) {
 
-      
+
       const hash = await bcrypt.hash(adminPass, 10);
 
       await conn.query(
@@ -430,8 +430,6 @@ async function initDatabase() {
 
       console.log(`Seeded admin user: ${adminUser}`);
     }
-
-    // Seed settings
     const defaultSettings = {
       address: 'No.109, Vakkil New Street, Opposite Simmakkal Bus Stop, 2nd Floor (North Marret Street), Madurai - 625001.',
       working_hours: 'Monday - Saturday: 9:00 AM - 7:00 PM',
@@ -441,15 +439,12 @@ async function initDatabase() {
       hero_title: 'Build Your Skills. Shape Your Future.',
       hero_subtitle: 'Practical training and skill development programs for Engineering and Arts & Science students.',
     };
-
     for (const [key, value] of Object.entries(defaultSettings)) {
       await conn.query(
         'INSERT IGNORE INTO settings (`key`, `value`) VALUES (?, ?)',
         [key, value]
       );
     }
-
-    // Seed default catalogue only for a fresh/empty database (never overwrite admin-managed data).
     const catalogResult = await ensureCatalog(conn);
     if (catalogResult && catalogResult.seeded) {
       console.log('Seeded default catalogue (fresh database).');
@@ -457,12 +452,9 @@ async function initDatabase() {
     if (catalogResult && catalogResult.managementCoursesAdded) {
       console.log(`Added ${catalogResult.managementCoursesAdded} missing Management course(s).`);
     }
-
-    // Seed programs
     const [progRows] = await conn.query(
       'SELECT COUNT(*) AS c FROM programs'
     );
-
     if (Number(progRows[0].c) === 0) {
       const programs = [
         [
@@ -506,22 +498,17 @@ async function initDatabase() {
           8,
         ],
       ];
-
       for (const program of programs) {
         await conn.query(
           'INSERT INTO programs (name, description, display_order) VALUES (?, ?, ?)',
           program
         );
       }
-
       console.log('Seeded training programs.');
     }
-
-    // Seed testimonials
     const [testRows] = await conn.query(
       'SELECT COUNT(*) AS c FROM testimonials'
     );
-
     if (Number(testRows[0].c) === 0) {
       const tests = [
         [
@@ -533,34 +520,30 @@ async function initDatabase() {
         [
           'Karthik R.',
           'Full Stack Development',
+          
           'Good teaching and clear explanations. The project sessions helped me understand how real applications work.',
           5,
         ],
         [
-          'Divya M.',
+          'Raji T.',
           'AutoCAD',
           'The trainer explained every concept patiently. The hands-on practice made learning much easier.',
           5,
         ],
       ];
-
       for (const test of tests) {
         await conn.query(
           'INSERT INTO testimonials (name, course, message, rating) VALUES (?, ?, ?, ?)',
           test
         );
       }
-
       console.log('Seeded testimonials.');
     }
-
     console.log('Database initialization completed successfully.');
   } finally {
     await conn.end();
   }
 }
-
-// Start server only after database initialization
 initDatabase()
   .then(() => {
     app.listen(PORT, () => {
@@ -570,7 +553,6 @@ initDatabase()
   .catch((err) => {
     console.error('Database initialization failed:', err.message);
     console.error(err.stack);
-
     app.listen(PORT, () => {
       console.log(
         `S3 Academy API running on port ${PORT} (DB not connected)`

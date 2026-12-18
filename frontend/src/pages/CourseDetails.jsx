@@ -3,6 +3,7 @@ import { useParams, Link } from 'react-router-dom';
 import { Clock, MapPin, BookOpen, CheckCircle2, ArrowLeft, Monitor, Building2, FileText, Users, Wrench, GraduationCap } from 'lucide-react';
 import api from '../api';
 import PageBanner from '../components/PageBanner';
+import Reveal from '../components/Reveal';
 import { getCourseContent } from '../data/courseContent';
 
 export default function CourseDetails() {
@@ -82,7 +83,7 @@ export default function CourseDetails() {
       />
 
       <section className="py-14 sm:py-16 bg-white">
-        <div className="container-wrap max-w-4xl">
+        <Reveal className="container-wrap max-w-4xl">
           <div className="flex flex-wrap gap-3">
             <MetaPill icon={Building2} label={`Department: ${course.department_name || categoryName}`} />
             {course.duration && <MetaPill icon={Clock} label={`Actual Duration: ${course.duration}`} />}
@@ -178,12 +179,12 @@ export default function CourseDetails() {
           </div>
 
           <div className="mt-10 pt-8 border-t border-line flex items-center justify-between gap-4 flex-wrap">
-            <Link to={backTo} className="inline-flex items-center gap-2 text-sm font-semibold text-muted hover:text-primary transition-colors">
-              <ArrowLeft size={16} /> Back to {categoryName}
+            <Link to={backTo} className="inline-flex items-center gap-2 text-sm font-semibold text-muted hover:text-primary transition-colors group/link">
+              <ArrowLeft size={16} className="transition-transform duration-200 group-hover/link:-translate-x-1" /> Back to {categoryName}
             </Link>
             <Link to={enquiryTo} className="btn-primary">Enquire Now</Link>
           </div>
-        </div>
+        </Reveal>
       </section>
     </div>
   );

@@ -1,20 +1,13 @@
-// Shared catalogue seed data used by both first-run setup and the safe migration.
-// This is the source of truth for department/course relationships. It never deletes existing records.
-
 const CATEGORIES = [
   { id: 1, key: 'engineering', name: 'Engineering' },
   { id: 2, key: 'arts-science', name: 'Arts & Science' },
 ];
-
 const DEPARTMENTS = [
-  // Engineering
   { name: 'CSE / IT', category: 'engineering', description: 'Programming, software development and modern computing technologies.', display_order: 1 },
   { name: 'EEE', category: 'engineering', description: 'Electrical and electronics engineering concepts with practical training.', display_order: 2 },
   { name: 'ECE', category: 'engineering', description: 'Electronics, communication and embedded system technologies.', display_order: 3 },
   { name: 'CIVIL', category: 'engineering', description: 'Design, planning and structural engineering skills.', display_order: 4 },
   { name: 'MECH', category: 'engineering', description: 'Mechanical design and industry-relevant engineering tools.', display_order: 5 },
-
-  // Arts & Science
   { name: 'B.Sc Computer Science', category: 'arts-science', description: 'Practical programming and computing skills for B.Sc Computer Science students.', display_order: 1 },
   { name: 'BCA', category: 'arts-science', description: 'Practical computing and application development skills for BCA students.', display_order: 2 },
   { name: 'B.Com', category: 'arts-science', description: 'Commerce, accounting and business application skills for B.Com students.', display_order: 3 },
@@ -26,9 +19,7 @@ const DEPARTMENTS = [
   { name: 'B.Sc Chemistry', category: 'arts-science', description: 'Practical chemistry learning support and applied skills.', display_order: 9 },
   { name: 'BA English', category: 'arts-science', description: 'Communication, language and computer skills for BA English students.', display_order: 10 },
 ];
-
 const COURSES = [
-  // CSE / IT
   { name: 'C Programming', department: 'CSE / IT', category: 'engineering', duration: '4 Weeks', mode: 'Offline / Online', featured: 1, short_description: 'Build a strong foundation in programming with C.', description: 'Learn the fundamentals of programming using C.', what_you_learn: 'C syntax and program structure\nVariables, loops and functions\nArrays, strings and pointers\nProblem-solving with C' },
   { name: 'C++', department: 'CSE / IT', category: 'engineering', duration: '4 Weeks', mode: 'Offline / Online', featured: 0, short_description: 'Learn object-oriented programming with C++.', description: 'Understand object-oriented programming concepts using C++.', what_you_learn: 'OOP concepts\nClasses and objects\nInheritance and polymorphism\nHands-on coding practice' },
   { name: 'Java', department: 'CSE / IT', category: 'engineering', duration: '6 Weeks', mode: 'Offline / Online', featured: 1, short_description: 'Master core Java and object-oriented programming.', description: 'A practical Java course covering core concepts, OOP, collections and application building basics.', what_you_learn: 'Core Java fundamentals\nObject-oriented programming\nCollections and exception handling\nBuilding simple applications' },
@@ -39,34 +30,24 @@ const COURSES = [
   { name: 'Artificial Intelligence', department: 'CSE / IT', category: 'engineering', duration: '8 Weeks', mode: 'Offline / Online', featured: 0, short_description: 'Understand the fundamentals of AI with practical examples.', description: 'An introductory course to artificial intelligence concepts, tools and real-world applications.', what_you_learn: 'AI fundamentals\nSearch and problem solving basics\nIntro to intelligent systems\nPractical AI examples' },
   { name: 'Machine Learning', department: 'CSE / IT', category: 'engineering', duration: '8 Weeks', mode: 'Offline / Online', featured: 1, short_description: 'Learn machine learning concepts through hands-on practice.', description: 'Explore machine learning basics, algorithms and practical model building with Python.', what_you_learn: 'ML concepts and workflow\nSupervised learning basics\nModel evaluation\nHands-on mini projects' },
   { name: 'Data Science', department: 'CSE / IT', category: 'engineering', duration: '10 Weeks', mode: 'Offline / Online', featured: 0, short_description: 'Work with data to discover insights and build skills.', description: 'Learn the basics of data analysis, visualization and introductory machine learning concepts.', what_you_learn: 'Data analysis basics\nWorking with Python libraries\nData visualization\nIntro to predictive models' },
-
-  // EEE
   { name: 'Electrical Machines', department: 'EEE', category: 'engineering', duration: '6 Weeks', mode: 'Offline', featured: 0, short_description: 'Understand the working and applications of electrical machines.', description: 'Practical learning on electrical machines, their operation and real-world applications.', what_you_learn: 'Machine fundamentals\nOperation and characteristics\nPractical applications\nProblem solving' },
   { name: 'Power Systems', department: 'EEE', category: 'engineering', duration: '6 Weeks', mode: 'Offline', featured: 0, short_description: 'Learn the basics of power generation, transmission and distribution.', description: 'A practical course covering the core concepts of electrical power systems.', what_you_learn: 'Power generation basics\nTransmission and distribution\nSystem analysis fundamentals\nPractical examples' },
   { name: 'Power Electronics', department: 'EEE', category: 'engineering', duration: '6 Weeks', mode: 'Offline', featured: 0, short_description: 'Explore power electronic devices and converters.', description: 'Learn about power semiconductor devices, converters and their applications.', what_you_learn: 'Power devices\nConverters and inverters\nControl basics\nApplications' },
   { name: 'Electrical Design', department: 'EEE', category: 'engineering', duration: '6 Weeks', mode: 'Offline', featured: 0, short_description: 'Learn practical electrical design concepts and tools.', description: 'Build skills in electrical design with practical exercises.', what_you_learn: 'Design fundamentals\nCircuit design practice\nStandards overview\nPractical design tasks' },
-
-  // ECE
   { name: 'VLSI', department: 'ECE', category: 'engineering', duration: '8 Weeks', mode: 'Offline / Online', featured: 0, short_description: 'Introduction to VLSI design concepts and flow.', description: 'Learn the fundamentals of VLSI design, digital design basics and the VLSI flow.', what_you_learn: 'Digital design basics\nVLSI design flow\nHDL introduction\nPractical exercises' },
   { name: 'VLSI Design', department: 'ECE', category: 'engineering', duration: '8 Weeks', mode: 'Offline / Online', featured: 0, short_description: 'Practical VLSI design flow and digital design.', description: 'Learn VLSI design concepts with hands-on exercises.', what_you_learn: 'Digital design\nVLSI flow\nHDL basics\nPractical exercises' },
   { name: 'Embedded Systems', department: 'ECE', category: 'engineering', duration: '6 Weeks', mode: 'Offline / Online', featured: 0, short_description: 'Build embedded projects with microcontrollers.', description: 'Hands-on embedded systems training covering microcontrollers, sensors and real-time applications.', what_you_learn: 'Microcontroller programming\nSensor interfacing\nEmbedded C\nReal-time mini project' },
   { name: 'IoT', department: 'ECE', category: 'engineering', duration: '6 Weeks', mode: 'Offline / Online', featured: 1, short_description: 'Learn to build connected IoT applications.', description: 'Practical IoT training covering sensors, microcontrollers and cloud-connected projects.', what_you_learn: 'IoT fundamentals\nSensors and actuators\nConnectivity basics\nIoT mini project' },
   { name: 'Internet of Things', department: 'ECE', category: 'engineering', duration: '6 Weeks', mode: 'Offline / Online', featured: 0, short_description: 'Build connected IoT applications.', description: 'Learn IoT fundamentals with practical projects.', what_you_learn: 'IoT fundamentals\nSensors and actuators\nConnectivity basics\nIoT mini project' },
   { name: 'PCB Design', department: 'ECE', category: 'engineering', duration: '4 Weeks', mode: 'Offline', featured: 0, short_description: 'Design and understand printed circuit boards.', description: 'Learn PCB design concepts, schematic capture and layout basics.', what_you_learn: 'PCB basics\nSchematic design\nLayout fundamentals\nDesign practice' },
-
-  // CIVIL
   { name: 'AutoCAD (Civil)', department: 'CIVIL', category: 'engineering', duration: '6 Weeks', mode: 'Offline', featured: 0, short_description: 'Learn 2D drafting and design with AutoCAD.', description: 'Practical AutoCAD training for civil engineering drafting and planning.', what_you_learn: 'AutoCAD interface\n2D drafting\nDrawing standards\nCivil drafting practice' },
   { name: 'Revit Architecture', department: 'CIVIL', category: 'engineering', duration: '6 Weeks', mode: 'Offline', featured: 0, short_description: 'Create building designs using Revit.', description: 'Learn architectural modeling and documentation using Revit.', what_you_learn: 'Revit basics\nBuilding modeling\nDocumentation\nPractical project' },
   { name: 'STAAD Pro', department: 'CIVIL', category: 'engineering', duration: '6 Weeks', mode: 'Offline', featured: 0, short_description: 'Structural analysis and design with STAAD Pro.', description: 'Hands-on training in structural analysis and design using STAAD Pro.', what_you_learn: 'STAAD Pro basics\nStructural modeling\nAnalysis and design\nPractice problems' },
-
-  // MECH
   { name: 'AutoCAD', department: 'MECH', category: 'engineering', duration: '6 Weeks', mode: 'Offline', featured: 0, short_description: 'Mechanical drafting and design using AutoCAD.', description: 'Learn mechanical drafting and 2D design using AutoCAD.', what_you_learn: 'AutoCAD basics\nMechanical drafting\nDimensioning\nPractice drawings' },
   { name: 'AutoCAD (Mechanical)', department: 'MECH', category: 'engineering', duration: '6 Weeks', mode: 'Offline', featured: 0, short_description: 'Mechanical drafting and design using AutoCAD.', description: 'Learn mechanical drafting and 2D design using AutoCAD.', what_you_learn: 'AutoCAD basics\nMechanical drafting\nDimensioning\nPractice drawings' },
   { name: 'SolidWorks', department: 'MECH', category: 'engineering', duration: '6 Weeks', mode: 'Offline', featured: 0, short_description: '3D modeling and design with SolidWorks.', description: 'Hands-on SolidWorks training for 3D part modeling and assemblies.', what_you_learn: '3D part modeling\nAssemblies\nDrawings\nDesign practice' },
   { name: 'CATIA', department: 'MECH', category: 'engineering', duration: '6 Weeks', mode: 'Offline', featured: 0, short_description: 'Learn product design using CATIA.', description: 'Practical CATIA training for product design and modeling.', what_you_learn: 'CATIA interface\nPart design\nAssembly basics\nPractice models' },
   { name: 'ANSYS', department: 'MECH', category: 'engineering', duration: '6 Weeks', mode: 'Offline', featured: 0, short_description: 'Simulation and analysis with ANSYS.', description: 'Learn basic simulation and analysis using ANSYS.', what_you_learn: 'ANSYS basics\nPre-processing\nAnalysis\nResult interpretation' },
-
-  // Arts & Science departments
   { name: 'Programming with Python', department: 'B.Sc Computer Science', category: 'arts-science', duration: '6 Weeks', mode: 'Offline / Online', featured: 0, short_description: 'Python programming support for B.Sc Computer Science students.', description: 'Practical Python programming sessions for B.Sc Computer Science students.', what_you_learn: 'Python fundamentals\nData structures\nFile handling\nMini projects' },
   { name: 'Web Development Basics', department: 'BCA', category: 'arts-science', duration: '6 Weeks', mode: 'Offline / Online', featured: 0, short_description: 'Practical web development skills for BCA students.', description: 'Learn HTML, CSS, JavaScript and basic web application development.', what_you_learn: 'HTML and CSS\nJavaScript basics\nResponsive pages\nMini website project' },
   { name: 'Tally', department: 'B.Com', category: 'arts-science', duration: '4 Weeks', mode: 'Offline / Online', featured: 1, short_description: 'Learn Tally with practical accounting exercises.', description: 'Practical Tally training for commerce students.', what_you_learn: 'Tally interface\nLedger management\nAccounting entries\nReports' },
@@ -79,9 +60,6 @@ const COURSES = [
   { name: 'Chemistry Practical Support', department: 'B.Sc Chemistry', category: 'arts-science', duration: '4 Weeks', mode: 'Offline', featured: 0, short_description: 'Hands-on support for chemistry practicals.', description: 'Guided practical learning support for B.Sc Chemistry students.', what_you_learn: 'Lab techniques\nSafety\nObservations\nProject support' },
   { name: 'English Communication', department: 'BA English', category: 'arts-science', duration: '4 Weeks', mode: 'Offline / Online', featured: 0, short_description: 'Spoken and written English communication skills.', description: 'Communication and language skill development for BA English students.', what_you_learn: 'Spoken English\nWriting skills\nPresentation\nConversation practice' },
 ];
-
-// Legacy broad departments and their courses are retained for existing databases.
-// They are only inserted when missing; no existing row is deleted or renamed.
 const LEGACY_DEPARTMENTS = [
   { name: 'Computer Applications', category: 'arts-science', description: 'Build strong computing and application development skills.', display_order: 20 },
   { name: 'Commerce', category: 'arts-science', description: 'Commerce and accounting-focused skill development programs.', display_order: 21 },
@@ -89,7 +67,6 @@ const LEGACY_DEPARTMENTS = [
   { name: 'Science', category: 'arts-science', description: 'Strengthen core science knowledge with practical learning support.', display_order: 23 },
   { name: 'Arts', category: 'arts-science', description: 'Programs that support language and arts students.', display_order: 24 },
 ];
-
 const LEGACY_COURSES = [
   { name: 'B.Sc Computer Science', department: 'Computer Applications', category: 'arts-science', duration: 'Program Support', mode: 'Offline / Online', featured: 0, short_description: 'Skill support and practical training for B.Sc CS students.', description: 'Practical skill development support for B.Sc Computer Science students.', what_you_learn: 'Programming fundamentals\nPractical lab support\nProject guidance\nSkill development' },
   { name: 'BCA', department: 'Computer Applications', category: 'arts-science', duration: 'Program Support', mode: 'Offline / Online', featured: 0, short_description: 'Practical computing skills for BCA students.', description: 'Skill development and practical training support for BCA students.', what_you_learn: 'Programming basics\nWeb and software skills\nProject support\nCareer-ready skills' },
@@ -104,9 +81,6 @@ const LEGACY_COURSES = [
   { name: 'B.Sc Chemistry', department: 'Science', category: 'arts-science', duration: 'Program Support', mode: 'Offline / Online', featured: 0, short_description: 'Skill support for B.Sc Chemistry students.', description: 'Practical learning support for chemistry students.', what_you_learn: 'Core concepts support\nPractical skills\nLab-oriented learning\nProject guidance' },
   { name: 'BA English', department: 'Arts', category: 'arts-science', duration: 'Program Support', mode: 'Offline / Online', featured: 0, short_description: 'Communication and skill development for BA English.', description: 'Skill development support for BA English students.', what_you_learn: 'Communication skills\nPractical learning\nComputer basics\nConfidence building' },
 ];
-
-// New Arts & Science - Management courses. They are inserted only when missing,
-// so existing admin-managed courses are never changed.
 const MANAGEMENT_STATISTICAL_COURSES = [
   {
     name: 'Statistical Analysis',
@@ -217,10 +191,8 @@ const MANAGEMENT_STATISTICAL_COURSES = [
     ].join('\n'),
   },
 ];
-
 const ALL_DEPARTMENTS = [...DEPARTMENTS, ...LEGACY_DEPARTMENTS];
 const ALL_COURSES = [...COURSES, ...LEGACY_COURSES, ...MANAGEMENT_STATISTICAL_COURSES];
-
 module.exports = {
   CATEGORIES,
   DEPARTMENTS,

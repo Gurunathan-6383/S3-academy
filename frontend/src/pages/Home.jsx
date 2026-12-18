@@ -1,9 +1,13 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Wrench, Users, Target, Lightbulb, GraduationCap, CheckCircle2, Star, Quote } from 'lucide-react';
 import api from '../api';
+import Reveal from '../components/Reveal';
 
-const heroImg = 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1600&auto=format&fit=crop';
+// Poster fallback shown before the video loads. Main hero media is the local MP4 video below.
+// Video asset: Pexels 4974711 (olia danilevich) - "Two men typing on laptops" (royalty-free, Pexels License).
+const heroPoster = 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=1600&auto=format&fit=crop';
+const heroVideo = '/videos/hero-students.mp4';
 const whyFeatures = [
   { icon: Wrench, title: 'Practical Learning', desc: 'Hands-on sessions that help you understand concepts by actually doing them.' },
   { icon: Target, title: 'Industry-Oriented Training', desc: 'Curriculum designed around the skills that matter in real workplaces.' },
@@ -19,10 +23,47 @@ const fallbackTestimonials = [
 
 export default function Home({ settings }) {
   const [testimonials, setTestimonials] = useState([]);
+  const [videoReady, setVideoReady] = useState(false);
+  const [videoFailed, setVideoFailed] = useState(false);
+  const [reduceMotion, setReduceMotion] = useState(false);
+  const videoRef = useRef(null);
 
   useEffect(() => {
     api.get('/testimonials').then((r) => setTestimonials(r.data || [])).catch(() => {});
   }, []);
+
+  useEffect(() => {
+    const media = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const sync = () => {
+      const reduced = media.matches;
+      setReduceMotion(reduced);
+      if (reduced && videoRef.current) {
+        videoRef.current.pause();
+        videoRef.current.removeAttribute('autoplay');
+      }
+    };
+    sync();
+    media.addEventListener?.('change', sync);
+    return () => media.removeEventListener?.('change', sync);
+  }, []);
+
+  useEffect(() => {
+    if (reduceMotion) return;
+    const v = videoRef.current;
+    if (!v) return;
+    // Ensure autoplay starts when the video source is ready.
+    const tryPlay = async () => {
+      try {
+        const p = v.play();
+        if (p && typeof p.then === 'function') await p;
+      } catch {
+        // Autoplay can be blocked in some contexts; poster remains visible.
+      }
+    };
+    if (v.readyState >= 2) tryPlay();
+    else v.addEventListener('loadeddata', tryPlay, { once: true });
+    return () => v.removeEventListener('loadeddata', tryPlay);
+  }, [reduceMotion]);
 
   const showTestimonials = testimonials.length > 0 ? testimonials : fallbackTestimonials;
 
@@ -31,9 +72,12 @@ export default function Home({ settings }) {
       {/* Hero */}
       <section className="site-hero bg-white relative overflow-hidden">
         <div className="absolute top-0 right-0 w-1/2 h-full bg-primary-light/40 hidden lg:block" style={{ clipPath: 'polygon(12% 0, 100% 0, 100% 100%, 0% 100%)' }} />
+        <div className="hero-float hero-float-a" aria-hidden="true" />
+        <div className="hero-float hero-float-b" aria-hidden="true" />
+        <div className="hero-float hero-float-c hidden sm:block" aria-hidden="true" />
         <div className="container-wrap relative py-16 sm:py-20 lg:py-24 grid lg:grid-cols-2 gap-12 items-center">
           <div className="max-w-xl">
-            <h1 className="font-heading text-4xl sm:text-5xl lg:text-[56px] font-extrabold leading-[1.1] text-ink">
+            <h1 className="hero-fade-up delay-1 font-heading text-4xl sm:text-5xl lg:text-[56px] font-extrabold leading-[1.1] text-ink">
               {settings?.hero_title ? (
                 <span>{settings.hero_title}</span>
               ) : (
@@ -44,10 +88,10 @@ export default function Home({ settings }) {
                 </>
               )}
             </h1>
-            <p className="mt-6 text-lg text-muted leading-relaxed max-w-lg">
+            <p className="hero-fade-up delay-2 mt-6 text-lg text-muted leading-relaxed max-w-lg">
               {settings?.hero_subtitle || 'Practical training and skill development programs for Engineering and Arts & Science students.'}
             </p>
-            <div className="mt-8 flex flex-wrap gap-4">
+            <div className="hero-fade-up delay-3 mt-8 flex flex-wrap gap-4">
               <Link to="/engineering" className="btn-primary">
                 Explore Courses <ArrowRight size={16} />
               </Link>
@@ -55,7 +99,7 @@ export default function Home({ settings }) {
                 Enquire Now
               </Link>
             </div>
-            <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3 text-sm text-muted">
+            <div className="hero-fade-up delay-4 mt-10 flex flex-wrap items-center gap-x-8 gap-y-3 text-sm text-muted">
               {['Practical Sessions', 'Expert Guidance', 'Project-Based Learning'].map((t) => (
                 <span key={t} className="inline-flex items-center gap-2">
                   <CheckCircle2 size={16} className="text-primary" /> {t}
@@ -63,11 +107,37 @@ export default function Home({ settings }) {
               ))}
             </div>
           </div>
-          <div className="relative">
+          <div className="relative hero-fade-up delay-2">
             <div className="absolute -top-4 -left-4 w-24 h-24 bg-primary/10 rounded-2xl hidden sm:block" />
             <div className="absolute -bottom-4 -right-4 w-32 h-32 bg-primary/10 rounded-2xl hidden sm:block" />
-            <div className="relative rounded-2xl overflow-hidden border border-line shadow-[0_20px_60px_rgba(23,23,23,0.08)]">
-              <img src={heroImg} alt="Students learning together at S3 Academy" className="w-full h-[340px] sm:h-[420px] lg:h-[480px] object-cover" />
+            <div className="relative rounded-2xl overflow-hidden border border-line shadow-[0_20px_60px_rgba(23,23,23,0.08)] bg-[#EDE7E1]">
+              {(reduceMotion || videoFailed) ? (
+                <img
+                  src={heroPoster}
+                  alt="Software training classroom at S3 Academy"
+                  className="w-full h-[340px] sm:h-[420px] lg:h-[480px] object-cover"
+                  loading="eager"
+                  fetchPriority="high"
+                />
+              ) : (
+                <video
+                  ref={videoRef}
+                  className={`hero-video w-full h-[340px] sm:h-[420px] lg:h-[480px] object-cover ${videoReady ? 'is-loaded' : ''}`}
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="auto"
+                  poster={heroPoster}
+                  aria-label="Software training classroom at S3 Academy"
+                  onLoadedData={() => setVideoReady(true)}
+                  onCanPlay={() => setVideoReady(true)}
+                  onPlaying={() => setVideoReady(true)}
+                  onError={() => { setVideoReady(false); setVideoFailed(true); }}
+                >
+                  <source src={heroVideo} type="video/mp4" />
+                </video>
+              )}
             </div>
             <div className="absolute -bottom-6 left-6 sm:left-10 bg-white rounded-xl border border-line shadow-lg px-5 py-4 flex items-center gap-4">
               <div className="h-12 w-12 rounded-full bg-primary-light flex items-center justify-center text-primary">
@@ -85,21 +155,23 @@ export default function Home({ settings }) {
       {/* Why Choose */}
       <section className="py-20 bg-white">
         <div className="container-wrap">
-          <div className="text-center max-w-2xl mx-auto">
+          <Reveal className="text-center max-w-2xl mx-auto">
             <h2 className="section-heading">Why Choose <span>S3 Academy?</span></h2>
             <p className="section-sub mx-auto">A supportive learning environment focused on practical skills and real growth.</p>
-          </div>
+          </Reveal>
           <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {whyFeatures.map((f) => {
+            {whyFeatures.map((f, i) => {
               const Icon = f.icon;
               return (
-                <div key={f.title} className="group rounded-xl border border-line bg-white p-7 hover:border-primary/30 hover:shadow-[0_12px_40px_rgba(244,123,32,0.06)] transition-all duration-200">
-                  <div className="h-12 w-12 rounded-xl bg-primary-light text-primary flex items-center justify-center mb-5 group-hover:bg-primary group-hover:text-white transition-colors duration-200">
-                    <Icon size={22} />
+                <Reveal key={f.title} delay={i * 100}>
+                  <div className="group rounded-xl border border-line bg-white p-7 h-full hover:border-primary/30 hover:shadow-[0_12px_40px_rgba(244,123,32,0.06)] hover:-translate-y-1 transition-all duration-300">
+                    <div className="h-12 w-12 rounded-xl bg-primary-light text-primary flex items-center justify-center mb-5 group-hover:bg-primary group-hover:text-white transition-colors duration-300">
+                      <Icon size={22} />
+                    </div>
+                    <h3 className="font-heading font-bold text-lg text-ink mb-2">{f.title}</h3>
+                    <p className="text-sm text-muted leading-relaxed">{f.desc}</p>
                   </div>
-                  <h3 className="font-heading font-bold text-lg text-ink mb-2">{f.title}</h3>
-                  <p className="text-sm text-muted leading-relaxed">{f.desc}</p>
-                </div>
+                </Reveal>
               );
             })}
           </div>
@@ -109,31 +181,33 @@ export default function Home({ settings }) {
       {/* Testimonials */}
       <section className="py-20 bg-primary-light/40 border-y border-[#F5EAE0]">
         <div className="container-wrap">
-          <div className="text-center max-w-2xl mx-auto">
+          <Reveal className="text-center max-w-2xl mx-auto">
             <p className="section-label mb-4 justify-center">Student Testimonials</p>
             <h2 className="section-heading">What Our <span>Students Say</span></h2>
             <p className="section-sub mx-auto">Real learning experiences from students who trained with us.</p>
-          </div>
+          </Reveal>
           <div className="mt-12 grid md:grid-cols-3 gap-6">
             {showTestimonials.slice(0, 3).map((t, i) => (
-              <div key={i} className="bg-white rounded-xl border border-line p-7 relative">
-                <Quote size={28} className="text-primary/20 absolute top-6 right-6" />
-                <div className="flex gap-1 mb-4">
-                  {Array.from({ length: t.rating || 5 }).map((_, j) => (
-                    <Star key={j} size={14} className="fill-primary text-primary" />
-                  ))}
-                </div>
-                <p className="text-sm text-muted leading-relaxed">"{t.message}"</p>
-                <div className="mt-6 flex items-center gap-3">
-                  <div className="h-10 w-10 rounded-full bg-primary-light text-primary flex items-center justify-center font-heading font-bold text-sm">
-                    {(t.name || 'S').charAt(0)}
+              <Reveal key={i} delay={i * 120}>
+                <div className="bg-white rounded-xl border border-line p-7 relative h-full hover:-translate-y-1 hover:shadow-[0_12px_36px_rgba(23,23,23,0.05)] transition-all duration-300">
+                  <Quote size={28} className="text-primary/20 absolute top-6 right-6" />
+                  <div className="flex gap-1 mb-4">
+                    {Array.from({ length: t.rating || 5 }).map((_, j) => (
+                      <Star key={j} size={14} className="fill-primary text-primary" />
+                    ))}
                   </div>
-                  <div>
-                    <p className="font-semibold text-sm text-ink">{t.name}</p>
-                    <p className="text-xs text-muted">{t.course || 'Student'}</p>
+                  <p className="text-sm text-muted leading-relaxed">"{t.message}"</p>
+                  <div className="mt-6 flex items-center gap-3">
+                    <div className="h-10 w-10 rounded-full bg-primary-light text-primary flex items-center justify-center font-heading font-bold text-sm">
+                      {(t.name || 'S').charAt(0)}
+                    </div>
+                    <div>
+                      <p className="font-semibold text-sm text-ink">{t.name}</p>
+                      <p className="text-xs text-muted">{t.course || 'Student'}</p>
+                    </div>
                   </div>
                 </div>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -142,7 +216,7 @@ export default function Home({ settings }) {
       {/* Contact / Enquiry */}
       <section className="py-20 bg-white" id="enquire">
         <div className="container-wrap grid lg:grid-cols-2 gap-12 items-start">
-          <div>
+          <Reveal>
             <p className="section-label mb-4">Get In Touch</p>
             <h2 className="section-heading">Have a Question? <span>Let's Talk.</span></h2>
             <p className="section-sub">Share your details and the course you're interested in. We'll help you choose the right training path.</p>
@@ -155,18 +229,29 @@ export default function Home({ settings }) {
               <p className="font-heading font-bold text-ink">Ready to start learning?</p>
               <p className="text-sm text-muted mt-1">Explore our training and find the course that fits your goals.</p>
               <div className="mt-4 flex flex-wrap gap-3">
-                <Link to="/engineering" className="text-sm font-semibold text-primary inline-flex items-center gap-1">Engineering <ArrowRight size={14} /></Link>
+                <Link to="/engineering" className="text-sm font-semibold text-primary inline-flex items-center gap-1 group/link">Engineering <ArrowRight size={14} className="transition-transform duration-200 group-hover/link:translate-x-1" /></Link>
                 <span className="text-line">|</span>
-                <Link to="/arts-science" className="text-sm font-semibold text-primary inline-flex items-center gap-1">Arts &amp; Science <ArrowRight size={14} /></Link>
+                <Link to="/arts-science" className="text-sm font-semibold text-primary inline-flex items-center gap-1 group/link">Arts &amp; Science <ArrowRight size={14} className="transition-transform duration-200 group-hover/link:translate-x-1" /></Link>
               </div>
             </div>
-          </div>
-          <div className="bg-white rounded-2xl border border-line p-6 sm:p-8 shadow-[0_10px_40px_rgba(23,23,23,0.04)]">
-            <p className="section-label mb-4">Student Enquiry</p>
-            <h3 className="font-heading text-xl font-bold text-ink mb-2">Ready to enquire?</h3>
-            <p className="text-sm text-muted mb-6">Open the enquiry form to select your course and share your details.</p>
-            <Link to="/enquiry" className="btn-primary">Open Enquiry Form <ArrowRight size={16} /></Link>
-          </div>
+          </Reveal>
+          <Reveal delay={120} className="space-y-6">
+            <div className="bg-white rounded-2xl border border-line p-6 sm:p-8 shadow-[0_10px_40px_rgba(23,23,23,0.04)]">
+              <p className="section-label mb-4">Student Enquiry</p>
+              <h3 className="font-heading text-xl font-bold text-ink mb-2">Ready to enquire?</h3>
+              <p className="text-sm text-muted mb-6">Open the enquiry form to select your course and share your details.</p>
+              <Link to="/enquiry" className="btn-primary">Open Enquiry Form <ArrowRight size={16} /></Link>
+            </div>
+
+            <div className="overflow-hidden rounded-2xl border border-line bg-[#F7F3EF] shadow-[0_10px_40px_rgba(23,23,23,0.04)]">
+              <img
+                src="https://images.pexels.com/photos/18870255/pexels-photo-18870255/free-photo-of-teacher-teaching-mathematics-in-a-classroom.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&fit=crop"
+                alt="Indian male trainer teaching in a classroom using a whiteboard"
+                className="w-full aspect-[16/9] object-cover object-center"
+                loading="lazy"
+              />
+            </div>
+          </Reveal>
         </div>
       </section>
     </div>
