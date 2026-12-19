@@ -1,16 +1,21 @@
-import { NavLink, Outlet, useNavigate } from 'react-router-dom';
-import { LayoutDashboard, Building2, BookOpen, Presentation, MessageSquare, Star, Settings, LogOut, Menu, X, ExternalLink } from 'lucide-react';
 import { useState, useEffect } from 'react';
+import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { LayoutDashboard, BookOpen, Presentation, MessageSquare, Star, Settings, LogOut, Menu, X, ExternalLink, Image as ImageIcon, Video, Users, Images, Newspaper, Briefcase, GraduationCap } from 'lucide-react';
 import api from '../../api';
 
 const nav = [
   { to: '/admin', label: 'Dashboard', icon: LayoutDashboard, end: true },
-  { to: '/admin/departments', label: 'Departments', icon: Building2 },
-  { to: '/admin/courses', label: 'Courses', icon: BookOpen },
-  { to: '/admin/programs', label: 'Training Programs', icon: Presentation },
-  { to: '/admin/enquiries', label: 'Enquiries', icon: MessageSquare, key: 'enquiries' },
+  { to: '/admin/banners', label: 'Banner Management', icon: ImageIcon },
+  { to: '/admin/courses', label: 'Course Management', icon: BookOpen },
+  { to: '/admin/webinars', label: 'Webinar Management', icon: Video },
+  { to: '/admin/webinar-applications', label: 'Webinar Applications', icon: Users },
+  { to: '/admin/placements', label: 'Placement Content', icon: Briefcase },
+  { to: '/admin/placed-students', label: 'Placed Students', icon: GraduationCap },
+  { to: '/admin/gallery', label: 'Gallery Management', icon: Images },
   { to: '/admin/testimonials', label: 'Testimonials', icon: Star },
-  { to: '/admin/settings', label: 'Settings', icon: Settings },
+  { to: '/admin/blogs', label: 'Blog Management', icon: Newspaper },
+  { to: '/admin/enquiries', label: 'Student Enquiries', icon: MessageSquare, key: 'enquiries' },
+  { to: '/admin/settings', label: 'Website Settings', icon: Settings },
 ];
 
 export default function AdminLayout({ onSettingsChange }) {
@@ -28,7 +33,7 @@ export default function AdminLayout({ onSettingsChange }) {
       } catch {}
     };
     fetchCount();
-    const t = setInterval(fetchCount, 15000); // polling
+    const t = setInterval(fetchCount, 15000);
     return () => { alive = false; clearInterval(t); };
   }, []);
 
@@ -40,14 +45,11 @@ export default function AdminLayout({ onSettingsChange }) {
 
   const Sidebar = () => (
     <div className="flex flex-col h-full">
-      <div className="px-6 py-6 border-b border-line">
-        <div className="flex items-center gap-3">
-          <div className="h-10 w-10 rounded-lg bg-primary text-white font-heading font-extrabold flex items-center justify-center">S3</div>
-          <div className="leading-none">
-            <div className="font-heading font-extrabold text-lg text-ink">S3 <span className="text-primary">ACADEMY</span></div>
-            <div className="text-[10px] tracking-[0.2em] uppercase text-muted mt-1">Admin Panel</div>
-          </div>
-        </div>
+      <div className="px-5 py-5 border-b border-line">
+        <Link to="/" className="block">
+          <img src="/images/s3-academy-logo-hd.png" alt="S3 Academy - IT Training & Placement" className="h-[88px] w-auto max-w-[280px] object-contain" />
+        </Link>
+        <div className="text-[10px] tracking-[0.2em] uppercase text-muted mt-2 font-semibold">Admin Panel</div>
       </div>
 
       <nav className="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
@@ -90,22 +92,20 @@ export default function AdminLayout({ onSettingsChange }) {
 
   return (
     <div className="min-h-screen bg-[#FAFAF8] text-ink">
-      {/* Mobile top bar */}
-      <div className="lg:hidden sticky top-0 z-40 bg-white border-b border-line px-4 h-16 flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <div className="h-9 w-9 rounded-lg bg-primary text-white font-heading font-extrabold text-sm flex items-center justify-center">S3</div>
-          <span className="font-heading font-bold text-ink">Admin Panel</span>
+      <div className="lg:hidden sticky top-0 z-40 bg-white border-b border-line px-4 min-h-[64px] py-2 flex items-center justify-between gap-3">
+        <div className="flex items-center gap-3 min-w-0">
+          <img src="/images/s3-academy-logo-hd.png" alt="S3 Academy" className="h-[58px] sm:h-[68px] w-auto max-w-[250px] sm:max-w-[320px] object-contain" />
+          <span className="hidden sm:inline font-heading font-bold text-ink text-sm whitespace-nowrap">Admin Panel</span>
         </div>
         <button onClick={() => setOpen((v) => !v)} className="h-10 w-10 inline-flex items-center justify-center rounded-md border border-line text-ink">
           {open ? <X size={20} /> : <Menu size={20} />}
         </button>
       </div>
 
-      {/* Mobile drawer */}
       {open && (
         <div className="lg:hidden fixed inset-0 z-30">
           <div className="absolute inset-0 bg-black/20" onClick={() => setOpen(false)} />
-          <div className="absolute top-16 left-0 bottom-0 w-72 bg-white border-r border-line">
+          <div className="absolute top-16 left-0 bottom-0 w-72 bg-white border-r border-line overflow-y-auto">
             <Sidebar />
           </div>
         </div>

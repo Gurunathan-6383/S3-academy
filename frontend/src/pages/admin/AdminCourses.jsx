@@ -4,9 +4,11 @@ import api, { getImageUrl } from '../../api';
 import { Modal } from './AdminDepartments';
 
 const empty = {
-  name: '', department_id: '', category: 'engineering', short_description: '', description: '',
-  what_you_learn: '', syllabus: '', topics: '', duration: '', mode: 'Offline / Online', image: '', featured: 0,
+  name: '', slug: '', department_id: '', category: 'engineering', short_description: '', description: '',
+  what_you_learn: '', syllabus: '', topics: '', duration: '', mode: 'Offline / Online', image: '', images: '', featured: 0,
   availability: 'Available', online_available: 1, offline_available: 1,
+  level: 'Basic to Advanced', technologies: '', projects: '', benefits: '',
+  certification: 'Course completion certificate', placement_support: 'Placement assistance and career guidance available.', faq: '',
 };
 
 export default function AdminCourses() {
@@ -20,7 +22,30 @@ export default function AdminCourses() {
   const [filter, setFilter] = useState('all');
 
   const load = () => {
-    api.get('/courses?include_unavailable=1').then((r) => setItems(r.data || [])).catch(() => {});
+    api.get('/courses?include_unavailable=1').then((r) => {
+      const approved = new Set([
+        'python programming – basic & advanced',
+        'python programming - basic & advanced',
+        'python with ai & machine learning',
+        'spss training',
+        'matlab training',
+        'full stack development',
+        'digital marketing',
+      ]);
+      const rows = (r.data || []).filter((c) => {
+        const name = String(c.name || '').toLowerCase().trim();
+        const slug = String(c.slug || '').toLowerCase().trim();
+        return approved.has(name) || [
+          'python-programming-basic-advanced',
+          'python-with-ai-machine-learning',
+          'spss-training',
+          'matlab-training',
+          'full-stack-development',
+          'digital-marketing',
+        ].includes(slug);
+      });
+      setItems(rows);
+    }).catch(() => {});
     api.get('/departments').then((r) => setDepartments(r.data || [])).catch(() => {});
   };
   useEffect(() => { load(); }, []);
@@ -28,21 +53,13 @@ export default function AdminCourses() {
   const openNew = () => { setForm(empty); setEditing(null); setShow(true); };
   const openEdit = (c) => {
     setForm({
-      name: c.name || '',
+      ...empty,
+      ...c,
       department_id: c.department_id || '',
-      category: c.category || 'engineering',
-      short_description: c.short_description || '',
-      description: c.description || '',
-      what_you_learn: c.what_you_learn || '',
-      syllabus: c.syllabus || '',
-      topics: c.topics || '',
-      duration: c.duration || '',
-      mode: c.mode || 'Offline / Online',
-      image: c.image || '',
       featured: c.featured ? 1 : 0,
-      availability: c.availability || 'Available',
       online_available: Number(c.online_available ?? 1),
       offline_available: Number(c.offline_available ?? 1),
+      is_active: Number(c.is_active ?? 1),
     });
     setEditing(c.id);
     setShow(true);
@@ -88,7 +105,7 @@ export default function AdminCourses() {
         <div>
           <p className="section-label mb-2">Manage</p>
           <h1 className="font-heading text-3xl font-extrabold text-ink">Courses</h1>
-          <p className="text-muted mt-2">Add and manage courses for all departments.</p>
+          <p className="text-muted mt-2">Add and manage course details, images, syllabus, FAQs, and availability.</p>
         </div>
         <button onClick={openNew} className="btn-primary self-start"><Plus size={16} /> Add Course</button>
       </div>
@@ -124,8 +141,8 @@ export default function AdminCourses() {
                         <p className="font-medium text-ink">{c.name}</p>
                         <p className="text-[11px] text-muted capitalize">
                           {c.category === 'arts-science' ? 'Arts & Science' : 'Engineering'}
-                          {c.featured ? ' · Featured' : ''}
-                          {String(c.availability).toLowerCase() === 'unavailable' ? ' · Unavailable' : ''}
+                          {c.featured ? ' • Featured' : ''}
+                          {String(c.availability).toLowerCase() === 'unavailable' ? ' • Unavailable' : ''}
                         </p>
                       </div>
                     </div>
@@ -150,87 +167,44 @@ export default function AdminCourses() {
         <Modal title={editing ? 'Edit Course' : 'Add Course'} onClose={() => setShow(false)} wide>
           <form onSubmit={save} className="space-y-4">
             <div className="grid sm:grid-cols-2 gap-4">
-              <div>
-                <label className="input-label">Course Name *</label>
-                <input className="input-field" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required />
-              </div>
-              <div>
-                <label className="input-label">Category *</label>
-                <select className="input-field" value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value, department_id: '' })}>
-                  <option value="engineering">Engineering</option>
-                  <option value="arts-science">Arts & Science</option>
-                </select>
-              </div>
-              <div>
-                <label className="input-label">Department *</label>
-                <select className="input-field" value={form.department_id} onChange={(e) => setForm({ ...form, department_id: e.target.value })} required>
-                  <option value="">Select department</option>
-                  {deptOptions.map((d) => <option key={d.id} value={d.id}>{d.name}</option>)}
-                </select>
-              </div>
-              <div>
-                <label className="input-label">Duration</label>
-                <input className="input-field" value={form.duration} onChange={(e) => setForm({ ...form, duration: e.target.value })} placeholder="e.g. 4 Weeks / 40 Hours" />
-              </div>
-              <div>
-                <label className="input-label">Training Mode</label>
-                <select className="input-field" value={form.mode} onChange={(e) => setForm({ ...form, mode: e.target.value })}>
-                  <option>Offline / Online</option>
-                  <option>Offline</option>
-                  <option>Online</option>
-                </select>
-              </div>
-              <div className="flex items-end">
-                <label className="inline-flex items-center gap-2 text-sm text-ink pb-3">
-                  <input type="checkbox" checked={!!form.featured} onChange={(e) => setForm({ ...form, featured: e.target.checked ? 1 : 0 })} className="h-4 w-4 accent-[#F47B20]" />
-                  Show as featured on home page
-                </label>
-              </div>
+              <div><label className="input-label">Course Name *</label><input className="input-field" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required /></div>
+              <div><label className="input-label">Slug (optional)</label><input className="input-field" value={form.slug || ''} onChange={(e) => setForm({ ...form, slug: e.target.value })} placeholder="auto-from-name" /></div>
+              <div><label className="input-label">Category *</label><select className="input-field" value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value, department_id: '' })}><option value="engineering">Engineering</option><option value="arts-science">Arts & Science</option></select></div>
+              <div><label className="input-label">Department *</label><select className="input-field" value={form.department_id} onChange={(e) => setForm({ ...form, department_id: e.target.value })} required><option value="">Select department</option>{deptOptions.map((d) => <option key={d.id} value={d.id}>{d.name}</option>)}</select></div>
+              <div><label className="input-label">Duration</label><input className="input-field" value={form.duration || ''} onChange={(e) => setForm({ ...form, duration: e.target.value })} placeholder="e.g. 8 Weeks / 40 Hours" /></div>
+              <div><label className="input-label">Level</label><input className="input-field" value={form.level || ''} onChange={(e) => setForm({ ...form, level: e.target.value })} placeholder="Basic / Advanced / Basic to Advanced" /></div>
+              <div><label className="input-label">Training Mode</label><select className="input-field" value={form.mode || 'Offline / Online'} onChange={(e) => setForm({ ...form, mode: e.target.value })}><option>Offline / Online</option><option>Offline</option><option>Online</option></select></div>
+              <div className="flex items-end"><label className="inline-flex items-center gap-2 text-sm text-ink pb-3"><input type="checkbox" checked={!!form.featured} onChange={(e) => setForm({ ...form, featured: e.target.checked ? 1 : 0 })} className="h-4 w-4 accent-[#F47B20]" />Show as featured on home page</label></div>
             </div>
 
-            <div>
-              <label className="input-label">Short Description</label>
-              <input className="input-field" value={form.short_description} onChange={(e) => setForm({ ...form, short_description: e.target.value })} placeholder="One-line summary" />
-            </div>
-            <div>
-              <label className="input-label">Full Description</label>
-              <textarea className="input-field resize-none" rows={4} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} placeholder="Course description" />
+            <div><label className="input-label">Short Description</label><input className="input-field" value={form.short_description || ''} onChange={(e) => setForm({ ...form, short_description: e.target.value })} placeholder="One-line summary" /></div>
+            <div><label className="input-label">Full Description</label><textarea className="input-field resize-none" rows={4} value={form.description || ''} onChange={(e) => setForm({ ...form, description: e.target.value })} placeholder="Course description" /></div>
+            <div className="grid sm:grid-cols-2 gap-4">
+              <div><label className="input-label">Topics Covered (one per line)</label><textarea className="input-field resize-none" rows={4} value={form.topics || ''} onChange={(e) => setForm({ ...form, topics: e.target.value })} /></div>
+              <div><label className="input-label">Technologies Covered (one per line)</label><textarea className="input-field resize-none" rows={4} value={form.technologies || ''} onChange={(e) => setForm({ ...form, technologies: e.target.value })} /></div>
             </div>
             <div className="grid sm:grid-cols-2 gap-4">
-              <div>
-                <label className="input-label">Topics Covered (one per line)</label>
-                <textarea className="input-field resize-none" rows={4} value={form.topics} onChange={(e) => setForm({ ...form, topics: e.target.value })} placeholder={"Introduction\nCore modules\nPractical exercises"} />
-              </div>
-              <div>
-                <label className="input-label">Course Syllabus (one per line)</label>
-                <textarea className="input-field resize-none" rows={4} value={form.syllabus} onChange={(e) => setForm({ ...form, syllabus: e.target.value })} placeholder={"Module 1: Basics\nModule 2: Practice\nModule 3: Project"} />
-              </div>
+              <div><label className="input-label">Course Syllabus (one per line)</label><textarea className="input-field resize-none" rows={5} value={form.syllabus || ''} onChange={(e) => setForm({ ...form, syllabus: e.target.value })} placeholder={"Module 1: Basics\nModule 2: Practice\nModule 3: Project"} /></div>
+              <div><label className="input-label">What Students Will Learn (one per line)</label><textarea className="input-field resize-none" rows={5} value={form.what_you_learn || ''} onChange={(e) => setForm({ ...form, what_you_learn: e.target.value })} /></div>
             </div>
-            <div>
-              <label className="input-label">What Students Will Learn (one per line)</label>
-              <textarea className="input-field resize-none" rows={4} value={form.what_you_learn} onChange={(e) => setForm({ ...form, what_you_learn: e.target.value })} placeholder={"Core concepts\nHands-on practice\nReal-world project"} />
+            <div className="grid sm:grid-cols-2 gap-4">
+              <div><label className="input-label">Projects / Practical Training (one per line)</label><textarea className="input-field resize-none" rows={4} value={form.projects || ''} onChange={(e) => setForm({ ...form, projects: e.target.value })} /></div>
+              <div><label className="input-label">Benefits (one per line)</label><textarea className="input-field resize-none" rows={4} value={form.benefits || ''} onChange={(e) => setForm({ ...form, benefits: e.target.value })} /></div>
             </div>
+            <div className="grid sm:grid-cols-2 gap-4">
+              <div><label className="input-label">Certification</label><input className="input-field" value={form.certification || ''} onChange={(e) => setForm({ ...form, certification: e.target.value })} /></div>
+              <div><label className="input-label">Placement Assistance</label><input className="input-field" value={form.placement_support || ''} onChange={(e) => setForm({ ...form, placement_support: e.target.value })} /></div>
+            </div>
+            <div><label className="input-label">FAQ (one per line, format: Question? Answer)</label><textarea className="input-field resize-none" rows={4} value={form.faq || ''} onChange={(e) => setForm({ ...form, faq: e.target.value })} placeholder={"Who can join? Students and freshers can join.\nIs certificate provided? Yes."} /></div>
 
             <div className="grid sm:grid-cols-3 gap-4 pt-2 border-t border-line">
-              <div>
-                <label className="input-label">Course Availability</label>
-                <select className="input-field" value={form.availability} onChange={(e) => setForm({ ...form, availability: e.target.value })}>
-                  <option value="Available">Available</option>
-                  <option value="Unavailable">Unavailable</option>
-                </select>
-              </div>
-              <label className="inline-flex items-center gap-2 text-sm text-ink pt-7">
-                <input type="checkbox" checked={!!form.online_available} onChange={(e) => setForm({ ...form, online_available: e.target.checked ? 1 : 0 })} className="h-4 w-4 accent-[#F47B20]" />
-                Online mode available
-              </label>
-              <label className="inline-flex items-center gap-2 text-sm text-ink pt-7">
-                <input type="checkbox" checked={!!form.offline_available} onChange={(e) => setForm({ ...form, offline_available: e.target.checked ? 1 : 0 })} className="h-4 w-4 accent-[#F47B20]" />
-                Offline mode available
-              </label>
+              <div><label className="input-label">Course Availability</label><select className="input-field" value={form.availability} onChange={(e) => setForm({ ...form, availability: e.target.value })}><option value="Available">Available</option><option value="Unavailable">Unavailable</option></select></div>
+              <label className="inline-flex items-center gap-2 text-sm text-ink pt-7"><input type="checkbox" checked={!!form.online_available} onChange={(e) => setForm({ ...form, online_available: e.target.checked ? 1 : 0 })} className="h-4 w-4 accent-[#F47B20]" />Online mode available</label>
+              <label className="inline-flex items-center gap-2 text-sm text-ink pt-7"><input type="checkbox" checked={!!form.offline_available} onChange={(e) => setForm({ ...form, offline_available: e.target.checked ? 1 : 0 })} className="h-4 w-4 accent-[#F47B20]" />Offline mode available</label>
             </div>
 
             <div>
-              <label className="input-label">Course Image</label>
+              <label className="input-label">Course Image / Banner</label>
               <div className="flex flex-col sm:flex-row gap-4 items-start">
                 <div className="h-28 w-40 rounded-lg border border-line bg-[#FAFAFA] overflow-hidden flex items-center justify-center shrink-0">
                   {form.image ? <img src={getImageUrl(form.image)} alt="preview" className="w-full h-full object-cover" /> : <ImageIcon size={24} className="text-muted" />}
@@ -240,9 +214,14 @@ export default function AdminCourses() {
                     <Upload size={15} /> {uploading ? 'Uploading...' : 'Upload Image'}
                     <input type="file" accept="image/*" className="hidden" onChange={uploadImage} disabled={uploading} />
                   </label>
-                  <input className="input-field" value={form.image} onChange={(e) => setForm({ ...form, image: e.target.value })} placeholder="or paste image URL / path" />
+                  <input className="input-field" value={form.image || ''} onChange={(e) => setForm({ ...form, image: e.target.value })} placeholder="or paste image URL / path" />
                 </div>
               </div>
+            </div>
+            <div>
+              <label className="input-label">Additional Course Images (one URL/path per line)</label>
+              <textarea className="input-field resize-none" rows={3} value={form.images || ''} onChange={(e) => setForm({ ...form, images: e.target.value })} placeholder={"https://.../image1.jpg\n/uploads/image2.jpg"} />
+              <p className="text-[11px] text-muted mt-1">Optional. These appear as extra course visuals on the details page.</p>
             </div>
 
             <div className="flex gap-3 pt-2">

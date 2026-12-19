@@ -1,16 +1,16 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Building2, BookOpen, Presentation, MessageSquare, Star, ArrowRight, Clock } from 'lucide-react';
+import { BookOpen, MessageSquare, Star, ArrowRight, Clock, Image as ImageIcon, Video, GraduationCap, Users } from 'lucide-react';
 import api from '../../api';
 
 export default function Dashboard() {
-  const [stats, setStats] = useState({ departments: 0, courses: 0, programs: 0, enquiries: 0, testimonials: 0, newEnquiries: 0, enquiryBreakdown: {} });
+  const [stats, setStats] = useState({});
   const [recent, setRecent] = useState([]);
 
   useEffect(() => {
     const load = () => {
       api.get('/dashboard').then((r) => {
-        setStats((s) => ({ ...s, ...(r.data?.stats || {}) }));
+        setStats(r.data?.stats || {});
         setRecent(r.data?.recentEnquiries || []);
       }).catch(() => {});
     };
@@ -21,17 +21,14 @@ export default function Dashboard() {
 
   const b = stats.enquiryBreakdown || {};
   const cards = [
-    { label: 'Departments', value: stats.departments, icon: Building2, to: '/admin/departments', color: 'bg-primary-light text-primary' },
-    { label: 'Courses', value: stats.courses, icon: BookOpen, to: '/admin/courses', color: 'bg-primary-light text-primary' },
-    { label: 'Training Programs', value: stats.programs, icon: Presentation, to: '/admin/programs', color: 'bg-primary-light text-primary' },
-    { label: 'Testimonials', value: stats.testimonials, icon: Star, to: '/admin/testimonials', color: 'bg-primary-light text-primary' },
-  ];
-  const enquiryCards = [
-    { label: 'Total Enquiries', value: b.total ?? stats.enquiries ?? 0 },
-    { label: 'New Enquiries', value: b.new ?? stats.newEnquiries ?? 0, highlight: true },
-    { label: 'Contacted', value: b.contacted ?? 0 },
-    { label: 'Interested', value: b.interested ?? 0 },
-    { label: 'Joined Students', value: b.joined ?? 0 },
+    { label: 'Total Courses', value: stats.courses || 0, icon: BookOpen, to: '/admin/courses' },
+    { label: 'Total Webinars', value: stats.webinars || 0, icon: Video, to: '/admin/webinars' },
+    { label: 'Upcoming Webinars', value: stats.upcomingWebinars || 0, icon: Clock, to: '/admin/webinars' },
+    { label: 'Webinar Applications', value: stats.webinarApplications || 0, icon: Users, to: '/admin/webinar-applications' },
+    { label: 'Total Enquiries', value: b.total ?? stats.enquiries ?? 0, icon: MessageSquare, to: '/admin/enquiries' },
+    { label: 'Placed Students', value: stats.placedStudents || 0, icon: GraduationCap, to: '/admin/placed-students' },
+    { label: 'Testimonials', value: stats.testimonials || 0, icon: Star, to: '/admin/testimonials' },
+    { label: 'Banners', value: stats.banners || 0, icon: ImageIcon, to: '/admin/banners' },
   ];
 
   return (
@@ -39,7 +36,7 @@ export default function Dashboard() {
       <div className="mb-8">
         <p className="section-label mb-2">Overview</p>
         <h1 className="font-heading text-3xl font-extrabold text-ink">Dashboard</h1>
-        <p className="text-muted mt-2">Manage your academy website content and enquiries.</p>
+        <p className="text-muted mt-2">Manage your S3 Academy website content, webinars, placements, and enquiries.</p>
       </div>
 
       <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-4">
@@ -52,7 +49,7 @@ export default function Dashboard() {
                   <p className="text-sm text-muted">{c.label}</p>
                   <p className="font-heading text-3xl font-extrabold text-ink mt-2">{c.value}</p>
                 </div>
-                <div className={`h-10 w-10 rounded-lg flex items-center justify-center ${c.color}`}>
+                <div className="h-10 w-10 rounded-lg flex items-center justify-center bg-primary-light text-primary">
                   <Icon size={20} />
                 </div>
               </div>
@@ -63,32 +60,6 @@ export default function Dashboard() {
           );
         })}
       </div>
-
-      <div className="mt-8 mb-2 flex items-center justify-between gap-4">
-        <h2 className="font-heading text-xl font-bold text-ink">Enquiry Summary</h2>
-        <Link to="/admin/enquiries" className="text-sm font-medium text-primary hover:text-primary-dark">Manage enquiries</Link>
-      </div>
-      <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
-        {enquiryCards.map((c) => (
-          <Link key={c.label} to="/admin/enquiries" className={`rounded-xl border p-5 hover:border-primary/30 transition-all ${c.highlight ? 'bg-primary-light border-[#F5DCC7]' : 'bg-white border-line'}`}>
-            <p className="text-sm text-muted">{c.label}</p>
-            <p className={`font-heading text-3xl font-extrabold mt-2 ${c.highlight ? 'text-primary' : 'text-ink'}`}>{c.value}</p>
-          </Link>
-        ))}
-      </div>
-
-      {stats.newEnquiries > 0 && (
-        <div className="mt-6 rounded-xl border border-[#F5E0CC] bg-primary-light px-5 py-4 flex items-center justify-between gap-4 flex-wrap">
-          <div className="flex items-center gap-3">
-            <span className="h-10 w-10 rounded-full bg-primary text-white flex items-center justify-center font-heading font-bold text-sm">{stats.newEnquiries}</span>
-            <div>
-              <p className="font-semibold text-ink">New enquiries waiting</p>
-              <p className="text-sm text-muted">Review and update their status.</p>
-            </div>
-          </div>
-          <Link to="/admin/enquiries" className="btn-primary py-2.5">View Enquiries</Link>
-        </div>
-      )}
 
       <div className="mt-8 grid lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2 bg-white rounded-xl border border-line">
@@ -102,12 +73,12 @@ export default function Dashboard() {
             ) : recent.map((e) => (
               <div key={e.id} className="px-6 py-4 flex items-start justify-between gap-4">
                 <div className="min-w-0">
-                  <p className="font-medium text-ink truncate">{e.name}</p>
-                  <p className="text-sm text-muted truncate">{e.interested_course || 'Course enquiry'} · {e.mobile}</p>
+                  <p className="font-medium text-ink truncate">{e.name || e.student_name}</p>
+                  <p className="text-sm text-muted truncate">{e.interested_course || e.course_name || 'Course enquiry'} • {e.mobile}</p>
                 </div>
                 <div className="text-right shrink-0">
-                  <StatusBadge status={e.status} />
-                  <p className="text-[11px] text-muted mt-1 flex items-center gap-1 justify-end"><Clock size={11} />{formatDate(e.created_at)}</p>
+                  <StatusBadge status={e.status || e.enquiry_status} />
+                  <p className="text-[11px] text-muted mt-1">{formatDate(e.created_at)}</p>
                 </div>
               </div>
             ))}
@@ -117,11 +88,13 @@ export default function Dashboard() {
         <div className="bg-white rounded-xl border border-line p-6">
           <h2 className="font-heading font-bold text-ink mb-4">Quick Actions</h2>
           <div className="space-y-2">
-            <QuickLink to="/admin/courses" label="Add a new course" />
-            <QuickLink to="/admin/programs" label="Add a training program" />
-            <QuickLink to="/admin/departments" label="Manage departments" />
-            <QuickLink to="/admin/testimonials" label="Add a testimonial" />
-            <QuickLink to="/admin/settings" label="Update contact details" />
+            <QuickLink to="/admin/banners" label="Manage banners" />
+            <QuickLink to="/admin/courses" label="Manage courses" />
+            <QuickLink to="/admin/webinars" label="Create a webinar" />
+            <QuickLink to="/admin/webinar-applications" label="View webinar applications" />
+            <QuickLink to="/admin/placed-students" label="Add placed student" />
+            <QuickLink to="/admin/blogs" label="Manage blogs" />
+            <QuickLink to="/admin/settings" label="Update website settings" />
           </div>
         </div>
       </div>
@@ -150,7 +123,7 @@ export function StatusBadge({ status }) {
     'contacted': 'bg-[#F0F7FF] text-[#2F6FB3] border-[#D8E8FA]',
     'closed': 'bg-[#F5F5F5] text-[#666] border-[#E5E5E5]',
   };
-  return <span className={`inline-flex px-2.5 py-1 rounded-full text-[11px] font-semibold border ${map[s] || map['New']}`}>{s}</span>;
+  return <span className={`inline-flex px-2.5 py-1 rounded-full text-[11px] font-semibold border ${map[s] || 'bg-[#F5F5F5] text-[#666] border-[#E5E5E5]'}`}>{s}</span>;
 }
 
 function formatDate(d) {

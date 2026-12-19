@@ -8,6 +8,7 @@ const fs = require('fs');
 const mysql = require('mysql2/promise');
 const bcrypt = require('bcryptjs');
 const { ensureCatalog } = require('./catalogSeed');
+const { ensureSiteBootstrap } = require('./siteBootstrap');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -81,6 +82,12 @@ app.use('/api/testimonials', require('./routes/testimonials'));
 app.use('/api/settings', require('./routes/settings'));
 app.use('/api/upload', require('./routes/upload'));
 app.use('/api/dashboard', require('./routes/dashboard'));
+app.use('/api/banners', require('./routes/banners'));
+app.use('/api/webinars', require('./routes/webinars'));
+app.use('/api/webinar-applications', require('./routes/webinarApplications'));
+app.use('/api/placed-students', require('./routes/placedStudents'));
+app.use('/api/gallery', require('./routes/gallery'));
+app.use('/api/blogs', require('./routes/blogs'));
 
 // Serve frontend build in production
 const frontendDist = path.join(__dirname, '..', 'frontend', 'dist');
@@ -451,6 +458,14 @@ async function initDatabase() {
     }
     if (catalogResult && catalogResult.managementCoursesAdded) {
       console.log(`Added ${catalogResult.managementCoursesAdded} missing Management course(s).`);
+    }
+    if (catalogResult && catalogResult.artsScienceReorg) {
+      const r = catalogResult.artsScienceReorg;
+      console.log(`Arts & Science reorg: moved ${r.movedCourses || 0} course(s), deactivated ${r.deactivatedDepartments || 0} old department(s).`);
+    }
+    const siteResult = await ensureSiteBootstrap(conn);
+    if (siteResult) {
+      console.log(`Site bootstrap: banners added=${siteResult.bannersAdded || 0}, required courses added=${siteResult.coursesAdded || 0}.`);
     }
     const [progRows] = await conn.query(
       'SELECT COUNT(*) AS c FROM programs'

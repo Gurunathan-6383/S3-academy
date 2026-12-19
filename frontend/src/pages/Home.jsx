@@ -1,175 +1,210 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Wrench, Users, Target, Lightbulb, GraduationCap, CheckCircle2, Star, Quote } from 'lucide-react';
-import api from '../api';
+import { ArrowRight, ChevronLeft, ChevronRight, BookOpen, Users, Award, Briefcase, Phone, Mail, MapPin, Clock, CheckCircle2, GraduationCap, Laptop, UserCheck } from 'lucide-react';
+import api, { getImageUrl } from '../api';
 import Reveal from '../components/Reveal';
 
-// Poster fallback shown before the video loads. Main hero media is the local MP4 video below.
-// Video asset: Pexels 4974711 (olia danilevich) - "Two men typing on laptops" (royalty-free, Pexels License).
-const heroPoster = 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=1600&auto=format&fit=crop';
-const heroVideo = '/videos/hero-students.mp4';
-const whyFeatures = [
-  { icon: Wrench, title: 'Practical Learning', desc: 'Hands-on sessions that help you understand concepts by actually doing them.' },
-  { icon: Target, title: 'Industry-Oriented Training', desc: 'Curriculum designed around the skills that matter in real workplaces.' },
-  { icon: Lightbulb, title: 'Project-Based Learning', desc: 'Build real projects that strengthen your confidence and portfolio.' },
-  { icon: Users, title: 'Student Support', desc: 'Friendly guidance and support at every step of your learning journey.' },
-];
-
-const fallbackTestimonials = [
-  { name: 'Priya S.', course: 'Python Programming', message: 'The classes were very practical and easy to follow. I gained confidence to build my own small projects.', rating: 5 },
-  { name: 'Karthik R.', course: 'Full Stack Development', message: 'Good teaching and clear explanations. The project sessions helped me understand how real applications work.', rating: 5 },
-  { name: 'Divya M.', course: 'AutoCAD', message: 'The trainer explained every concept patiently. The hands-on practice made learning much easier.', rating: 5 },
+const FALLBACK_BANNERS = [
+  {
+    id: 'local-1',
+    title: 'Build Your IT Career with S3 Academy',
+    subtitle: 'Industry-focused training and placement support for students and professionals.',
+    image_url: '/images/banners/s3-hero-banner.svg',
+    cta_text: 'Enroll Now',
+    cta_link: '/enquiry',
+  },
 ];
 
 export default function Home({ settings }) {
+  const [banners, setBanners] = useState(FALLBACK_BANNERS);
+  const [idx, setIdx] = useState(0);
+  const [paused, setPaused] = useState(false);
   const [testimonials, setTestimonials] = useState([]);
-  const [videoReady, setVideoReady] = useState(false);
-  const [videoFailed, setVideoFailed] = useState(false);
-  const [reduceMotion, setReduceMotion] = useState(false);
-  const videoRef = useRef(null);
 
   useEffect(() => {
-    api.get('/testimonials').then((r) => setTestimonials(r.data || [])).catch(() => {});
+    api.get('/banners').then((res) => {
+      const data = Array.isArray(res.data) ? res.data.filter((b) => b && b.image_url) : [];
+      if (data.length) { setBanners(data); setIdx(0); }
+    }).catch(() => {});
+    api.get('/testimonials').then((res) => {
+      const data = Array.isArray(res.data) ? res.data.filter((t) => t.is_active === 1 || t.is_active === undefined).slice(0, 3) : [];
+      setTestimonials(data);
+    }).catch(() => {});
   }, []);
 
   useEffect(() => {
-    const media = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const sync = () => {
-      const reduced = media.matches;
-      setReduceMotion(reduced);
-      if (reduced && videoRef.current) {
-        videoRef.current.pause();
-        videoRef.current.removeAttribute('autoplay');
-      }
-    };
-    sync();
-    media.addEventListener?.('change', sync);
-    return () => media.removeEventListener?.('change', sync);
-  }, []);
+    if (paused || banners.length <= 1) return;
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) return;
+    const t = setInterval(() => setIdx((i) => (i + 1) % banners.length), 5000);
+    return () => clearInterval(t);
+  }, [banners.length, paused]);
 
-  useEffect(() => {
-    if (reduceMotion) return;
-    const v = videoRef.current;
-    if (!v) return;
-    // Ensure autoplay starts when the video source is ready.
-    const tryPlay = async () => {
-      try {
-        const p = v.play();
-        if (p && typeof p.then === 'function') await p;
-      } catch {
-        // Autoplay can be blocked in some contexts; poster remains visible.
-      }
-    };
-    if (v.readyState >= 2) tryPlay();
-    else v.addEventListener('loadeddata', tryPlay, { once: true });
-    return () => v.removeEventListener('loadeddata', tryPlay);
-  }, [reduceMotion]);
+  const go = (dir) => setIdx((i) => (i + dir + banners.length) % banners.length);
+  const banner = banners[idx] || FALLBACK_BANNERS[0];
+  const bannerImg = (src) => {
+    if (!src) return '';
+    if (src.startsWith('/images/')) return src;
+    return getImageUrl(src);
+  };
 
-  const showTestimonials = testimonials.length > 0 ? testimonials : fallbackTestimonials;
+  const phone = settings?.phone || '+91 94865 45660';
+  const email = settings?.email || 'hr@s3technologies.in';
+  const address = settings?.address || 'No.109, Vakkil New Street, Opposite Simmakkal Bus Stop, 2nd Floor (North Marret Street), Madurai - 625001.';
 
   return (
-    <div>
+    <div className="overflow-x-hidden">
       {/* Hero */}
-      <section className="site-hero bg-white relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-1/2 h-full bg-primary-light/40 hidden lg:block" style={{ clipPath: 'polygon(12% 0, 100% 0, 100% 100%, 0% 100%)' }} />
-        <div className="hero-float hero-float-a" aria-hidden="true" />
-        <div className="hero-float hero-float-b" aria-hidden="true" />
-        <div className="hero-float hero-float-c hidden sm:block" aria-hidden="true" />
-        <div className="container-wrap relative py-16 sm:py-20 lg:py-24 grid lg:grid-cols-2 gap-12 items-center">
-          <div className="max-w-xl">
-            <h1 className="hero-fade-up delay-1 font-heading text-4xl sm:text-5xl lg:text-[56px] font-extrabold leading-[1.1] text-ink">
-              {settings?.hero_title ? (
-                <span>{settings.hero_title}</span>
-              ) : (
-                <>
-                  Build Your <span className="text-primary">Skills.</span>
-                  <br />
-                  Shape Your <span className="text-primary">Future.</span>
-                </>
-              )}
-            </h1>
-            <p className="hero-fade-up delay-2 mt-6 text-lg text-muted leading-relaxed max-w-lg">
-              {settings?.hero_subtitle || 'Practical training and skill development programs for Engineering and Arts & Science students.'}
-            </p>
-            <div className="hero-fade-up delay-3 mt-8 flex flex-wrap gap-4">
-              <Link to="/engineering" className="btn-primary">
-                Explore Courses <ArrowRight size={16} />
-              </Link>
-              <Link to="/enquiry" className="btn-outline">
-                Enquire Now
-              </Link>
-            </div>
-            <div className="hero-fade-up delay-4 mt-10 flex flex-wrap items-center gap-x-8 gap-y-3 text-sm text-muted">
-              {['Practical Sessions', 'Expert Guidance', 'Project-Based Learning'].map((t) => (
-                <span key={t} className="inline-flex items-center gap-2">
-                  <CheckCircle2 size={16} className="text-primary" /> {t}
-                </span>
-              ))}
-            </div>
-          </div>
-          <div className="relative hero-fade-up delay-2">
-            <div className="absolute -top-4 -left-4 w-24 h-24 bg-primary/10 rounded-2xl hidden sm:block" />
-            <div className="absolute -bottom-4 -right-4 w-32 h-32 bg-primary/10 rounded-2xl hidden sm:block" />
-            <div className="relative rounded-2xl overflow-hidden border border-line shadow-[0_20px_60px_rgba(23,23,23,0.08)] bg-[#EDE7E1]">
-              {(reduceMotion || videoFailed) ? (
-                <img
-                  src={heroPoster}
-                  alt="Software training classroom at S3 Academy"
-                  className="w-full h-[340px] sm:h-[420px] lg:h-[480px] object-cover"
-                  loading="eager"
-                  fetchPriority="high"
-                />
-              ) : (
-                <video
-                  ref={videoRef}
-                  className={`hero-video w-full h-[340px] sm:h-[420px] lg:h-[480px] object-cover ${videoReady ? 'is-loaded' : ''}`}
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  preload="auto"
-                  poster={heroPoster}
-                  aria-label="Software training classroom at S3 Academy"
-                  onLoadedData={() => setVideoReady(true)}
-                  onCanPlay={() => setVideoReady(true)}
-                  onPlaying={() => setVideoReady(true)}
-                  onError={() => { setVideoReady(false); setVideoFailed(true); }}
-                >
-                  <source src={heroVideo} type="video/mp4" />
-                </video>
-              )}
-            </div>
-            <div className="absolute -bottom-6 left-6 sm:left-10 bg-white rounded-xl border border-line shadow-lg px-5 py-4 flex items-center gap-4">
-              <div className="h-12 w-12 rounded-full bg-primary-light flex items-center justify-center text-primary">
-                <GraduationCap size={24} />
+      <section
+        className="relative bg-white"
+        onMouseEnter={() => setPaused(true)}
+        onMouseLeave={() => setPaused(false)}
+        aria-label="Homepage hero"
+      >
+        {/* subtle background accents (no text) */}
+        <div className="absolute inset-0 pointer-events-none overflow-hidden">
+          <div className="absolute -top-24 -left-24 h-72 w-72 rounded-full bg-primary/5 blur-2xl" />
+          <div className="absolute top-20 right-[38%] h-40 w-40 rounded-full bg-primary/5 blur-2xl" />
+          <div className="absolute bottom-0 left-0 right-0 h-px bg-line" />
+        </div>
+
+        <div className="container-wrap relative">
+          <div className="grid lg:grid-cols-[0.95fr_1.05fr] gap-8 lg:gap-10 xl:gap-12 items-center min-h-[calc(100svh-136px)] lg:min-h-[580px] py-6 sm:py-8 lg:py-10">
+            {/* Left content */}
+            <div className="relative z-10 max-w-[620px]">
+              <p className="inline-flex items-center gap-2 rounded-full border border-primary/15 bg-primary-light px-4 py-2 text-[12px] sm:text-sm font-semibold tracking-wide uppercase text-primary">
+                <span className="inline-block h-2 w-2 rounded-full bg-primary" />
+                IT Training &amp; Placement Institute
+              </p>
+
+              <h1 className="mt-6 font-heading text-4xl sm:text-5xl lg:text-[56px] font-extrabold leading-[1.06] tracking-tight text-ink">
+                <span className="block">{(banner.title || 'Build Your IT Career with S3 Academy').split(' ').slice(0, 3).join(' ')}</span>
+                <span className="block text-primary">{(banner.title || 'Build Your IT Career with S3 Academy').split(' ').slice(3).join(' ') || 'with S3 Academy'}</span>
+              </h1>
+
+              <p className="mt-6 text-base sm:text-lg text-muted leading-8 max-w-xl">
+                {banner.subtitle || 'Practical training, expert guidance, and career support to help you grow with confidence.'}
+              </p>
+
+              <div className="mt-8 flex flex-wrap items-center gap-4">
+                <Link to={banner.cta_link || '/enquiry'} className="btn-primary !px-7 !py-3.5 min-w-[160px]">
+                  {banner.cta_text || 'Enroll Now'} <ArrowRight size={16} />
+                </Link>
+                <Link to="/courses" className="btn-outline !px-7 !py-3.5 min-w-[160px]">
+                  Explore Courses
+                </Link>
               </div>
-              <div>
-                <p className="font-heading font-bold text-ink text-lg leading-none">Learn by Doing</p>
-                <p className="text-xs text-muted mt-1">Real skills for real careers</p>
+
+              <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm text-muted">
+                {['Practical Training', 'Expert Mentors', 'Placement Support'].map((item) => (
+                  <span key={item} className="inline-flex items-center gap-2">
+                    <CheckCircle2 size={16} className="text-primary" />
+                    {item}
+                  </span>
+                ))}
+              </div>
+
+              {/* Slider controls */}
+              {banners.length > 1 && (
+                <div className="mt-10 flex items-center gap-4">
+                  <div className="flex items-center gap-2">
+                    <button aria-label="Previous banner" onClick={() => go(-1)} className="h-11 w-11 rounded-full border border-line bg-white text-ink hover:border-primary hover:text-primary hover:shadow-sm transition-all flex items-center justify-center">
+                      <ChevronLeft size={20} />
+                    </button>
+                    <button aria-label="Next banner" onClick={() => go(1)} className="h-11 w-11 rounded-full border border-line bg-white text-ink hover:border-primary hover:text-primary hover:shadow-sm transition-all flex items-center justify-center">
+                      <ChevronRight size={20} />
+                    </button>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    {banners.map((_, i) => (
+                      <button
+                        key={i}
+                        aria-label={`Go to slide ${i + 1}`}
+                        onClick={() => setIdx(i)}
+                        className={`h-2.5 rounded-full transition-all duration-300 ${i === idx ? 'w-8 bg-primary' : 'w-2.5 bg-[#D8D8D8] hover:bg-primary/50'}`}
+                      />
+                    ))}
+                  </div>
+                  <span className="text-xs font-semibold tracking-[0.18em] text-muted">
+                    {String(idx + 1).padStart(2, '0')} / {String(banners.length).padStart(2, '0')}
+                  </span>
+                </div>
+              )}
+            </div>
+
+            {/* Right visual */}
+            <div className="relative z-10 lg:pl-2">
+              <div className="relative mx-auto w-full max-w-[700px] lg:max-w-none">
+                <div className="absolute -inset-3 sm:-inset-4 rounded-[30px] bg-gradient-to-br from-primary/10 via-transparent to-[#111111]/5 blur-sm" />
+                <div className="relative rounded-[24px] border border-[#ECECEC] bg-[#F8F8F8] shadow-[0_20px_60px_rgba(17,17,17,0.10)] overflow-hidden">
+                  <div className="relative w-full">
+                    {banners.map((b, i) => (
+                      <img
+                        key={b.id || i}
+                        src={bannerImg(b.image_url)}
+                        alt={b.title || 'S3 Academy training banner'}
+                        className={`${i === idx ? 'relative block w-full h-auto' : 'absolute inset-0 block h-full w-full'} object-contain object-center transition-opacity duration-700 ${i === idx ? 'opacity-100' : 'opacity-0'}`}
+                        draggable="false"
+                        loading={i === 0 ? 'eager' : 'lazy'}
+                      />
+                    ))}
+                  </div>
+                </div>
+                <div className="absolute -bottom-4 -left-2 sm:-left-4 hidden sm:flex items-center gap-3 rounded-2xl border border-line bg-white px-4 py-3 shadow-[0_10px_30px_rgba(0,0,0,0.08)]">
+                  <div className="h-10 w-10 rounded-full bg-primary-light text-primary flex items-center justify-center">
+                    <Award size={18} />
+                  </div>
+                  <div>
+                    <p className="text-sm font-bold text-ink leading-none">Career-Focused</p>
+                    <p className="text-xs text-muted mt-1">Training & placement support</p>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         </div>
+
       </section>
 
-      {/* Why Choose */}
-      <section className="py-20 bg-white">
-        <div className="container-wrap">
-          <Reveal className="text-center max-w-2xl mx-auto">
-            <h2 className="section-heading">Why Choose <span>S3 Academy?</span></h2>
-            <p className="section-sub mx-auto">A supportive learning environment focused on practical skills and real growth.</p>
+      {/* Training & Placement Highlight */}
+      <section className="relative overflow-hidden bg-white border-b border-line/70">
+        <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute -top-20 right-[-60px] h-56 w-56 rounded-full bg-primary/5 blur-2xl" />
+          <div className="absolute bottom-[-40px] left-[-40px] h-48 w-48 rounded-full bg-[#111111]/[0.03] blur-2xl" />
+        </div>
+        <div className="container-wrap relative py-14 sm:py-16 lg:py-20">
+          <Reveal>
+            <div className="max-w-4xl mx-auto text-center">
+              <p className="inline-flex items-center gap-2 rounded-full border border-primary/15 bg-primary-light px-4 py-2 text-[12px] sm:text-sm font-semibold tracking-[0.12em] uppercase text-primary">
+                <span className="inline-block h-2 w-2 rounded-full bg-primary" />
+                100% Training &amp; Placement Support
+              </p>
+              <h2 className="mt-6 font-heading text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.05] tracking-tight text-ink">
+                We Train You. <span className="text-primary">We Hire You.</span>
+              </h2>
+              <p className="mt-6 text-base sm:text-lg text-muted leading-8 max-w-2xl mx-auto">
+                Get trained by our industry professionals and explore career opportunities within S3 Technologies.
+              </p>
+            </div>
           </Reveal>
-          <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {whyFeatures.map((f, i) => {
-              const Icon = f.icon;
+
+          <div className="mt-10 sm:mt-12 grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6 max-w-5xl mx-auto">
+            {[
+              { icon: GraduationCap, title: 'Professional Training' },
+              { icon: Laptop, title: 'Real-Time Practical Projects' },
+              { icon: UserCheck, title: 'Direct Placement Opportunity' },
+            ].map((item, i) => {
+              const Icon = item.icon;
               return (
-                <Reveal key={f.title} delay={i * 100}>
-                  <div className="group rounded-xl border border-line bg-white p-7 h-full hover:border-primary/30 hover:shadow-[0_12px_40px_rgba(244,123,32,0.06)] hover:-translate-y-1 transition-all duration-300">
-                    <div className="h-12 w-12 rounded-xl bg-primary-light text-primary flex items-center justify-center mb-5 group-hover:bg-primary group-hover:text-white transition-colors duration-300">
-                      <Icon size={22} />
+                <Reveal key={item.title} delay={i * 100}>
+                  <div className="group h-full rounded-2xl border border-line bg-[#FCFCFC] px-6 py-7 text-center hover:border-primary/25 hover:bg-white hover:shadow-[0_14px_40px_rgba(245,130,32,0.08)] transition-all duration-300">
+                    <div className="mx-auto h-14 w-14 rounded-2xl bg-primary-light text-primary flex items-center justify-center ring-1 ring-primary/10 group-hover:bg-primary group-hover:text-white transition-colors duration-300">
+                      <Icon size={26} />
                     </div>
-                    <h3 className="font-heading font-bold text-lg text-ink mb-2">{f.title}</h3>
-                    <p className="text-sm text-muted leading-relaxed">{f.desc}</p>
+                    <p className="mt-5 font-heading text-lg sm:text-xl font-bold text-ink leading-snug">
+                      {item.title}
+                    </p>
+                    <div className="mt-4 mx-auto h-1 w-10 rounded-full bg-primary/70" />
                   </div>
                 </Reveal>
               );
@@ -178,78 +213,138 @@ export default function Home({ settings }) {
         </div>
       </section>
 
-      {/* Testimonials */}
-      <section className="py-20 bg-primary-light/40 border-y border-[#F5EAE0]">
-        <div className="container-wrap">
-          <Reveal className="text-center max-w-2xl mx-auto">
-            <p className="section-label mb-4 justify-center">Student Testimonials</p>
-            <h2 className="section-heading">What Our <span>Students Say</span></h2>
-            <p className="section-sub mx-auto">Real learning experiences from students who trained with us.</p>
-          </Reveal>
-          <div className="mt-12 grid md:grid-cols-3 gap-6">
-            {showTestimonials.slice(0, 3).map((t, i) => (
-              <Reveal key={i} delay={i * 120}>
-                <div className="bg-white rounded-xl border border-line p-7 relative h-full hover:-translate-y-1 hover:shadow-[0_12px_36px_rgba(23,23,23,0.05)] transition-all duration-300">
-                  <Quote size={28} className="text-primary/20 absolute top-6 right-6" />
-                  <div className="flex gap-1 mb-4">
-                    {Array.from({ length: t.rating || 5 }).map((_, j) => (
-                      <Star key={j} size={14} className="fill-primary text-primary" />
-                    ))}
+      {/* Highlights */}
+      <section className="py-12 sm:py-14 bg-white">
+        <div className="container-wrap grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {[
+            { icon: BookOpen, title: 'Practical Training', text: 'Hands-on sessions with real-world examples.' },
+            { icon: Users, title: 'Expert Guidance', text: 'Learn from supportive, experienced trainers.' },
+            { icon: Briefcase, title: 'Placement Support', text: 'Career guidance and interview preparation.' },
+            { icon: Award, title: 'Career-Focused', text: 'Skills that matter for jobs and growth.' },
+          ].map((item) => {
+            const Icon = item.icon;
+            return (
+              <Reveal key={item.title}>
+                <div className="flex items-start gap-4 p-5 rounded-xl border border-line bg-white hover:border-primary/20 transition-colors">
+                  <div className="h-11 w-11 rounded-lg bg-primary-light text-primary flex items-center justify-center shrink-0">
+                    <Icon size={20} />
                   </div>
-                  <p className="text-sm text-muted leading-relaxed">"{t.message}"</p>
-                  <div className="mt-6 flex items-center gap-3">
-                    <div className="h-10 w-10 rounded-full bg-primary-light text-primary flex items-center justify-center font-heading font-bold text-sm">
-                      {(t.name || 'S').charAt(0)}
-                    </div>
-                    <div>
-                      <p className="font-semibold text-sm text-ink">{t.name}</p>
-                      <p className="text-xs text-muted">{t.course || 'Student'}</p>
-                    </div>
+                  <div>
+                    <h3 className="font-heading font-bold text-ink text-base">{item.title}</h3>
+                    <p className="text-sm text-muted mt-1 leading-relaxed">{item.text}</p>
                   </div>
                 </div>
               </Reveal>
-            ))}
-          </div>
+            );
+          })}
         </div>
       </section>
 
-      {/* Contact / Enquiry */}
-      <section className="py-20 bg-white" id="enquire">
-        <div className="container-wrap grid lg:grid-cols-2 gap-12 items-start">
+      {/* Placement CTA */}
+      <section className="py-16 sm:py-20 bg-white">
+        <div className="container-wrap grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
           <Reveal>
-            <p className="section-label mb-4">Get In Touch</p>
-            <h2 className="section-heading">Have a Question? <span>Let's Talk.</span></h2>
-            <p className="section-sub">Share your details and the course you're interested in. We'll help you choose the right training path.</p>
-            <div className="mt-8 space-y-5">
-              <InfoRow icon={MapPinIcon} label="Visit Us" value={settings?.address || 'No.109, Vakkil New Street, Opposite Simmakkal Bus Stop, 2nd Floor (North Marret Street), Madurai – 625001.'} />
-              {settings?.phone && <InfoRow icon={PhoneIcon} label="Call Us" value={settings.phone} href={`tel:${settings.phone.replace(/\s/g, '')}`} />}
-              {settings?.email && <InfoRow icon={MailIcon} label="Email Us" value={settings.email} href={`mailto:${settings.email}`} />}
-            </div>
-            <div className="mt-10 rounded-xl bg-primary-light border border-[#F5E0CC] p-6">
-              <p className="font-heading font-bold text-ink">Ready to start learning?</p>
-              <p className="text-sm text-muted mt-1">Explore our training and find the course that fits your goals.</p>
-              <div className="mt-4 flex flex-wrap gap-3">
-                <Link to="/engineering" className="text-sm font-semibold text-primary inline-flex items-center gap-1 group/link">Engineering <ArrowRight size={14} className="transition-transform duration-200 group-hover/link:translate-x-1" /></Link>
-                <span className="text-line">|</span>
-                <Link to="/arts-science" className="text-sm font-semibold text-primary inline-flex items-center gap-1 group/link">Arts &amp; Science <ArrowRight size={14} className="transition-transform duration-200 group-hover/link:translate-x-1" /></Link>
+            <div>
+              <p className="section-label">Placements</p>
+              <h2 className="section-heading mt-4">Your Career, <span>Our Commitment</span></h2>
+              <p className="section-sub">We support students with practical training, career guidance, interview preparation, and placement assistance to help them move confidently toward job opportunities.</p>
+              <div className="mt-8 flex flex-wrap gap-4">
+                <Link to="/placements" className="btn-primary">Explore Placement Support <ArrowRight size={16} /></Link>
+                <Link to="/placed-students" className="btn-outline">Placed Students</Link>
               </div>
             </div>
           </Reveal>
-          <Reveal delay={120} className="space-y-6">
-            <div className="bg-white rounded-2xl border border-line p-6 sm:p-8 shadow-[0_10px_40px_rgba(23,23,23,0.04)]">
-              <p className="section-label mb-4">Student Enquiry</p>
-              <h3 className="font-heading text-xl font-bold text-ink mb-2">Ready to enquire?</h3>
-              <p className="text-sm text-muted mb-6">Open the enquiry form to select your course and share your details.</p>
-              <Link to="/enquiry" className="btn-primary">Open Enquiry Form <ArrowRight size={16} /></Link>
+          <Reveal delay={100}>
+            <div className="rounded-2xl border border-line bg-[#FFF9F2] p-8">
+              <h3 className="font-heading text-xl font-bold text-ink">What we support</h3>
+              <ul className="mt-5 space-y-3 text-sm text-muted">
+                {['Training + placement assistance', 'Career guidance & mentoring', 'Resume preparation', 'Technical & HR interview preparation', 'Job opportunity updates'].map((t) => (
+                  <li key={t} className="flex items-start gap-3"><span className="mt-1.5 h-2 w-2 rounded-full bg-primary shrink-0" />{t}</li>
+                ))}
+              </ul>
+              <p className="mt-6 text-xs text-muted">*Placement assistance is provided; job outcomes depend on individual performance and opportunities.</p>
             </div>
+          </Reveal>
+        </div>
+      </section>
 
-            <div className="overflow-hidden rounded-2xl border border-line bg-[#F7F3EF] shadow-[0_10px_40px_rgba(23,23,23,0.04)]">
-              <img
-                src="https://images.pexels.com/photos/18870255/pexels-photo-18870255/free-photo-of-teacher-teaching-mathematics-in-a-classroom.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&fit=crop"
-                alt="Indian male trainer teaching in a classroom using a whiteboard"
-                className="w-full aspect-[16/9] object-cover object-center"
-                loading="lazy"
-              />
+      {/* Testimonials */}
+      {testimonials.length > 0 && (
+        <section className="py-16 sm:py-20 bg-[#FCFCFC] border-y border-line">
+          <div className="container-wrap">
+            <Reveal>
+              <p className="section-label">Testimonials</p>
+              <h2 className="section-heading mt-4">What our students <span>say</span></h2>
+            </Reveal>
+            <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+              {testimonials.map((t) => (
+                <Reveal key={t.id}>
+                  <div className="card p-6 h-full">
+                    <div className="flex items-center gap-1 text-primary mb-4">
+                      {Array.from({ length: Math.max(1, Math.min(5, Number(t.rating) || 5)) }).map((_, i) => <span key={i}>*</span>)}
+                    </div>
+                    <p className="text-sm text-muted leading-relaxed">"{t.message}"</p>
+                    <div className="mt-5">
+                      <p className="font-heading font-bold text-ink">{t.name}</p>
+                      {t.course && <p className="text-xs text-muted mt-1">{t.course}</p>}
+                    </div>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+            <div className="mt-8">
+              <Link to="/testimonials" className="text-sm font-semibold text-primary inline-flex items-center gap-2 hover:text-primary-dark">View all testimonials <ArrowRight size={15} /></Link>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Enquiry / Contact */}
+      <section className="py-16 sm:py-20 bg-white">
+        <div className="container-wrap grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
+          <Reveal>
+            <div>
+              <p className="section-label">Contact Us</p>
+              <h2 className="section-heading mt-4">Let's plan your <span>next step</span></h2>
+              <p className="section-sub">Have a question about courses, webinars, or placements? Reach out and our team will guide you.</p>
+              <div className="mt-8 space-y-5">
+                <div className="flex items-start gap-4">
+                  <span className="mt-0.5 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary-light text-primary"><Phone size={18} /></span>
+                  <div><p className="text-sm font-semibold text-ink">Phone</p><a href={`tel:${String(phone).replace(/\s/g,'')}`} className="text-sm text-muted hover:text-primary">{phone}</a></div>
+                </div>
+                <div className="flex items-start gap-4">
+                  <span className="mt-0.5 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary-light text-primary"><Mail size={18} /></span>
+                  <div><p className="text-sm font-semibold text-ink">Email</p><a href={`mailto:${email}`} className="text-sm text-muted hover:text-primary break-all">{email}</a></div>
+                </div>
+                <div className="flex items-start gap-4">
+                  <span className="mt-0.5 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary-light text-primary"><MapPin size={18} /></span>
+                  <div><p className="text-sm font-semibold text-ink">Address</p><p className="text-sm text-muted leading-relaxed">{address}</p></div>
+                </div>
+                <div className="flex items-start gap-4">
+                  <span className="mt-0.5 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary-light text-primary"><Clock size={18} /></span>
+                  <div><p className="text-sm font-semibold text-ink">Support</p><p className="text-sm text-muted">Course guidance, webinar registration & placement assistance.</p></div>
+                </div>
+              </div>
+            </div>
+          </Reveal>
+
+          <Reveal delay={100}>
+            <div className="rounded-2xl border border-line bg-[#FFF9F2] p-7 sm:p-8">
+              <p className="text-sm font-semibold text-primary uppercase tracking-wide">Ready to enquire?</p>
+              <h3 className="mt-3 font-heading text-2xl font-extrabold text-ink">Get course details and guidance</h3>
+              <p className="mt-3 text-sm text-muted leading-relaxed">Share your interest and our team will help you choose the right training path.</p>
+              <div className="mt-7 flex flex-wrap gap-4">
+                <Link to="/enquiry" className="btn-primary">Enquire Now <ArrowRight size={16} /></Link>
+                <Link to="/contact" className="btn-outline">Contact Page</Link>
+              </div>
+              <div className="mt-8 overflow-hidden rounded-xl border border-[#EADBCB] bg-white">
+                <img
+                  src="https://images.pexels.com/photos/18870255/pexels-photo-18870255/free-photo-of-teacher-teaching-mathematics-in-a-classroom.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                  alt="Trainer teaching mathematics on a whiteboard in a classroom"
+                  className="w-full h-[240px] sm:h-[280px] object-cover"
+                  loading="lazy"
+                />
+              </div>
             </div>
           </Reveal>
         </div>
@@ -257,22 +352,3 @@ export default function Home({ settings }) {
     </div>
   );
 }
-
-function InfoRow({ icon: Icon, label, value, href }) {
-  const inner = (
-    <div className="flex gap-4">
-      <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary-light text-primary">
-        <Icon size={18} />
-      </span>
-      <div>
-        <p className="text-xs font-semibold uppercase tracking-wider text-muted mb-1">{label}</p>
-        <p className="text-sm text-ink leading-relaxed">{value}</p>
-      </div>
-    </div>
-  );
-  return href ? <a href={href} className="block hover:text-primary">{inner}</a> : inner;
-}
-
-function MapPinIcon(props) { return <svg {...props} xmlns="http://www.w3.org/2000/svg" width={props.size||24} height={props.size||24} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>; }
-function PhoneIcon(props) { return <svg {...props} xmlns="http://www.w3.org/2000/svg" width={props.size||24} height={props.size||24} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.15 12.81 19.79 19.79 0 0 1 1.08 4.16 2 2 0 0 1 3.06 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>; }
-function MailIcon(props) { return <svg {...props} xmlns="http://www.w3.org/2000/svg" width={props.size||24} height={props.size||24} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>; }

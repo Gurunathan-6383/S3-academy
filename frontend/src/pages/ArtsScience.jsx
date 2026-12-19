@@ -1,27 +1,44 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Monitor, TrendingUp, Briefcase, FlaskConical, BookText } from 'lucide-react';
+import { ArrowRight, FlaskConical, Briefcase, BookOpen } from 'lucide-react';
 import api from '../api';
 import PageBanner from '../components/PageBanner';
 import CourseCard from '../components/CourseCard';
 import Reveal from '../components/Reveal';
 import CountUp from '../components/CountUp';
 
-const iconMap = {
-  'Computer Applications': Monitor,
-  'Commerce': TrendingUp,
-  'Management': Briefcase,
-  'Science': FlaskConical,
-  'Arts': BookText,
+const ICONS = {
+  Science: FlaskConical,
+  Management: Briefcase,
+  Literature: BookOpen,
 };
 
-const fallbackDepts = [
-  { name: 'Computer Applications', description: 'Build strong computing and application development skills.', courses: ['B.Sc Computer Science', 'BCA', 'M.Sc Computer Science'] },
-  { name: 'Commerce', description: 'Commerce and accounting-focused skill development programs.', courses: ['B.Com', 'B.Com CA', 'M.Com'] },
-  { name: 'Management', description: 'Develop management and business fundamentals.', courses: ['BBA', 'MBA'] },
-  { name: 'Science', description: 'Strengthen core science knowledge with practical learning support.', courses: ['B.Sc Mathematics', 'B.Sc Physics', 'B.Sc Chemistry', 'B.Sc Biotechnology'] },
-  { name: 'Arts', description: 'Programs that support language and arts students.', courses: ['BA English', 'BA Tamil', 'Other Arts Departments'] },
+const ARTS_SCIENCE_CATEGORIES = [
+  {
+    name: 'Science',
+    description: 'Computer science, applications, mathematics, physics, chemistry and other science programs.',
+    courses: ['B.Sc Computer Science', 'BCA', 'M.Sc Computer Science', 'B.Sc Mathematics', 'B.Sc Physics', 'B.Sc Chemistry'],
+  },
+  {
+    name: 'Management',
+    description: 'Management, commerce, business and statistical analysis programs.',
+    courses: ['BBA', 'MBA', 'B.Com', 'M.Com', 'Statistical Analysis', 'SPSS Training', 'PLS-SEM', 'R Programming'],
+  },
+  {
+    name: 'Literature',
+    description: 'English, language, communication and literature programs.',
+    courses: ['BA English', 'English Communication', 'Academic Writing'],
+  },
 ];
+
+const ORDER = new Map(ARTS_SCIENCE_CATEGORIES.map((d, i) => [d.name.toLowerCase(), i]));
+const ALLOWED = new Set(ARTS_SCIENCE_CATEGORIES.map((d) => d.name.toLowerCase()));
+
+function normalizeDept(name) {
+  const n = String(name || '').trim().toLowerCase();
+  if (n === 'arts') return 'literature';
+  return n;
+}
 
 export default function ArtsScience() {
   const [departments, setDepartments] = useState([]);
@@ -32,37 +49,51 @@ export default function ArtsScience() {
     Promise.all([
       api.get('/departments?category=arts-science'),
       api.get('/courses?category=arts-science'),
-    ]).then(([d, c]) => {
-      setDepartments(d.data || []);
-      setCourses(c.data || []);
-    }).catch(() => {}).finally(() => setLoading(false));
+    ])
+      .then(([d, c]) => {
+        setDepartments(d.data || []);
+        setCourses(c.data || []);
+      })
+      .catch(() => {})
+      .finally(() => setLoading(false));
   }, []);
 
-  const useFallback = !loading && departments.length === 0;
+  const liveDepts = departments
+    .filter((d) => ALLOWED.has(normalizeDept(d.name)))
+    .map((d) => {
+      const canonical = ARTS_SCIENCE_CATEGORIES.find((x) => x.name.toLowerCase() === normalizeDept(d.name));
+      return canonical ? { ...d, name: canonical.name, description: d.description || canonical.description } : d;
+    })
+    .sort((a, b) => (ORDER.get(normalizeDept(a.name)) ?? 99) - (ORDER.get(normalizeDept(b.name)) ?? 99));
+
+  const useFallback = !loading && liveDepts.length === 0;
+  const displayDepts = useFallback ? ARTS_SCIENCE_CATEGORIES : liveDepts;
 
   return (
     <div>
       <PageBanner
         title="Arts & Science"
         highlight="Departments"
-        description="Skill development programs designed for Arts & Science college students across key disciplines."
+        description="Skill development programs designed for Arts & Science college students across Science, Management and Literature."
         breadcrumbs={[{ label: 'Arts & Science' }]}
       />
 
       <section className="py-16 bg-white">
         <div className="container-wrap">
-          <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
-            {(useFallback ? fallbackDepts : departments).map((d, i) => {
-              const Icon = iconMap[d.name] || BookText;
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {displayDepts.map((d, i) => {
+              const Icon = ICONS[d.name] || BookOpen;
               const id = slug(d.name);
+              const count = useFallback ? d.courses.length : courses.filter((c) => c.department_id === d.id).length;
               return (
-                <Reveal key={d.name} delay={i * 70}>
-                  <a href={`#${id}`} className="group block rounded-xl border border-line bg-white p-5 hover:border-primary/30 hover:shadow-[0_10px_30px_rgba(244,123,32,0.06)] hover:-translate-y-1 transition-all duration-300 h-full">
+                <Reveal key={d.name} delay={i * 90}>
+                  <a href={`#${id}`} className="group block rounded-xl border border-line bg-white p-6 hover:border-primary/30 hover:shadow-[0_10px_30px_rgba(244,123,32,0.06)] hover:-translate-y-1 transition-all duration-300 h-full">
                     <div className="h-11 w-11 rounded-lg bg-primary-light text-primary flex items-center justify-center mb-4 group-hover:bg-primary group-hover:text-white transition-colors duration-300">
                       <Icon size={20} />
                     </div>
-                    <h3 className="font-heading font-bold text-ink text-[15px]">{d.name}</h3>
-                    <p className="text-xs text-muted mt-1"><CountUp end={useFallback ? d.courses.length : courses.filter(c => c.department_id === d.id).length} /> programs</p>
+                    <h3 className="font-heading font-bold text-ink text-lg">{d.name}</h3>
+                    <p className="text-sm text-muted mt-2 leading-relaxed">{d.description}</p>
+                    <p className="text-xs font-semibold text-primary mt-4"><CountUp end={count} /> courses</p>
                   </a>
                 </Reveal>
               );
@@ -71,9 +102,9 @@ export default function ArtsScience() {
         </div>
       </section>
 
-      {(useFallback ? fallbackDepts : departments).map((dept, idx) => {
+      {displayDepts.map((dept, idx) => {
         const deptCourses = useFallback ? [] : courses.filter((c) => c.department_id === dept.id);
-        const Icon = iconMap[dept.name] || BookText;
+        const Icon = ICONS[dept.name] || BookOpen;
         const id = slug(dept.name);
         return (
           <section key={dept.name} id={id} className={`py-16 ${idx % 2 === 0 ? 'bg-primary-light/30 border-y border-[#F5EAE0]' : 'bg-white'}`}>
@@ -84,7 +115,7 @@ export default function ArtsScience() {
                     <Icon size={22} />
                   </div>
                   <div>
-                    <p className="section-label mb-2">Department</p>
+                    <p className="section-label mb-2">Category</p>
                     <h2 className="font-heading text-3xl font-extrabold text-ink">{dept.name}</h2>
                     <p className="mt-2 text-muted max-w-2xl">{dept.description || `Programs for ${dept.name} students.`}</p>
                   </div>
@@ -114,7 +145,7 @@ export default function ArtsScience() {
                       <CourseCard course={c} />
                     </Reveal>
                   )) : (
-                    <p className="text-muted text-sm col-span-full">Programs for this department will be added soon.</p>
+                    <p className="text-muted text-sm col-span-full">Programs for this category will be added soon.</p>
                   )}
                 </div>
               )}

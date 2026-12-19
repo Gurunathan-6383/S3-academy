@@ -13,12 +13,8 @@ export default function Footer({ settings }) {
       <div className="container-wrap py-14 sm:py-16">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-20">
           <div className="max-w-xl">
-            <div className="flex items-center gap-3">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-primary font-heading text-lg font-extrabold text-white">S3</div>
-              <div className="leading-none">
-                <div className="font-heading text-[22px] font-extrabold tracking-tight text-ink">S3 <span className="text-primary">ACADEMY</span></div>
-                <div className="mt-1.5 text-[10px] font-semibold tracking-[0.22em] text-muted">LEARN. BUILD. GROW.</div>
-              </div>
+            <div className="flex items-center">
+              <img src="/images/s3-academy-logo-hd.png" alt="S3 Academy - IT Training & Placement" className="h-[96px] sm:h-[112px] w-auto max-w-[440px] object-contain" />
             </div>
 
             <p className="mt-7 max-w-lg text-[15px] leading-7 text-muted">

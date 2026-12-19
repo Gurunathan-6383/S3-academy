@@ -22,6 +22,10 @@ const { ensureCatalog } = require('../catalogSeed');
     if (result && result.managementCoursesAdded) {
       console.log(`Added ${result.managementCoursesAdded} missing Management course(s).`);
     }
+    if (result && result.artsScienceReorg) {
+      const r = result.artsScienceReorg;
+      console.log(`Arts & Science reorg: moved ${r.movedCourses || 0} course(s), deactivated ${r.deactivatedDepartments || 0} old department(s).`);
+    }
   } finally {
     await conn.end();
   }

@@ -1,8 +1,8 @@
 ﻿@import "tailwindcss";
 
 @theme {
-  --color-primary: #F47B20;
-  --color-primary-dark: #E96F16;
+  --color-primary: #F58220;
+  --color-primary-dark: #E56F0C;
   --color-primary-light: #FFF7F0;
   --color-primary-soft: #FDEDDC;
   --color-ink: #171717;
@@ -148,25 +148,7 @@
   50% { transform: translateY(-16px) translateX(6px); }
 }
 
-/* Nav hover underline */
-.nav-link .nav-underline {
-  position: absolute;
-  left: 0;
-  bottom: -29px;
-  height: 3px;
-  border-radius: 9999px;
-  background: var(--color-primary);
-  width: 100%;
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.25s ease;
-}
-.nav-link:hover .nav-underline {
-  transform: scaleX(1);
-}
-.nav-link .nav-underline.is-active {
-  transform: scaleX(1);
-}
+/* (legacy nav-underline removed; nav uses inline indicators) */
 
 /* Respect reduced motion */
 @media (prefers-reduced-motion: reduce) {

@@ -30,12 +30,9 @@ export default function AdminLogin() {
     <div className="min-h-screen bg-primary-light/40 flex items-center justify-center px-5 py-12">
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
-          <Link to="/" className="inline-flex items-center gap-3">
-            <div className="h-12 w-12 rounded-lg bg-primary text-white font-heading font-extrabold text-lg flex items-center justify-center">S3</div>
-            <div className="text-left leading-none">
-              <div className="font-heading font-extrabold text-2xl text-ink">S3 <span className="text-primary">ACADEMY</span></div>
-              <div className="text-[10px] tracking-[0.22em] uppercase text-muted mt-1">Admin Panel</div>
-            </div>
+          <Link to="/" className="inline-flex flex-col items-center gap-3">
+            <img src="/images/s3-academy-logo-hd.png" alt="S3 Academy - IT Training & Placement" className="h-[108px] sm:h-[128px] w-auto max-w-[440px] object-contain" />
+            <div className="text-[11px] tracking-[0.24em] uppercase text-muted font-semibold">Admin Panel</div>
           </Link>
         </div>
 

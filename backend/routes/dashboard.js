@@ -2,12 +2,29 @@ const router = require('express').Router();
 const pool = require('../db');
 const auth = require('../middleware/auth');
 
+async function safeCount(sql, params = []) {
+  try {
+    const [[row]] = await pool.query(sql, params);
+    const key = Object.keys(row || {})[0];
+    return Number(row?.[key] || 0);
+  } catch (e) {
+    return 0;
+  }
+}
+
 router.get('/', auth, async (req, res) => {
   try {
-    const [[{ departments }]] = await pool.query('SELECT COUNT(*) AS departments FROM departments');
-    const [[{ courses }]] = await pool.query('SELECT COUNT(*) AS courses FROM courses');
-    const [[{ programs }]] = await pool.query('SELECT COUNT(*) AS programs FROM programs');
-    const [[{ testimonials }]] = await pool.query('SELECT COUNT(*) AS testimonials FROM testimonials');
+    const departments = await safeCount('SELECT COUNT(*) AS c FROM departments');
+    const courses = await safeCount('SELECT COUNT(*) AS c FROM courses');
+    const programs = await safeCount('SELECT COUNT(*) AS c FROM programs');
+    const testimonials = await safeCount('SELECT COUNT(*) AS c FROM testimonials');
+    const webinars = await safeCount('SELECT COUNT(*) AS c FROM webinars');
+    const upcomingWebinars = await safeCount("SELECT COUNT(*) AS c FROM webinars WHERE is_active=1 AND (webinar_date IS NULL OR webinar_date >= CURDATE())");
+    const webinarApplications = await safeCount('SELECT COUNT(*) AS c FROM webinar_applications');
+    const placedStudents = await safeCount('SELECT COUNT(*) AS c FROM placed_students');
+    const blogs = await safeCount('SELECT COUNT(*) AS c FROM blogs');
+    const galleryItems = await safeCount('SELECT COUNT(*) AS c FROM gallery_items');
+    const banners = await safeCount('SELECT COUNT(*) AS c FROM banners');
 
     // Prefer student_enquiries (new), fall back to legacy enquiries
     let enquiryStats = { total: 0, new: 0, contacted: 0, interested: 0, joined: 0, closed: 0 };
@@ -38,11 +55,13 @@ router.get('/', auth, async (req, res) => {
       recentEnquiries = recent;
     } catch (e) {
       // fallback for legacy table
-      const [[{ enquiries }]] = await pool.query('SELECT COUNT(*) AS enquiries FROM enquiries');
-      const [[{ newEnquiries }]] = await pool.query("SELECT COUNT(*) AS newEnquiries FROM enquiries WHERE status='new'");
+      const enquiries = await safeCount('SELECT COUNT(*) AS c FROM enquiries');
+      const newEnquiries = await safeCount("SELECT COUNT(*) AS c FROM enquiries WHERE status='new'");
       enquiryStats = { total: enquiries, new: newEnquiries, contacted: 0, interested: 0, joined: 0, closed: 0 };
-      const [recent] = await pool.query('SELECT id, name, mobile, interested_course, status, created_at FROM enquiries ORDER BY created_at DESC LIMIT 5');
-      recentEnquiries = recent;
+      try {
+        const [recent] = await pool.query('SELECT id, name, mobile, interested_course, status, created_at FROM enquiries ORDER BY created_at DESC LIMIT 5');
+        recentEnquiries = recent;
+      } catch (_) { /* ignore */ }
     }
 
     res.json({
@@ -54,6 +73,14 @@ router.get('/', auth, async (req, res) => {
         testimonials,
         newEnquiries: enquiryStats.new,
         enquiryBreakdown: enquiryStats,
+        // new redesign stats
+        webinars,
+        upcomingWebinars,
+        webinarApplications,
+        placedStudents,
+        blogs,
+        galleryItems,
+        banners,
       },
       recentEnquiries,
     });
