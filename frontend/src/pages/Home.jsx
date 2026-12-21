@@ -26,10 +26,6 @@ export default function Home({ settings }) {
       const data = Array.isArray(res.data) ? res.data.filter((b) => b && b.image_url) : [];
       if (data.length) { setBanners(data); setIdx(0); }
     }).catch(() => {});
-    api.get('/testimonials').then((res) => {
-      const data = Array.isArray(res.data) ? res.data.filter((t) => t.is_active === 1 || t.is_active === undefined).slice(0, 3) : [];
-      setTestimonials(data);
-    }).catch(() => {});
   }, []);
 
   useEffect(() => {
@@ -267,38 +263,6 @@ export default function Home({ settings }) {
           </Reveal>
         </div>
       </section>
-
-      {/* Testimonials */}
-      {testimonials.length > 0 && (
-        <section className="py-16 sm:py-20 bg-[#FCFCFC] border-y border-line">
-          <div className="container-wrap">
-            <Reveal>
-              <p className="section-label">Testimonials</p>
-              <h2 className="section-heading mt-4">What our students <span>say</span></h2>
-            </Reveal>
-            <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
-              {testimonials.map((t) => (
-                <Reveal key={t.id}>
-                  <div className="card p-6 h-full">
-                    <div className="flex items-center gap-1 text-primary mb-4">
-                      {Array.from({ length: Math.max(1, Math.min(5, Number(t.rating) || 5)) }).map((_, i) => <span key={i}>*</span>)}
-                    </div>
-                    <p className="text-sm text-muted leading-relaxed">"{t.message}"</p>
-                    <div className="mt-5">
-                      <p className="font-heading font-bold text-ink">{t.name}</p>
-                      {t.course && <p className="text-xs text-muted mt-1">{t.course}</p>}
-                    </div>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
-            <div className="mt-8">
-              <Link to="/testimonials" className="text-sm font-semibold text-primary inline-flex items-center gap-2 hover:text-primary-dark">View all testimonials <ArrowRight size={15} /></Link>
-            </div>
-          </div>
-        </section>
-      )}
-
       {/* Enquiry / Contact */}
       <section className="py-16 sm:py-20 bg-white">
         <div className="container-wrap grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">

@@ -2,7 +2,6 @@ import { Link } from 'react-router-dom';
 import { Mail, Phone, MapPin, Clock, MessageCircle, ArrowRight } from 'lucide-react';
 import PageBanner from '../components/PageBanner';
 import Reveal from '../components/Reveal';
-
 export default function Contact({ settings }) {
   const phone = settings?.phone || '';
   const email = settings?.email || '';
@@ -11,7 +10,6 @@ export default function Contact({ settings }) {
   const hours = settings?.working_hours || 'Monday - Saturday: 9:00 AM - 7:00 PM';
   const waLink = whatsapp ? `https://wa.me/${whatsapp.replace(/\s/g, '')}` : '';
   const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(address)}&output=embed`;
-
   return (
     <div>
       <PageBanner
@@ -20,7 +18,6 @@ export default function Contact({ settings }) {
         description="Have a question about our courses or training programs? We're here to help."
         breadcrumbs={[{ label: 'Contact Us' }]}
       />
-
       <section className="py-16 bg-white">
         <div className="container-wrap grid lg:grid-cols-5 gap-10 items-start">
           <Reveal className="lg:col-span-2 space-y-6">
@@ -29,7 +26,6 @@ export default function Contact({ settings }) {
               <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-ink">Let's start your <span className="text-primary">learning journey.</span></h2>
               <p className="mt-3 text-muted leading-relaxed">Reach out to us for course details, training programs, or any questions.</p>
             </div>
-
             <div className="space-y-4 pt-2">
               <InfoCard icon={MapPin} title="Visit Us" value={address} />
               {phone && <InfoCard icon={Phone} title="Call Us" value={phone} href={`tel:${phone.replace(/\s/g, '')}`} />}
@@ -38,7 +34,6 @@ export default function Contact({ settings }) {
               <InfoCard icon={Clock} title="Working Hours" value={hours} />
             </div>
           </Reveal>
-
           <Reveal className="lg:col-span-3 space-y-6" delay={120}>
             <div className="bg-white rounded-2xl border border-line p-6 sm:p-8 shadow-[0_10px_40px_rgba(23,23,23,0.04)]">
               <p className="section-label mb-4">Student Enquiry</p>
@@ -49,7 +44,6 @@ export default function Contact({ settings }) {
               <Link to="/enquiry" className="btn-primary mt-6">Open Enquiry Form <ArrowRight size={16} /></Link>
               <p className="mt-4 text-xs text-muted">This is an enquiry only, not an enrollment confirmation.</p>
             </div>
-
             <div className="overflow-hidden rounded-2xl border border-line bg-[#F7F3EF] shadow-[0_10px_40px_rgba(23,23,23,0.04)]">
               <img
                 src="/images/contact/contact-page-image.png"
@@ -61,7 +55,6 @@ export default function Contact({ settings }) {
           </Reveal>
         </div>
       </section>
-
       <section className="pb-16 bg-white">
         <div className="container-wrap">
           <Reveal>
@@ -82,7 +75,6 @@ export default function Contact({ settings }) {
     </div>
   );
 }
-
 function InfoCard({ icon: Icon, title, value, href, external }) {
   const content = (
     <div className="flex gap-4 p-5 rounded-xl border border-line bg-white hover:border-primary/20 transition-colors">
