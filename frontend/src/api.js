@@ -23,9 +23,18 @@ export default api;
 
 export const getImageUrl = (path) => {
   if (!path) return '';
-  if (path.startsWith('http')) return path;
+  if (/^https?:\/\//i.test(path) || path.startsWith('data:') || path.startsWith('blob:')) return path;
+
+  const normalized = path.startsWith('/') ? path : `/${path}`;
   const base = import.meta.env.VITE_API_URL
     ? import.meta.env.VITE_API_URL.replace(/\/api\/?$/, '')
     : '';
-  return `${base}${path.startsWith('/') ? '' : '/'}${path}`;
+
+  // Backend-uploaded files are served by the API/backend host (e.g. /uploads/...).
+  // Frontend static assets (e.g. /images/...) must stay on the frontend origin.
+  if (/^\/uploads\//i.test(normalized)) {
+    return `${base}${normalized}`;
+  }
+
+  return normalized;
 };
