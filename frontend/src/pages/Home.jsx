@@ -78,10 +78,6 @@ export default function Home({ settings }) {
                 <span className="block text-primary">{(banner.title || 'Build Your IT Career with S3 Academy').split(' ').slice(3).join(' ') || 'with S3 Academy'}</span>
               </h1>
 
-              <p className="mt-6 text-base sm:text-lg text-muted leading-8 max-w-xl">
-                {banner.subtitle || 'Practical training, expert guidance, and career support to help you grow with confidence.'}
-              </p>
-
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <Link to={banner.cta_link || '/enquiry'} className="btn-primary !px-7 !py-3.5 min-w-[160px]">
                   {banner.cta_text || 'Enroll Now'} <ArrowRight size={16} />
@@ -89,15 +85,6 @@ export default function Home({ settings }) {
                 <Link to="/courses" className="btn-outline !px-7 !py-3.5 min-w-[160px]">
                   Explore Courses
                 </Link>
-              </div>
-
-              <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm text-muted">
-                {['Practical Training', 'Expert Mentors', 'Placement Support'].map((item) => (
-                  <span key={item} className="inline-flex items-center gap-2">
-                    <CheckCircle2 size={16} className="text-primary" />
-                    {item}
-                  </span>
-                ))}
               </div>
 
               {/* Slider controls */}
@@ -208,34 +195,6 @@ export default function Home({ settings }) {
           </div>
         </div>
       </section>
-
-      {/* Highlights */}
-      <section className="py-12 sm:py-14 bg-white">
-        <div className="container-wrap grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {[
-            { icon: BookOpen, title: 'Practical Training', text: 'Hands-on sessions with real-world examples.' },
-            { icon: Users, title: 'Expert Guidance', text: 'Learn from supportive, experienced trainers.' },
-            { icon: Briefcase, title: 'Placement Support', text: 'Career guidance and interview preparation.' },
-            { icon: Award, title: 'Career-Focused', text: 'Skills that matter for jobs and growth.' },
-          ].map((item) => {
-            const Icon = item.icon;
-            return (
-              <Reveal key={item.title}>
-                <div className="flex items-start gap-4 p-5 rounded-xl border border-line bg-white hover:border-primary/20 transition-colors">
-                  <div className="h-11 w-11 rounded-lg bg-primary-light text-primary flex items-center justify-center shrink-0">
-                    <Icon size={20} />
-                  </div>
-                  <div>
-                    <h3 className="font-heading font-bold text-ink text-base">{item.title}</h3>
-                    <p className="text-sm text-muted mt-1 leading-relaxed">{item.text}</p>
-                  </div>
-                </div>
-              </Reveal>
-            );
-          })}
-        </div>
-      </section>
-
       {/* Placement CTA */}
       <section className="py-16 sm:py-20 bg-white">
         <div className="container-wrap grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
