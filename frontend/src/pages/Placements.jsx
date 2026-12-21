@@ -7,7 +7,7 @@ import Reveal from '../components/Reveal';
 const DEFAULTS = {
   placement_headline: 'We Train You. We Hire You.',
   placement_intro: 'Get trained by our industry professionals at S3 Academy, gain real-time practical experience and explore direct employment opportunities within S3 Technologies.',
-  placement_support: '100% Professional Training\nReal-Time Practical Projects\nDirect In-House Hiring Opportunities',
+  placement_support: '100% Professional Training\nReal-Time Practical Projects\nDirect Placement Opportunity',
   placement_process: 'Professional Training|Learn industry-relevant technologies directly from our experienced professionals.\nReal-Time Projects|Work on practical projects and gain experience with real development workflows.\nPerformance Evaluation|Evaluate your technical knowledge, practical skills and project performance.\nDirect Hiring at S3 Technologies|Eligible candidates who successfully meet our requirements can get the opportunity to join S3 Technologies.',
   placement_note: 'Training is provided by S3 Technologies through S3 Academy. Hiring opportunities are within our own company and are subject to performance and available vacancies.',
 };
@@ -82,7 +82,7 @@ export default function Placements({ settings }) {
                 </div>
                 <div>
                   <p className="text-sm font-bold leading-none">S3 Technologies</p>
-                  <p className="text-xs text-muted mt-1">In-house training & hiring pathway</p>
+                  <p className="text-xs text-muted mt-1">Direct Placement Opportunity</p>
                 </div>
               </div>
             </div>
@@ -162,7 +162,7 @@ export default function Placements({ settings }) {
           <Reveal>
             <div className="rounded-2xl overflow-hidden border border-line shadow-[0_14px_40px_rgba(0,0,0,0.06)]">
               <img
-                src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80"
+                src="https://media.istockphoto.com/id/1448124439/vector/web-development-programming-and-code-testing-ui-concept-with-laptop-displaying-futuristic.jpg?s=612x612&w=0&k=20&c=CXBA4DexowbvWEsyIBbiwc37h15N7fyeSpXUXGQpCpU="
                 alt="Professional workplace environment"
                 className="w-full h-[320px] sm:h-[420px] object-cover"
                 loading="lazy"
@@ -175,7 +175,7 @@ export default function Placements({ settings }) {
               <h2 className="section-heading mt-4">Train with us. <span>Grow with us.</span></h2>
               <p className="section-sub">S3 Academy is powered by S3 Technologies. We train students with practical, industry-relevant skills and provide eligible candidates the opportunity to work in our own company based on performance and project readiness.</p>
               <div className="mt-8 space-y-4">
-                {['Training by industry professionals', 'Real-time practical project experience', 'Direct in-house hiring opportunities at S3 Technologies'].map((item) => (
+                {['Training by industry professionals', 'Real-time practical project experience', 'Direct placement opportunity at S3 Technologies'].map((item) => (
                   <div key={item} className="flex items-start gap-3">
                     <CheckCircle2 size={18} className="text-primary mt-0.5 shrink-0" />
                     <p className="text-sm text-ink leading-relaxed">{item}</p>

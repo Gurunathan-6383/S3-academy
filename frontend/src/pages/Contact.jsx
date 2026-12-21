@@ -52,8 +52,8 @@ export default function Contact({ settings }) {
 
             <div className="overflow-hidden rounded-2xl border border-line bg-[#F7F3EF] shadow-[0_10px_40px_rgba(23,23,23,0.04)]">
               <img
-                src="https://images.pexels.com/photos/18870255/pexels-photo-18870255/free-photo-of-teacher-teaching-mathematics-in-a-classroom.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&fit=crop"
-                alt="Indian male trainer teaching in a classroom using a whiteboard"
+                src="/images/contact/contact-page-image.png"
+                alt="S3 Academy training and career support"
                 className="w-full aspect-[16/9] object-cover object-center"
                 loading="lazy"
               />

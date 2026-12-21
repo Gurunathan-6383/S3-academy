@@ -339,7 +339,7 @@ export default function Home({ settings }) {
               </div>
               <div className="mt-8 overflow-hidden rounded-xl border border-[#EADBCB] bg-white">
                 <img
-                  src="https://images.pexels.com/photos/18870255/pexels-photo-18870255/free-photo-of-teacher-teaching-mathematics-in-a-classroom.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                  src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRdCVyn6fu7JduN4tqrhmzUrxHJFPPSie9kd2c1F9na7FIMVZpPRHpQNJk1&s=10"
                   alt="Trainer teaching mathematics on a whiteboard in a classroom"
                   className="w-full h-[240px] sm:h-[280px] object-cover"
                   loading="lazy"
